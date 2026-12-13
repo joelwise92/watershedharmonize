@@ -1,3 +1,11 @@
+# watershedharmonize 0.0.0.9005
+
+* Added soils: `get_soils()` (SSURGO map unit polygons and horizon records
+  from NRCS Soil Data Access, via soilDB), `soil_k_by_mapunit()`, and
+  `harmonize_soils()`, which grids whole-soil K, fine-earth K, and percent
+  of each map unit without K. Map unit keys are checked before they go into
+  a query.
+
 # watershedharmonize 0.0.0.9004
 
 * Provider metadata now downloads with a 5-minute time limit instead of R's
