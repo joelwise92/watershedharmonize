@@ -2,7 +2,7 @@
 
 Download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid.
 
-This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It is in early development: so far it covers the watershed boundary, streams, and the elevation layer.
+This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It is in early development: so far it covers the watershed boundary, streams, roads, and the elevation layer.
 
 ## Install
 
@@ -30,6 +30,9 @@ ws     <- harmonize_attributes(harmonize_watershed(ws_raw), "watershed_boundary"
 # Download its NHDPlus HR streams, clip them, and rename their attributes
 streams <- harmonize_attributes(harmonize_streams(get_streams(ws_raw), ws_raw), "streams")
 
+# Download its National Forest System roads, clip them, and rename their attributes
+roads <- harmonize_attributes(harmonize_roads(get_roads(ws_raw), ws_raw), "roads")
+
 # Download its 10 m DEM and put it on the common grid:
 # EPSG:5070, 10 m cells snapped to whole multiples
 dem_raw <- get_dem(ws_raw)
@@ -49,6 +52,8 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `crosswalk_path()` | The package's default crosswalk, to read or copy and edit |
 | `get_streams()` | Download NHDPlus HR network flowlines, in tiles with retries |
 | `harmonize_streams()` | Clip the flowlines to the watershed in the output coordinate system |
+| `get_roads()` | Download USFS National Forest System roads, in pages with retries |
+| `harmonize_roads()` | Clip the roads to the watershed in the output coordinate system |
 | `get_dem()` | Download the USGS 3DEP 1/3 arc-second DEM for a watershed, with each tile's metadata |
 | `dem_tile_info()` | Source dates and vertical datum of a 3DEP tile |
 | `make_template()` | The common grid every layer is aligned to |

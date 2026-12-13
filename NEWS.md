@@ -1,3 +1,10 @@
+# watershedharmonize 0.0.0.9003
+
+* Added roads: `get_roads()` (USFS National Forest System roads from the EDW
+  map service, in pages with retries) and `harmonize_roads()`. A watershed
+  with no forest roads gets an empty layer with every column. Their
+  attributes use the `"roads"` rows of the default crosswalk.
+
 # watershedharmonize 0.0.0.9002
 
 * Added streams: `get_streams()` (NHDPlus HR network flowlines, queried in

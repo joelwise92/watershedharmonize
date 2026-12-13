@@ -16,6 +16,7 @@ Functions so far:
 \item \code{\link[=get_watershed]{get_watershed()}}, \code{\link[=harmonize_watershed]{harmonize_watershed()}}: download a HUC12 boundary and reproject it.
 \item \code{\link[=harmonize_attributes]{harmonize_attributes()}}, \code{\link[=crosswalk_path]{crosswalk_path()}}: rename and convert a vector layer's attributes with a crosswalk.
 \item \code{\link[=get_streams]{get_streams()}}, \code{\link[=harmonize_streams]{harmonize_streams()}}: download NHDPlus HR flowlines and clip them.
+\item \code{\link[=get_roads]{get_roads()}}, \code{\link[=harmonize_roads]{harmonize_roads()}}: download USFS National Forest System roads and clip them.
 \item \code{\link[=get_dem]{get_dem()}}: download the 3DEP 10 m elevation model, with tile metadata.
 \item \code{\link[=harmonize_dem]{harmonize_dem()}}: put the DEM on the common grid, masked to the watershed.
 \item \code{\link[=make_template]{make_template()}}: the common grid itself, shared by every layer.
