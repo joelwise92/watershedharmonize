@@ -19,6 +19,9 @@ Functions so far:
 \item \code{\link[=get_roads]{get_roads()}}, \code{\link[=harmonize_roads]{harmonize_roads()}}: download USFS National Forest System roads and clip them.
 \item \code{\link[=get_soils]{get_soils()}}, \code{\link[=harmonize_soils]{harmonize_soils()}}: download SSURGO soils and grid their K-factors.
 \item \code{\link[=soil_k_by_mapunit]{soil_k_by_mapunit()}}: one K-factor per map unit from component and horizon records.
+\item \code{\link[=get_precip]{get_precip()}}, \code{\link[=harmonize_precip]{harmonize_precip()}}: download NOAA Atlas 14 rainfall grids and convert them to intensity on the common grid.
+\item \code{\link[=atlas14_volumes_path]{atlas14_volumes_path()}}: the table of Atlas 14 volumes and their download folders.
+\item \code{\link[=get_forest]{get_forest()}}, \code{\link[=harmonize_forest]{harmonize_forest()}}: download LANDFIRE canopy cover and height and grid them.
 \item \code{\link[=get_dem]{get_dem()}}: download the 3DEP 10 m elevation model, with tile metadata.
 \item \code{\link[=harmonize_dem]{harmonize_dem()}}: put the DEM on the common grid, masked to the watershed.
 \item \code{\link[=make_template]{make_template()}}: the common grid itself, shared by every layer.

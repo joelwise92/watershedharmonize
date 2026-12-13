@@ -1,3 +1,19 @@
+# watershedharmonize 0.0.0.9007
+
+* Added forest: `get_forest()` (LANDFIRE products through rlandfire, by
+  default 2024 canopy cover and height) and `harmonize_forest()` (nearest
+  neighbor onto the common grid, height in meters). The LANDFIRE email comes
+  from `email` or the `LANDFIRE_EMAIL` environment variable and is never
+  written to the request record or the log.
+
+# watershedharmonize 0.0.0.9006
+
+* Added rainfall: `get_precip()` (NOAA Atlas 14 partial duration grids for
+  any return period and durations, with NOAA's point table as a check) and
+  `harmonize_precip()` (intensity in mm/hr on the common grid). The volume
+  table is installed with the package; see `atlas14_volumes_path()`.
+  Durations without a crosswalk row get the factor 0.0254 / hours.
+
 # watershedharmonize 0.0.0.9005
 
 * Added soils: `get_soils()` (SSURGO map unit polygons and horizon records

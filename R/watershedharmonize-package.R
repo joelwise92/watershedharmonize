@@ -11,6 +11,9 @@
 #' * [get_roads()], [harmonize_roads()]: download USFS National Forest System roads and clip them.
 #' * [get_soils()], [harmonize_soils()]: download SSURGO soils and grid their K-factors.
 #' * [soil_k_by_mapunit()]: one K-factor per map unit from component and horizon records.
+#' * [get_precip()], [harmonize_precip()]: download NOAA Atlas 14 rainfall grids and convert them to intensity on the common grid.
+#' * [atlas14_volumes_path()]: the table of Atlas 14 volumes and their download folders.
+#' * [get_forest()], [harmonize_forest()]: download LANDFIRE canopy cover and height and grid them.
 #' * [get_dem()]: download the 3DEP 10 m elevation model, with tile metadata.
 #' * [harmonize_dem()]: put the DEM on the common grid, masked to the watershed.
 #' * [make_template()]: the common grid itself, shared by every layer.
