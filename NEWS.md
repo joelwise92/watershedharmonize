@@ -1,3 +1,9 @@
+# watershedharmonize 0.0.0.9004
+
+* Provider metadata now downloads with a 5-minute time limit instead of R's
+  60-second default (the USFS road metadata page can be slow). A failed
+  metadata download gives one warning and leaves no partial file.
+
 # watershedharmonize 0.0.0.9003
 
 * Added roads: `get_roads()` (USFS National Forest System roads from the EDW

@@ -89,13 +89,7 @@ get_streams <- function(watershed_file, tiles = 2, attempts = 4, wait_s = 15,
 
   # Save the web service's description as source metadata. A failed
   # download gives a warning rather than stopping.
-  dir.create(meta_dir, recursive = TRUE, showWarnings = FALSE)
-  tryCatch(
-    utils::download.file(paste0(service_url, "?f=pjson"),
-                         file.path(meta_dir, "nhdplushr_mapserver.json"),
-                         mode = "wb", quiet = TRUE),
-    error = function(e) warning("Could not download metadata: ", service_url)
-  )
+  download_metadata(c("nhdplushr_mapserver.json" = paste0(service_url, "?f=pjson")), meta_dir)
 
   log_retrieval(
     layer   = "streams",

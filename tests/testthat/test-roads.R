@@ -105,3 +105,17 @@ test_that("the default crosswalk's road fields are all requested from the servic
   requested <- unlist(watershedharmonize:::road_fields)
   expect_true(all(kept %in% requested))
 })
+
+test_that("a failed metadata download warns once and leaves no partial file", {
+  before <- getOption("timeout")
+  dir <- withr::local_tempdir()
+  bad <- paste0("file://", file.path(dir, "does_not_exist.xml"))
+  good_src <- file.path(dir, "src.json"); writeLines("{}", good_src)
+  expect_warning(
+    saved <- watershedharmonize:::download_metadata(
+      c("a.json" = paste0("file://", good_src), "b.xml" = bad), file.path(dir, "meta")),
+    "Could not download provider metadata b.xml")
+  expect_equal(basename(saved), "a.json")
+  expect_false(file.exists(file.path(dir, "meta", "b.xml")))
+  expect_equal(getOption("timeout"), before)   # time limit is put back
+})

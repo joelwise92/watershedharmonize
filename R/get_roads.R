@@ -96,18 +96,11 @@ get_roads <- function(watershed_file, attempts = 3, wait_s = 15, page_size = 200
   sf::st_write(roads, out_file, delete_dsn = TRUE, quiet = TRUE)
 
   # Provider's metadata; a failed download gives a warning rather than stopping
-  dir.create(meta_dir, recursive = TRUE, showWarnings = FALSE)
-  meta <- c(
+  download_metadata(c(
     "usfs_roads_layer0.json"         = paste0(layer_url, "?f=pjson"),
     "usfs_roads_layer0_metadata.xml" = paste0(layer_url, "/metadata"),
     "S_USA.RoadCore_FS.xml"          = "https://data.fs.usda.gov/geodata/edw/edw_resources/meta/S_USA.RoadCore_FS.xml"
-  )
-  for (f in names(meta)) {
-    tryCatch(
-      utils::download.file(meta[[f]], file.path(meta_dir, f), mode = "wb", quiet = TRUE),
-      error = function(e) warning("Could not download road metadata: ", meta[[f]])
-    )
-  }
+  ), meta_dir)
 
   log_retrieval(
     layer   = "roads",
