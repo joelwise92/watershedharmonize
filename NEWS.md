@@ -1,3 +1,18 @@
+# watershedharmonize 0.0.0.9009
+
+* `get_disturbance()`: the attribute-table address moved from the argument
+  list into the help page (`tables_url = NULL` uses it), so the usage line
+  fits the PDF manual.
+
+# watershedharmonize 0.0.0.9008
+
+* Added disturbance: `get_disturbance()` (LANDFIRE Annual Disturbance for any
+  year range, in batches, with the attribute tables for every year) and
+  `harmonize_disturbance()` (last harvest, fire, and insect year, number of
+  disturbed years, and last severity, plus a table of every code used). The
+  product-name and type-group tables are installed with the package; see
+  `landfire_dist_products_path()` and `dist_type_groups_path()`.
+
 # watershedharmonize 0.0.0.9007
 
 * Added forest: `get_forest()` (LANDFIRE products through rlandfire, by

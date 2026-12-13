@@ -14,6 +14,8 @@
 #' * [get_precip()], [harmonize_precip()]: download NOAA Atlas 14 rainfall grids and convert them to intensity on the common grid.
 #' * [atlas14_volumes_path()]: the table of Atlas 14 volumes and their download folders.
 #' * [get_forest()], [harmonize_forest()]: download LANDFIRE canopy cover and height and grid them.
+#' * [get_disturbance()], [harmonize_disturbance()]: download LANDFIRE annual disturbance and summarize it per cell.
+#' * [landfire_dist_products_path()], [dist_type_groups_path()]: the disturbance lookup tables.
 #' * [get_dem()]: download the 3DEP 10 m elevation model, with tile metadata.
 #' * [harmonize_dem()]: put the DEM on the common grid, masked to the watershed.
 #' * [make_template()]: the common grid itself, shared by every layer.

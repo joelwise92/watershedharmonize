@@ -2,7 +2,7 @@
 
 Download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid.
 
-This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It is in early development: so far it covers the watershed boundary, streams, roads, soils, rainfall, forest structure, and the elevation layer.
+This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It is in early development: so far it covers the watershed boundary, streams, roads, soils, rainfall, forest structure, disturbance history, and the elevation layer.
 
 ## Install
 
@@ -42,6 +42,9 @@ precip_rasters <- harmonize_precip(get_precip(ws_raw), ws_raw)
 # Download LANDFIRE canopy cover and height (needs LANDFIRE_EMAIL; see ?get_forest)
 forest_rasters <- harmonize_forest(get_forest(ws_raw), ws_raw)
 
+# Download LANDFIRE annual disturbance 1999-2025 and summarize it per cell
+dist_rasters <- harmonize_disturbance(get_disturbance(ws_raw), ws_raw)
+
 # Download its 10 m DEM and put it on the common grid:
 # EPSG:5070, 10 m cells snapped to whole multiples
 dem_raw <- get_dem(ws_raw)
@@ -71,6 +74,9 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `atlas14_volumes_path()` | The table of Atlas 14 volumes and their download folders |
 | `get_forest()` | Request LANDFIRE canopy cover and height (or other products) through rlandfire |
 | `harmonize_forest()` | Put them on the common grid with nearest neighbor, height in meters |
+| `get_disturbance()` | Request LANDFIRE annual disturbance for a range of years, with each year's code table |
+| `harmonize_disturbance()` | Last harvest, fire, and insect year, disturbance count, and last severity per cell |
+| `landfire_dist_products_path()`, `dist_type_groups_path()` | The disturbance lookup tables |
 | `get_dem()` | Download the USGS 3DEP 1/3 arc-second DEM for a watershed, with each tile's metadata |
 | `dem_tile_info()` | Source dates and vertical datum of a 3DEP tile |
 | `make_template()` | The common grid every layer is aligned to |
