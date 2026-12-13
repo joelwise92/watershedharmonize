@@ -1,5 +1,9 @@
 # watershedharmonize
 
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/joelwise92/watershedharmonize/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/joelwise92/watershedharmonize/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
 Download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid.
 
 This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus the layer catalog, data dictionary, and EML metadata.
@@ -7,9 +11,11 @@ This package holds the functions from the [LRES 511 watershed pipeline](https://
 ## Install
 
 ```r
-# install.packages("remotes")
-remotes::install_github("joelwise92/watershedharmonize")
+install.packages("remotes")   # once, if you don't have it
+remotes::install_github("joelwise92/watershedharmonize", build_vignettes = TRUE)
 ```
+
+To install this exact release, use `"joelwise92/watershedharmonize@v0.1.0"`. If R offers to update other packages during the install, choosing "None" is fine.
 
 On Windows, packages install as prebuilt binaries. On macOS and Linux, `sf` and `terra` may build from source, which needs a compiler and the GDAL, GEOS, and PROJ libraries.
 

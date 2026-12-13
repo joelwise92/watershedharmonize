@@ -4,3 +4,8 @@
 ^README\.md$
 ^doc$
 ^Meta$
+^\.github$
+^1_input$
+^3_incremental$
+^4_product$
+^eml_settings\.yml$

@@ -1,3 +1,13 @@
+# watershedharmonize 0.1.1
+
+* README: install `remotes` first, build the vignette on install, and an
+  R-CMD-check badge (Windows, macOS, and Linux on GitHub Actions).
+* Vignette: editing `eml_settings.yml` is now its own step before
+  `build_eml()`, and the setup says to work in a project folder of its own.
+* `.gitignore` and `.Rbuildignore` exclude the data folders and
+  `eml_settings.yml`, so a test run inside the package folder can't be
+  committed or built into the package.
+
 # watershedharmonize 0.1.0
 
 First public release. Every function was checked against the LRES 511

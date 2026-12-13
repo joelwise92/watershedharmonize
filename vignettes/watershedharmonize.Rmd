@@ -1,8 +1,8 @@
 ---
-title: "Getting started"
+title: "Getting started: one watershed, start to finish"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting started}
+  %\VignetteIndexEntry{Getting started: one watershed, start to finish}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -40,7 +40,7 @@ LANDFIRE_EMAIL=you@example.edu
 
 then save the file and restart R.
 
-**Where files go.** Every function has folder arguments whose defaults follow
+**Where files go.** Work in a project folder of its own (in RStudio, File, New Project), not inside another package or project. Every function has folder arguments whose defaults follow
 one layout, relative to your working directory (an RStudio project folder
 works well):
 
@@ -171,10 +171,21 @@ dictionary <- build_data_dictionary(final_files)
 creator, and license that you write once. It needs the EML and yaml
 packages: `install.packages(c("EML", "yaml"))`.
 
+First copy the settings template into your project and open it:
+
 ```{r}
 file.copy(eml_settings_template(), "eml_settings.yml")
-# Edit eml_settings.yml: replace every [bracketed] value
+file.edit("eml_settings.yml")
+```
 
+**Before going on,** replace every `[bracketed]` value with your own title,
+abstract, name, organization, email, and license, and save the file. Keep
+the indentation as it is (spaces, not tabs). `build_eml()` stops with a list
+of anything still in brackets.
+
+Then build the metadata:
+
+```{r}
 build_eml(dictionary, catalog, ws_final, final_files, settings = "eml_settings.yml")
 ```
 
