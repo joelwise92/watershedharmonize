@@ -2,7 +2,7 @@
 
 Download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid.
 
-This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It is in early development: so far it covers the watershed boundary, streams, roads, soils, rainfall, forest structure, disturbance history, and the elevation layer.
+This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus the layer catalog, data dictionary, and EML metadata.
 
 ## Install
 
@@ -14,6 +14,8 @@ remotes::install_github("joelwise92/watershedharmonize")
 On Windows, packages install as prebuilt binaries. On macOS and Linux, `sf` and `terra` may build from source, which needs a compiler and the GDAL, GEOS, and PROJ libraries.
 
 ## Example
+
+For a full walk-through, including setup and metadata, see the [Getting started article](vignettes/watershedharmonize.Rmd) (`vignette("watershedharmonize")` after installing with `build_vignettes = TRUE`).
 
 ```r
 library(watershedharmonize)
@@ -81,6 +83,9 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `dem_tile_info()` | Source dates and vertical datum of a 3DEP tile |
 | `make_template()` | The common grid every layer is aligned to |
 | `harmonize_dem()` | Put the DEM on the common grid, masked to the watershed |
+| `build_layer_catalog()` | One row per layer: source, version, retrieval date, checksum, processing |
+| `build_data_dictionary()` | One row per variable: units, description, actual range |
+| `build_eml()` | Schema-valid EML metadata (needs the EML and yaml packages) |
 | `log_retrieval()` | Record a download in the retrieval log |
 
 ## License

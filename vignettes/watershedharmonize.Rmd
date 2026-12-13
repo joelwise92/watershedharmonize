@@ -1,0 +1,190 @@
+---
+title: "Getting started"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+# The code below downloads data from federal web services, so it is shown
+# but not run when this article is built.
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+This article builds a complete harmonized dataset for one HUC12 watershed:
+Upper Tenderfoot Creek, Montana (HUC12 100301030801). Every layer ends up in
+the same coordinate system (EPSG:5070, Conus Albers) and, for rasters, on the
+same 10 m grid, with consistent attribute names, units, and NoData values.
+Every download is recorded in a retrieval log, and the dataset finishes with
+a layer catalog, a data dictionary, and EML metadata.
+
+The whole run takes roughly 10 to 30 minutes, almost all of it waiting on
+the web services.
+
+## Before you start
+
+```{r}
+library(watershedharmonize)
+```
+
+**LANDFIRE email.** The forest and disturbance layers come from the LANDFIRE
+Product Service, which asks for an email address with each request (no
+account is needed). Save yours once per computer so it never appears in your
+scripts: run `usethis::edit_r_environ()`, add a line like
+
+```
+LANDFIRE_EMAIL=you@example.edu
+```
+
+then save the file and restart R.
+
+**Where files go.** Every function has folder arguments whose defaults follow
+one layout, relative to your working directory (an RStudio project folder
+works well):
+
+| Folder | Holds |
+| --- | --- |
+| `1_input/` | Downloads exactly as the provider sent them, their source metadata, and `retrieval_log.csv` |
+| `3_incremental/` | Intermediate files, such as clipped layers before their attributes are renamed |
+| `4_product/data/` | Final layers |
+| `4_product/` | Layer catalog, data dictionary, and `eml.xml` |
+
+Each `get_*()` function reuses a file that is already there, so rerunning a
+script after a service outage only downloads what is missing. Use
+`refresh = TRUE` to download again.
+
+## Find the watershed
+
+If you know a point but not the HUC12 code, look it up (longitude first):
+
+```{r}
+find_huc12(lon = -110.93, lat = 46.93)
+#>          huc12                   name states areasqkm
+#> 1 100301030801 Upper Tenderfoot Creek     MT   105.73
+```
+
+Then download the boundary. Everything else is requested for this boundary.
+
+```{r}
+ws_raw <- get_watershed("100301030801")
+```
+
+## Vector layers
+
+The boundary, streams, and roads stay as vectors. Each is reprojected (and
+streams and roads are clipped to the watershed), then
+`harmonize_attributes()` keeps, renames, and converts their attributes
+according to the crosswalk (see `crosswalk_path()`).
+
+```{r}
+ws_final <- harmonize_attributes(harmonize_watershed(ws_raw), "watershed_boundary")
+
+streams_raw   <- get_streams(ws_raw)
+streams_final <- harmonize_attributes(harmonize_streams(streams_raw, ws_raw), "streams")
+
+roads_raw   <- get_roads(ws_raw)
+roads_final <- harmonize_attributes(harmonize_roads(roads_raw, ws_raw), "roads")
+```
+
+Roads are USFS National Forest System roads only. A watershed with none gets
+an empty layer with the usual columns.
+
+## Raster layers on the common grid
+
+Each raster is reprojected onto the same grid (see `make_template()`) and
+masked to the watershed. Continuous values (elevation, rainfall) are
+resampled with bilinear interpolation; classes, years, and counts with
+nearest neighbor.
+
+```{r}
+# Elevation: USGS 3DEP 1/3 arc-second (about 10 m)
+dem_raw   <- get_dem(ws_raw)
+dem_final <- harmonize_dem(dem_raw, ws_raw)
+
+# Soil erodibility (K-factor) from SSURGO: whole soil, fine earth, and
+# percent of each map unit with no K
+soils_raw   <- get_soils(ws_raw)
+soils_final <- harmonize_soils(soils_raw, ws_raw)
+
+# Rainfall intensity from NOAA Atlas 14: 2-year storms of 30 min, 1 h, 6 h
+precip_raw   <- get_precip(ws_raw)
+precip_final <- harmonize_precip(precip_raw, ws_raw)
+
+# Forest canopy cover and height from LANDFIRE 2024
+forest_raw   <- get_forest(ws_raw)
+forest_final <- harmonize_forest(forest_raw, ws_raw)
+
+# Disturbance history from LANDFIRE, 1999-2025: last harvest, fire, and
+# insect year, number of disturbed years, and last severity
+dist_raw   <- get_disturbance(ws_raw)
+dist_final <- harmonize_disturbance(dist_raw, ws_raw)
+```
+
+Most choices are arguments. For example, a 100-year, 24-hour storm, or
+disturbance since 2015 only:
+
+```{r}
+get_precip(ws_raw, ari_years = 100, durations = "24h")
+get_disturbance(ws_raw, start_year = 2015)
+```
+
+The output grid is set the same way in every `harmonize_*()` function, with
+`crs` and `resolution_m`. Use the same values for every layer.
+
+## Metadata
+
+Three files describe the dataset. The **layer catalog** has one row per
+layer: where it came from, which version, when, its checksum, and how it was
+processed.
+
+```{r}
+catalog <- build_layer_catalog(
+  raw = list(watershed_boundary = ws_raw, dem = dem_raw, streams = streams_raw,
+             soils = soils_raw, precip = precip_raw, forest = forest_raw,
+             disturbance = dist_raw, roads = roads_raw),
+  harmonized = list(watershed_boundary = ws_final, dem = dem_final,
+                    streams = streams_final, soils = soils_final[1:3],
+                    precip = precip_final, forest = forest_final,
+                    disturbance = dist_final[1:5], roads = roads_final)
+)
+```
+
+The **data dictionary** has one row per variable, with its units,
+description, and actual range in this watershed. Vector layers are named by
+layer and rasters by variable, matching the crosswalk:
+
+```{r}
+final_files <- c(
+  list(watershed_boundary = ws_final, streams = streams_final, roads = roads_final,
+       dem = dem_final),
+  as.list(soils_final[c("soil_kw", "soil_kf", "soil_pct_no_k")]),
+  as.list(precip_final),
+  as.list(forest_final),
+  as.list(dist_final[1:5])
+)
+dictionary <- build_data_dictionary(final_files)
+```
+
+**EML** (Ecological Metadata Language) combines both with a title, abstract,
+creator, and license that you write once. It needs the EML and yaml
+packages: `install.packages(c("EML", "yaml"))`.
+
+```{r}
+file.copy(eml_settings_template(), "eml_settings.yml")
+# Edit eml_settings.yml: replace every [bracketed] value
+
+build_eml(dictionary, catalog, ws_final, final_files, settings = "eml_settings.yml")
+```
+
+The result, `4_product/eml.xml`, is checked against the EML schema and is
+ready for a repository such as HydroShare or the Environmental Data
+Initiative.
+
+## A different watershed
+
+Change the HUC12 code and run the same script. The package works anywhere
+in the lower 48 states, with two limits: NOAA Atlas 14 does not cover every
+state (Oregon and Washington, for example), and roads are National Forest
+System roads only.

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Getting started: one watershed, start to finish</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Getting started: one watershed, start to
+finish</h1>
+
+
+
+<p>This article builds a complete harmonized dataset for one HUC12
+watershed: Upper Tenderfoot Creek, Montana (HUC12 100301030801). Every
+layer ends up in the same coordinate system (EPSG:5070, Conus Albers)
+and, for rasters, on the same 10 m grid, with consistent attribute
+names, units, and NoData values. Every download is recorded in a
+retrieval log, and the dataset finishes with a layer catalog, a data
+dictionary, and EML metadata.</p>
+<p>The whole run takes roughly 10 to 30 minutes, almost all of it
+waiting on the web services.</p>
+<div id="before-you-start" class="section level2">
+<h2>Before you start</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(watershedharmonize)</span></code></pre></div>
+<p><strong>LANDFIRE email.</strong> The forest and disturbance layers
+come from the LANDFIRE Product Service, which asks for an email address
+with each request (no account is needed). Save yours once per computer
+so it never appears in your scripts: run
+<code>usethis::edit_r_environ()</code>, add a line like</p>
+<pre><code>LANDFIRE_EMAIL=you@example.edu</code></pre>
+<p>then save the file and restart R.</p>
+<p><strong>Where files go.</strong> Every function has folder arguments
+whose defaults follow one layout, relative to your working directory (an
+RStudio project folder works well):</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Folder</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>1_input/</code></td>
+<td>Downloads exactly as the provider sent them, their source metadata,
+and <code>retrieval_log.csv</code></td>
+</tr>
+<tr class="even">
+<td><code>3_incremental/</code></td>
+<td>Intermediate files, such as clipped layers before their attributes
+are renamed</td>
+</tr>
+<tr class="odd">
+<td><code>4_product/data/</code></td>
+<td>Final layers</td>
+</tr>
+<tr class="even">
+<td><code>4_product/</code></td>
+<td>Layer catalog, data dictionary, and <code>eml.xml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>get_*()</code> function reuses a file that is already
+there, so rerunning a script after a service outage only downloads what
+is missing. Use <code>refresh = TRUE</code> to download again.</p>
+</div>
+<div id="find-the-watershed" class="section level2">
+<h2>Find the watershed</h2>
+<p>If you know a point but not the HUC12 code, look it up (longitude
+first):</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">find_huc12</span>(<span class="at">lon =</span> <span class="sc">-</span><span class="fl">110.93</span>, <span class="at">lat =</span> <span class="fl">46.93</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt;          huc12                   name states areasqkm</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; 1 100301030801 Upper Tenderfoot Creek     MT   105.73</span></span></code></pre></div>
+<p>Then download the boundary. Everything else is requested for this
+boundary.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>ws_raw <span class="ot">&lt;-</span> <span class="fu">get_watershed</span>(<span class="st">&quot;100301030801&quot;</span>)</span></code></pre></div>
+</div>
+<div id="vector-layers" class="section level2">
+<h2>Vector layers</h2>
+<p>The boundary, streams, and roads stay as vectors. Each is reprojected
+(and streams and roads are clipped to the watershed), then
+<code>harmonize_attributes()</code> keeps, renames, and converts their
+attributes according to the crosswalk (see
+<code>crosswalk_path()</code>).</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>ws_final <span class="ot">&lt;-</span> <span class="fu">harmonize_attributes</span>(<span class="fu">harmonize_watershed</span>(ws_raw), <span class="st">&quot;watershed_boundary&quot;</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>streams_raw   <span class="ot">&lt;-</span> <span class="fu">get_streams</span>(ws_raw)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>streams_final <span class="ot">&lt;-</span> <span class="fu">harmonize_attributes</span>(<span class="fu">harmonize_streams</span>(streams_raw, ws_raw), <span class="st">&quot;streams&quot;</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>roads_raw   <span class="ot">&lt;-</span> <span class="fu">get_roads</span>(ws_raw)</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>roads_final <span class="ot">&lt;-</span> <span class="fu">harmonize_attributes</span>(<span class="fu">harmonize_roads</span>(roads_raw, ws_raw), <span class="st">&quot;roads&quot;</span>)</span></code></pre></div>
+<p>Roads are USFS National Forest System roads only. A watershed with
+none gets an empty layer with the usual columns.</p>
+</div>
+<div id="raster-layers-on-the-common-grid" class="section level2">
+<h2>Raster layers on the common grid</h2>
+<p>Each raster is reprojected onto the same grid (see
+<code>make_template()</code>) and masked to the watershed. Continuous
+values (elevation, rainfall) are resampled with bilinear interpolation;
+classes, years, and counts with nearest neighbor.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Elevation: USGS 3DEP 1/3 arc-second (about 10 m)</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>dem_raw   <span class="ot">&lt;-</span> <span class="fu">get_dem</span>(ws_raw)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>dem_final <span class="ot">&lt;-</span> <span class="fu">harmonize_dem</span>(dem_raw, ws_raw)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co"># Soil erodibility (K-factor) from SSURGO: whole soil, fine earth, and</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co"># percent of each map unit with no K</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>soils_raw   <span class="ot">&lt;-</span> <span class="fu">get_soils</span>(ws_raw)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>soils_final <span class="ot">&lt;-</span> <span class="fu">harmonize_soils</span>(soils_raw, ws_raw)</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co"># Rainfall intensity from NOAA Atlas 14: 2-year storms of 30 min, 1 h, 6 h</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>precip_raw   <span class="ot">&lt;-</span> <span class="fu">get_precip</span>(ws_raw)</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>precip_final <span class="ot">&lt;-</span> <span class="fu">harmonize_precip</span>(precip_raw, ws_raw)</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co"># Forest canopy cover and height from LANDFIRE 2024</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>forest_raw   <span class="ot">&lt;-</span> <span class="fu">get_forest</span>(ws_raw)</span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>forest_final <span class="ot">&lt;-</span> <span class="fu">harmonize_forest</span>(forest_raw, ws_raw)</span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co"># Disturbance history from LANDFIRE, 1999-2025: last harvest, fire, and</span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co"># insect year, number of disturbed years, and last severity</span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>dist_raw   <span class="ot">&lt;-</span> <span class="fu">get_disturbance</span>(ws_raw)</span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>dist_final <span class="ot">&lt;-</span> <span class="fu">harmonize_disturbance</span>(dist_raw, ws_raw)</span></code></pre></div>
+<p>Most choices are arguments. For example, a 100-year, 24-hour storm,
+or disturbance since 2015 only:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">get_precip</span>(ws_raw, <span class="at">ari_years =</span> <span class="dv">100</span>, <span class="at">durations =</span> <span class="st">&quot;24h&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">get_disturbance</span>(ws_raw, <span class="at">start_year =</span> <span class="dv">2015</span>)</span></code></pre></div>
+<p>The output grid is set the same way in every
+<code>harmonize_*()</code> function, with <code>crs</code> and
+<code>resolution_m</code>. Use the same values for every layer.</p>
+</div>
+<div id="metadata" class="section level2">
+<h2>Metadata</h2>
+<p>Three files describe the dataset. The <strong>layer catalog</strong>
+has one row per layer: where it came from, which version, when, its
+checksum, and how it was processed.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>catalog <span class="ot">&lt;-</span> <span class="fu">build_layer_catalog</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="at">raw =</span> <span class="fu">list</span>(<span class="at">watershed_boundary =</span> ws_raw, <span class="at">dem =</span> dem_raw, <span class="at">streams =</span> streams_raw,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>             <span class="at">soils =</span> soils_raw, <span class="at">precip =</span> precip_raw, <span class="at">forest =</span> forest_raw,</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>             <span class="at">disturbance =</span> dist_raw, <span class="at">roads =</span> roads_raw),</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="at">harmonized =</span> <span class="fu">list</span>(<span class="at">watershed_boundary =</span> ws_final, <span class="at">dem =</span> dem_final,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>                    <span class="at">streams =</span> streams_final, <span class="at">soils =</span> soils_final[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>],</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>                    <span class="at">precip =</span> precip_final, <span class="at">forest =</span> forest_final,</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>                    <span class="at">disturbance =</span> dist_final[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], <span class="at">roads =</span> roads_final)</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>)</span></code></pre></div>
+<p>The <strong>data dictionary</strong> has one row per variable, with
+its units, description, and actual range in this watershed. Vector
+layers are named by layer and rasters by variable, matching the
+crosswalk:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>final_files <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">watershed_boundary =</span> ws_final, <span class="at">streams =</span> streams_final, <span class="at">roads =</span> roads_final,</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>       <span class="at">dem =</span> dem_final),</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="fu">as.list</span>(soils_final[<span class="fu">c</span>(<span class="st">&quot;soil_kw&quot;</span>, <span class="st">&quot;soil_kf&quot;</span>, <span class="st">&quot;soil_pct_no_k&quot;</span>)]),</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="fu">as.list</span>(precip_final),</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="fu">as.list</span>(forest_final),</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="fu">as.list</span>(dist_final[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>])</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>)</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>dictionary <span class="ot">&lt;-</span> <span class="fu">build_data_dictionary</span>(final_files)</span></code></pre></div>
+<p><strong>EML</strong> (Ecological Metadata Language) combines both
+with a title, abstract, creator, and license that you write once. It
+needs the EML and yaml packages:
+<code>install.packages(c(&quot;EML&quot;, &quot;yaml&quot;))</code>.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">file.copy</span>(<span class="fu">eml_settings_template</span>(), <span class="st">&quot;eml_settings.yml&quot;</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co"># Edit eml_settings.yml: replace every [bracketed] value</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="fu">build_eml</span>(dictionary, catalog, ws_final, final_files, <span class="at">settings =</span> <span class="st">&quot;eml_settings.yml&quot;</span>)</span></code></pre></div>
+<p>The result, <code>4_product/eml.xml</code>, is checked against the
+EML schema and is ready for a repository such as HydroShare or the
+Environmental Data Initiative.</p>
+</div>
+<div id="a-different-watershed" class="section level2">
+<h2>A different watershed</h2>
+<p>Change the HUC12 code and run the same script. The package works
+anywhere in the lower 48 states, with two limits: NOAA Atlas 14 does not
+cover every state (Oregon and Washington, for example), and roads are
+National Forest System roads only.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

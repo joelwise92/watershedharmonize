@@ -27,6 +27,8 @@ Functions so far:
 \item \code{\link[=get_dem]{get_dem()}}: download the 3DEP 10 m elevation model, with tile metadata.
 \item \code{\link[=harmonize_dem]{harmonize_dem()}}: put the DEM on the common grid, masked to the watershed.
 \item \code{\link[=make_template]{make_template()}}: the common grid itself, shared by every layer.
+\item \code{\link[=build_layer_catalog]{build_layer_catalog()}}, \code{\link[=build_data_dictionary]{build_data_dictionary()}}, \code{\link[=build_eml]{build_eml()}}: the layer catalog, data dictionary, and EML metadata.
+\item \code{\link[=describe_layer]{describe_layer()}}, \code{\link[=processing_notes]{processing_notes()}}, \code{\link[=eml_settings_template]{eml_settings_template()}}: helpers for the metadata.
 \item \code{\link[=log_retrieval]{log_retrieval()}}: the provenance record for each download.
 \item \code{\link[=dem_tile_info]{dem_tile_info()}}: source dates and vertical datum of a 3DEP tile.
 }

@@ -1,0 +1,291 @@
+#' Describe a raster or vector file
+#'
+#' Reports a layer's type, coordinate system, resolution, and size. Grids
+#' inside zip files (such as NOAA Atlas 14 or LANDFIRE downloads) are read in
+#' place. A raster with no coordinate system is reported as "not defined in
+#' source file".
+#'
+#' @param file Path to a GeoTIFF, ASCII grid, zip holding one of those, or a
+#'   vector file that sf can read.
+#'
+#' @return A list with `type`, `crs`, `resolution` (`NA` for vectors), and
+#'   `size`.
+#'
+#' @export
+#' @examples
+#' f <- tempfile(fileext = ".tif")
+#' terra::writeRaster(terra::rast(nrows = 2, ncols = 3, vals = 1:6), f)
+#' describe_layer(f)
+describe_layer <- function(file) {
+  if (grepl("\\.zip$", file)) {
+    inner <- grep("\\.(asc|tif)$", utils::unzip(file, list = TRUE)$Name, value = TRUE)[1]
+    if (is.na(inner)) stop("No .asc or .tif grid inside ", file, call. = FALSE)
+    file <- paste0("/vsizip/", normalizePath(file, winslash = "/"), "/", inner)
+  }
+  if (grepl("\\.(tif|asc)$", file)) {
+    r   <- terra::rast(file)
+    crs <- terra::crs(r, describe = TRUE)
+    list(
+      type       = "raster",
+      crs        = if (terra::crs(r) == "") "not defined in source file"
+                   else paste0(crs$authority, ":", crs$code, " (", crs$name, ")"),
+      resolution = paste(signif(terra::res(r), 6), collapse = " x "),
+      size       = paste(terra::nrow(r), "rows x", terra::ncol(r), "cols")
+    )
+  } else {
+    v   <- sf::st_read(file, quiet = TRUE)
+    crs <- sf::st_crs(v)
+    list(
+      type       = paste("vector", as.character(sf::st_geometry_type(v, by_geometry = FALSE))),
+      crs        = paste0("EPSG:", crs$epsg, " (", crs$Name, ")"),
+      resolution = NA_character_,
+      size       = paste(nrow(v), "features")
+    )
+  }
+}
+
+#' How each layer is processed
+#'
+#' One sentence or paragraph per layer describing what the package's
+#' `harmonize_*()` function does to it. [build_layer_catalog()] copies these
+#' into the catalog, and [build_eml()] copies them into the EML methods. If
+#' you process a layer differently, change its note:
+#' `notes <- processing_notes(); notes["dem"] <- "..."`. The notes go into
+#' XML, so avoid the characters `<` and `>`.
+#'
+#' @return A named character vector, named by layer: `watershed_boundary`,
+#'   `dem`, `streams`, `soils`, `precip`, `forest`, `disturbance`, `roads`.
+#'
+#' @export
+#' @examples
+#' processing_notes()[["soils"]]
+processing_notes <- function() {
+  c(
+    watershed_boundary = "Reprojected to output CRS; attributes renamed and converted per crosswalk.",
+    dem     = paste("Reprojected and resampled (bilinear) to common grid; masked to watershed;",
+                    "no pit or flat filling; elevations keep the source vertical datum (see",
+                    "version); NoData = -9999."),
+    streams = "Reprojected to output CRS; clipped to watershed; attributes renamed and converted per crosswalk.",
+    soils   = paste("Component K from first horizon with a value; map unit K as component-percent",
+                    "weighted mean of components with K (kwfact and kffact separately); percent of",
+                    "map unit without K recorded; polygons rasterized to common grid (cell centers);",
+                    "masked to watershed; NoData = -9999."),
+    precip  = paste("Grids read from original zips; NAD83 geographic assigned where the grid has",
+                    "no CRS; cropped to watershed + 2 km; depth (0.001 in) converted to intensity",
+                    "(mm/hr) using crosswalk factors; resampled (bilinear) from ~800 m to common",
+                    "grid; masked to watershed; NoData = -9999."),
+    forest  = paste("LANDFIRE products requested in output CRS; canopy height converted from",
+                    "decimeters to meters; resampled from 30 m to common grid with nearest",
+                    "neighbor (classed values); masked to watershed; NoData = -9999."),
+    disturbance = paste("Annual codes translated with each year's own LANDFIRE attribute table;",
+                        "LANDFIRE DIST_TYPE values grouped into harvest, fire, insect, and other per",
+                        "the disturbance groups table; LANDFIRE SEVERITY labels ranked 1 (low or",
+                        "unburned), 2 (medium or moderate), 3 (high) by their first word, and 0 when",
+                        "the label is not a severity class (e.g. No Severity). Summarized per cell at",
+                        "30 m: each group keeps its own most recent year, so a cell with insect",
+                        "mortality that later burned has both an insect year and a fire year;",
+                        "dist_last_severity is the severity of the most recent disturbance of any",
+                        "group; dist_count is the number of years with any disturbance. Every source",
+                        "label with its assigned group and rank is listed in the watershed's",
+                        "disturbance_codes_[HUC12].csv. Resampled to common grid with",
+                        "nearest neighbor; masked to watershed; NoData = -9999."),
+    roads   = paste("National Forest System roads only (no county, state, or private roads);",
+                    "reprojected to output CRS; clipped to watershed; attributes renamed and",
+                    "converted per crosswalk (GIS miles to km). road_length_km describes the",
+                    "whole road segment, not the clipped piece.")
+  )
+}
+
+# Package functions that retrieve and process each layer.
+layer_functions <- c(
+  watershed_boundary = "get_watershed(); harmonize_watershed(); harmonize_attributes()",
+  dem         = "get_dem(); harmonize_dem()",
+  streams     = "get_streams(); harmonize_streams(); harmonize_attributes()",
+  soils       = "get_soils(); harmonize_soils()",
+  precip      = "get_precip(); harmonize_precip()",
+  forest      = "get_forest(); harmonize_forest()",
+  disturbance = "get_disturbance(); harmonize_disturbance()",
+  roads       = "get_roads(); harmonize_roads(); harmonize_attributes()"
+)
+
+#' Build the layer catalog
+#'
+#' Writes one row per layer combining the retrieval log (source, version,
+#' retrieval date, checksum) with the properties of the raw and harmonized
+#' files (see [describe_layer()]), how the layer was processed (see
+#' [processing_notes()]), and the functions and code version that made it.
+#'
+#' Each layer is matched to the log row for its exact raw file, not just the
+#' newest row for the layer, so a log shared by several watersheds still
+#' gives the right entry. A layer can have several files (soils has two);
+#' the first is described and all are listed.
+#'
+#' @param raw,harmonized Named lists of file paths, one element per layer.
+#'   Names must match the layer names in the retrieval log (such as
+#'   `watershed_boundary`, `dem`, `streams`, `soils`, `precip`, `forest`,
+#'   `disturbance`, `roads`).
+#' @param log_path The retrieval log; see [log_retrieval()].
+#' @param processing Processing note for each layer, named by layer.
+#' @param code_version Text identifying the code that made the files, such as
+#'   a git commit. The package version is always recorded as well.
+#' @param out_file Where to write the catalog.
+#'
+#' @return The path of the catalog (CSV).
+#'
+#' @export
+#' @examples
+#' \dontrun{
+#' build_layer_catalog(
+#'   raw        = list(watershed_boundary = ws_raw, dem = dem_file),
+#'   harmonized = list(watershed_boundary = ws_final, dem = dem_final))
+#' }
+build_layer_catalog <- function(raw, harmonized,
+                                log_path = "1_input/retrieval_log.csv",
+                                processing = processing_notes(),
+                                code_version = NA_character_,
+                                out_file = "4_product/layer_catalog.csv") {
+  if (is.null(names(raw)) || !all(names(raw) %in% names(harmonized))) {
+    stop("`raw` and `harmonized` must be lists named by layer, with the same names.",
+         call. = FALSE)
+  }
+  log     <- utils::read.csv(log_path, stringsAsFactors = FALSE)
+  version <- paste0("watershedharmonize ", utils::packageVersion("watershedharmonize"),
+                    if (!is.na(code_version)) paste0("; ", code_version))
+
+  rows <- lapply(names(raw), function(layer) {
+    raw_files <- unname(unlist(raw[[layer]]))
+    out_files <- unname(unlist(harmonized[[layer]]))
+    match <- log[log$layer == layer & grepl(raw_files[1], log$file, fixed = TRUE), ]
+    if (nrow(match) == 0) {
+      stop("No retrieval log entry for ", raw_files[1], " in ", log_path,
+           ". Download it again with refresh = TRUE so it is logged.", call. = FALSE)
+    }
+    entry <- utils::tail(match, 1)
+    md5   <- if (is.null(entry$md5) || is.na(entry$md5)) {
+      "not recorded (downloaded before checksums were logged)"
+    } else entry$md5
+    nat <- describe_layer(raw_files[1])
+    out <- describe_layer(out_files[1])
+    note <- if (layer %in% names(processing)) unname(processing[[layer]]) else NA_character_
+    fun  <- if (layer %in% names(layer_functions)) unname(layer_functions[[layer]]) else NA_character_
+    data.frame(
+      layer             = layer,
+      source            = entry$source,
+      source_url        = entry$url,
+      version           = entry$version,
+      retrieved         = entry$retrieved,
+      source_md5        = md5,
+      data_type         = out$type,
+      native_crs        = nat$crs,
+      native_resolution = nat$resolution,
+      output_crs        = out$crs,
+      output_resolution = out$resolution,
+      output_size       = out$size,
+      processing        = note,
+      functions         = fun,
+      code_version      = version,
+      raw_file          = paste(raw_files, collapse = "; "),
+      harmonized_file   = paste(out_files, collapse = "; "),
+      stringsAsFactors  = FALSE
+    )
+  })
+  catalog <- do.call(rbind, rows)
+  dir.create(dirname(out_file), recursive = TRUE, showWarnings = FALSE)
+  utils::write.csv(catalog, out_file, row.names = FALSE)
+  out_file
+}
+
+#' Build the data dictionary
+#'
+#' Writes one row per variable in the final dataset, combining the crosswalk
+#' (name, units, description, and how the value was derived) with the actual
+#' values in the final files: data type, range, and, for vector layers, the
+#' number of missing values.
+#'
+#' @param files Named list of final file paths. Names match crosswalk layers:
+#'   vector layers by layer (`watershed_boundary`, `streams`, `roads`), and
+#'   rasters by variable (`dem`, `soil_kw`, `precip_2yr_30m`, ...).
+#' @param crosswalk_file Crosswalk table; see [crosswalk_path()].
+#' @param out_file Where to write the dictionary.
+#'
+#' @return The path of the data dictionary (CSV).
+#'
+#' @export
+#' @examples
+#' \dontrun{
+#' build_data_dictionary(list(watershed_boundary = ws_final, dem = dem_final))
+#' }
+build_data_dictionary <- function(files, crosswalk_file = crosswalk_path(),
+                                  out_file = "4_product/data_dictionary.csv") {
+  cw <- utils::read.csv(crosswalk_file, colClasses = "character", na.strings = "")
+  cw <- cw[toupper(cw$keep) == "TRUE" & cw$layer %in% names(files), ]
+  if (nrow(cw) == 0) {
+    stop("None of the names in `files` match a kept crosswalk layer in ", crosswalk_file,
+         call. = FALSE)
+  }
+
+  rows <- lapply(seq_len(nrow(cw)), function(i) {
+    row  <- cw[i, ]
+    file <- unlist(files[[row$layer]])[1]
+    is_raster <- grepl("\\.tif$", file)
+    if (is_raster) {
+      r   <- terra::rast(file)
+      mm  <- terra::global(r, c("min", "max"), na.rm = TRUE)
+      # A layer with no values at all (e.g. no harvest recorded) gives NaN
+      rng <- if (!is.finite(mm$min)) "no values (none recorded)" else
+        paste(signif(mm$min, 6), "to", signif(mm$max, 6))
+      vals <- list(type = "numeric (raster)", range = rng, n_missing = NA_integer_)
+    } else {
+      d <- sf::st_drop_geometry(sf::st_read(file, quiet = TRUE))
+      if (!row$harmonized_name %in% names(d)) {
+        stop("Column ", row$harmonized_name, " is not in ", file,
+             ". Was it made with harmonize_attributes() and this crosswalk?", call. = FALSE)
+      }
+      vals <- summarize_values(d[[row$harmonized_name]])
+    }
+
+    steps <- c(
+      if (!identical(row$source_attribute, row$harmonized_name))
+        paste0(if (is_raster) "derived from " else "renamed from ", row$source_attribute),
+      if (!is.na(row$nodata_source)) paste0("source NoData ", row$nodata_source, " set to NA"),
+      if (!is.na(row$multiply_by))   paste0("multiplied by ", row$multiply_by,
+                                            " (", row$source_units, " to ", row$units, ")"),
+      if (!is.na(row$units) && row$units == "date") "converted to date"
+    )
+
+    data.frame(
+      variable         = row$harmonized_name,
+      layer            = row$layer,
+      description      = row$description,
+      units            = ifelse(is.na(row$units), "", row$units),
+      data_type        = vals$type,
+      range            = vals$range,
+      n_missing        = vals$n_missing,
+      source_attribute = row$source_attribute,
+      processing       = paste(steps, collapse = "; "),
+      stringsAsFactors = FALSE
+    )
+  })
+  dictionary <- do.call(rbind, rows)
+  dir.create(dirname(out_file), recursive = TRUE, showWarnings = FALSE)
+  utils::write.csv(dictionary, out_file, row.names = FALSE)
+  out_file
+}
+
+# Data type, range, and missing count of one column.
+summarize_values <- function(x) {
+  # Large whole numbers (IDs such as nhdplus_id) are written in full, not in
+  # scientific notation, which would hide their digits
+  fmt <- function(v) {
+    if (is.numeric(v) && abs(v) >= 1e6 && v == round(v)) {
+      format(v, scientific = FALSE, big.mark = "")
+    } else format(v)
+  }
+  rng <- if (is.numeric(x) || inherits(x, "Date")) {
+    if (all(is.na(x))) NA_character_
+    else paste(fmt(min(x, na.rm = TRUE)), "to", fmt(max(x, na.rm = TRUE)))
+  } else {
+    paste(length(unique(stats::na.omit(x))), "distinct values")
+  }
+  list(type = class(x)[1], range = rng, n_missing = sum(is.na(x)))
+}

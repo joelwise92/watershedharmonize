@@ -1,3 +1,52 @@
+# watershedharmonize 0.1.0
+
+First public release. Every function was checked against the LRES 511
+watershed pipeline on Upper Tenderfoot Creek, MT (HUC12 100301030801):
+each layer's grid and values are identical.
+
+* **Watershed:** `find_huc12()`, `get_watershed()`, `harmonize_watershed()`.
+* **Elevation:** `get_dem()`, `dem_tile_info()`, `make_template()`,
+  `harmonize_dem()` (USGS 3DEP 1/3 arc-second, on a shared 10 m grid in
+  EPSG:5070).
+* **Streams:** `get_streams()`, `harmonize_streams()` (NHDPlus HR).
+* **Roads:** `get_roads()`, `harmonize_roads()` (USFS National Forest System
+  roads).
+* **Soils:** `get_soils()`, `soil_k_by_mapunit()`, `harmonize_soils()`
+  (SSURGO K-factors).
+* **Rainfall:** `get_precip()`, `harmonize_precip()`,
+  `atlas14_volumes_path()` (NOAA Atlas 14 intensity for any return period
+  and duration).
+* **Forest:** `get_forest()`, `harmonize_forest()` (LANDFIRE canopy cover
+  and height).
+* **Disturbance:** `get_disturbance()`, `harmonize_disturbance()`,
+  `landfire_dist_products_path()`, `dist_type_groups_path()` (LANDFIRE
+  Annual Disturbance for any year range).
+* **Attributes:** `harmonize_attributes()`, `crosswalk_path()`.
+* **Provenance and metadata:** `log_retrieval()`, `describe_layer()`,
+  `processing_notes()`, `build_layer_catalog()`, `build_data_dictionary()`,
+  `build_eml()`, `eml_settings_template()`.
+* Vignette: `vignette("watershedharmonize")`.
+
+Downloads are reused when present, retried after pauses when a service does
+not respond, and stop with a message naming the service when it is down. The
+LANDFIRE email is read from `LANDFIRE_EMAIL` and never written to any file.
+
+# watershedharmonize 0.0.0.9011
+
+* Added the vignette "Getting started: one watershed, start to finish"
+  (`vignette("watershedharmonize")`), which builds the full dataset and its
+  metadata for Upper Tenderfoot Creek, MT.
+
+# watershedharmonize 0.0.0.9010
+
+* Added metadata: `build_layer_catalog()` (source, version, checksum, and
+  processing for each layer), `build_data_dictionary()` (every variable with
+  its units, description, and actual range), and `build_eml()` (schema-valid
+  EML with checksums, NoData codes, severity code lists, custom units, and an
+  optional change history). Helpers: `describe_layer()`, `processing_notes()`,
+  and `eml_settings_template()`. EML and yaml are optional; only
+  `build_eml()` needs them.
+
 # watershedharmonize 0.0.0.9009
 
 * `get_disturbance()`: the attribute-table address moved from the argument

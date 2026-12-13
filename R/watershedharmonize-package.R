@@ -19,6 +19,8 @@
 #' * [get_dem()]: download the 3DEP 10 m elevation model, with tile metadata.
 #' * [harmonize_dem()]: put the DEM on the common grid, masked to the watershed.
 #' * [make_template()]: the common grid itself, shared by every layer.
+#' * [build_layer_catalog()], [build_data_dictionary()], [build_eml()]: the layer catalog, data dictionary, and EML metadata.
+#' * [describe_layer()], [processing_notes()], [eml_settings_template()]: helpers for the metadata.
 #' * [log_retrieval()]: the provenance record for each download.
 #' * [dem_tile_info()]: source dates and vertical datum of a 3DEP tile.
 #'

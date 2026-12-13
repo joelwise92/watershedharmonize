@@ -1,0 +1,31 @@
+# Settings for the EML metadata written by watershedharmonize::build_eml().
+# Everything else in the metadata comes from the data dictionary, the layer
+# catalog, and the files themselves. Replace every [bracketed] value.
+
+title: "[Short title of the dataset]"
+
+abstract: >
+  [What the dataset contains, where it came from, and what it is for.
+  A few sentences.]
+
+creator:
+  given_name: "[Given name]"
+  sur_name: "[Family name]"
+  organization: "[Organization]"
+  email: "[you@example.edu]"
+
+keywords:
+  - watershed
+  - data harmonization
+
+intellectual_rights: >
+  [License for the dataset, such as CC BY 4.0. Source data from USGS, NRCS,
+  NOAA, LANDFIRE, and the USDA Forest Service are public domain.]
+
+methods_overview: >
+  Each layer was downloaded by script with the watershedharmonize R package,
+  saved unchanged with its source metadata, and logged with its source,
+  version, and retrieval date. Layers were then reprojected to a common
+  coordinate reference system, resampled to a common grid, masked to the
+  watershed, and harmonized to consistent attribute names, units, and NoData
+  values using a documented crosswalk. The steps below describe each layer.
