@@ -1,0 +1,22 @@
+# watershedharmonize 0.0.0.9001
+
+* Added the watershed boundary: `get_watershed()` and `harmonize_watershed()`.
+* Added attribute harmonization: `harmonize_attributes()` with the default
+  crosswalk in `inst/extdata/crosswalk.csv` (`crosswalk_path()`). Users can
+  pass their own crosswalk to keep fields the default drops.
+* Changed from the pipeline versions: `get_watershed()` takes the HUC12 code
+  instead of the config and checks it is 12 digits given as text;
+  `harmonize_attributes()` takes `layer` second and the crosswalk as an
+  optional argument; an unknown layer name now stops instead of writing an
+  empty layer.
+
+# watershedharmonize 0.0.0.9000
+
+* First functions, moved from the LRES 511 watershed pipeline
+  (github.com/joelwise92/lres511-watershed-pipeline):
+  `find_huc12()`, `get_dem()`, `dem_tile_info()`, `harmonize_dem()`,
+  `make_template()`, and `log_retrieval()`.
+* Changed from the pipeline versions: file locations and grid settings are
+  now arguments (with the pipeline's folders as defaults) rather than fixed
+  paths and a config list. `harmonize_dem()` takes `crs` and `resolution_m`
+  instead of `config`.

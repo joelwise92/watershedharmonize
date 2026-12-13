@@ -1,0 +1,17 @@
+#' watershedharmonize: public geospatial data for HUC12 watersheds
+#'
+#' Download public geospatial layers for a 12-digit hydrologic unit (HUC12)
+#' watershed, record where each came from, and put them on a common grid.
+#'
+#' Functions so far:
+#' * [find_huc12()]: the HUC12 that contains a point.
+#' * [get_watershed()], [harmonize_watershed()]: download a HUC12 boundary and reproject it.
+#' * [harmonize_attributes()], [crosswalk_path()]: rename and convert a vector layer's attributes with a crosswalk.
+#' * [get_dem()]: download the 3DEP 10 m elevation model, with tile metadata.
+#' * [harmonize_dem()]: put the DEM on the common grid, masked to the watershed.
+#' * [make_template()]: the common grid itself, shared by every layer.
+#' * [log_retrieval()]: the provenance record for each download.
+#' * [dem_tile_info()]: source dates and vertical datum of a 3DEP tile.
+#'
+#' @keywords internal
+"_PACKAGE"

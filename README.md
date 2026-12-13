@@ -1,0 +1,55 @@
+# watershedharmonize
+
+Download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid.
+
+This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It is in early development: so far it covers the watershed boundary and the elevation layer.
+
+## Install
+
+```r
+# install.packages("remotes")
+remotes::install_github("joelwise92/watershedharmonize")
+```
+
+On Windows, packages install as prebuilt binaries. On macOS and Linux, `sf` and `terra` may build from source, which needs a compiler and the GDAL, GEOS, and PROJ libraries.
+
+## Example
+
+```r
+library(watershedharmonize)
+
+# Which HUC12 contains this point? (longitude first)
+find_huc12(lon = -110.93, lat = 46.93)
+#>          huc12                         name states areasqkm
+#> 1 100301030801 Upper Tenderfoot Creek ...      MT   105.73
+
+# Download its boundary, reproject it, and rename its attributes
+ws_raw <- get_watershed("100301030801")
+ws     <- harmonize_attributes(harmonize_watershed(ws_raw), "watershed_boundary")
+
+# Download its 10 m DEM and put it on the common grid:
+# EPSG:5070, 10 m cells snapped to whole multiples
+dem_raw <- get_dem(ws_raw)
+dem     <- harmonize_dem(dem_raw, ws_raw, crs = 5070, resolution_m = 10)
+```
+
+Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by default) with its source, version, date, and MD5 checksum.
+
+## Functions
+
+| Function | What it does |
+| --- | --- |
+| `find_huc12()` | The HUC12 that contains a point |
+| `get_watershed()` | Download a HUC12 boundary from the Watershed Boundary Dataset |
+| `harmonize_watershed()` | Reproject the boundary to the output coordinate system |
+| `harmonize_attributes()` | Rename and convert a vector layer's attributes with a crosswalk |
+| `crosswalk_path()` | The package's default crosswalk, to read or copy and edit |
+| `get_dem()` | Download the USGS 3DEP 1/3 arc-second DEM for a watershed, with each tile's metadata |
+| `dem_tile_info()` | Source dates and vertical datum of a 3DEP tile |
+| `make_template()` | The common grid every layer is aligned to |
+| `harmonize_dem()` | Put the DEM on the common grid, masked to the watershed |
+| `log_retrieval()` | Record a download in the retrieval log |
+
+## License
+
+MIT

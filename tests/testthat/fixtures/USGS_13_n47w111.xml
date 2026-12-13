@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <dataqual>
+    <lineage>
+      <srcinfo>
+        <srctime>
+          <timeinfo><rngdates><begdate>19580101</begdate><enddate>19781231</enddate></rngdates></timeinfo>
+        </srctime>
+      </srcinfo>
+      <srcinfo>
+        <srctime>
+          <timeinfo><sngdate><caldate>20221007</caldate></sngdate></timeinfo>
+        </srctime>
+      </srcinfo>
+    </lineage>
+  </dataqual>
+  <idinfo>
+    <timeperd><timeinfo><rngdates><begdate>19580101</begdate><enddate>20221007</enddate></rngdates></timeinfo></timeperd>
+  </idinfo>
+  <spref>
+    <vertdef><altsys><altdatum>North American Vertical Datum of 1988</altdatum></altsys></vertdef>
+  </spref>
+</metadata>
