@@ -1,13 +1,14 @@
 Package: watershedharmonize
 Title: Download and Harmonize Public Geospatial Data for HUC12 Watersheds
-Version: 0.0.0.9001
+Version: 0.0.0.9002
 Authors@R:
     person("Joel", "Wise", email = "joel.wise@student.montana.edu",
            role = c("aut", "cre"))
 Description: Functions that download public geospatial layers for a
     12-digit hydrologic unit (HUC12) watershed in the lower 48 United States,
     record where each came from, and put them on a common grid. This first
-    release covers the USGS Watershed Boundary Dataset, attribute
+    release covers the USGS Watershed Boundary Dataset, NHDPlus High
+    Resolution streams, attribute
     harmonization with a crosswalk, and the USGS 3D Elevation Program (3DEP)
     1/3 arc-second elevation model.
 License: MIT + file LICENSE

@@ -1,3 +1,11 @@
+# watershedharmonize 0.0.0.9002
+
+* Added streams: `get_streams()` (NHDPlus HR network flowlines, queried in
+  tiles with retries) and `harmonize_streams()`. Their attributes use the
+  `"streams"` rows of the default crosswalk.
+* The tiling, retry, and clipping steps are now separate internal functions,
+  so they are tested without contacting the service.
+
 # watershedharmonize 0.0.0.9001
 
 * Added the watershed boundary: `get_watershed()` and `harmonize_watershed()`.
