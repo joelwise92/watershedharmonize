@@ -14,6 +14,8 @@
 #' * [get_roads()], [harmonize_roads()]: download USFS National Forest System roads and clip them.
 #' * [get_roads_tiger()], [get_roads_blm()]: Census and BLM roads, as separate layers.
 #' * [get_ownership()], [harmonize_ownership()]: land ownership and management from PAD-US.
+#' * [get_gauges()], [get_streamflow()], [harmonize_gauges()], [harmonize_streamflow()]: USGS gauges and daily discharge.
+#' * [get_landcover()], [harmonize_landcover()], [nlcd_classes_path()]: USGS Annual NLCD land cover.
 #' * [get_soils()], [harmonize_soils()]: download SSURGO soils and grid their K-factors.
 #' * [soil_k_by_mapunit()]: one K-factor per map unit from component and horizon records.
 #' * [get_precip()], [harmonize_precip()]: download NOAA Atlas 14 rainfall grids and convert them to intensity on the common grid.

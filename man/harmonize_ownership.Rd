@@ -43,7 +43,9 @@ becomes one polygon labeled "Private or unknown", so the layer covers
 the whole watershed.
 \item \strong{A raster} on the common grid (see \code{\link[=make_template]{make_template()}}) coding each cell
 by land manager name, with 0 for private or unknown, plus a legend table
-with each code's manager name, manager type, and area. Each cell takes
+with each code's manager name, manager type, and area. The raster carries
+the manager names too (in a companion \code{.tif.aux.xml} file), so maps label
+managers by name; keep that file with the GeoTIFF. Each cell takes
 the area under its center; where PAD-US areas overlap, fee land wins over
 other categories.
 }

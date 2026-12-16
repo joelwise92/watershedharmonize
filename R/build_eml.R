@@ -70,10 +70,12 @@ build_eml <- function(dictionary_file, catalog_file, watershed_file, files, sett
 
   make_entity <- function(layer, file) {
     is_raster <- grepl("\\.tif$", file)
-    fmt <- if (is_raster) "GeoTIFF (cloud-optimized)" else "GeoPackage"
+    fmt <- if (is_raster) "GeoTIFF (cloud-optimized)" else
+      if (grepl("\\.csv$", file)) "CSV" else "GeoPackage"
     list(
       entityName        = basename(file),
-      entityDescription = paste0(if (is_raster) "Raster" else "Vector", " layer '", layer,
+      entityDescription = paste0(if (is_raster) "Raster" else if (fmt == "CSV") "Table" else "Vector",
+                                 " layer '", layer,
                                  "' for HUC12 ", huc, "; EPSG:", crs,
                                  if (is_raster) paste0("; ", resolution_m, " m grid") else ""),
       physical = list(
@@ -243,6 +245,7 @@ eml_unit_map <- c(
   "km2"                     = "squareKilometer",
   "m/m"                     = "meterPerMeter",
   "mm/hr"                   = "millimeterPerHour",
+  "m3/s"                    = "cubicMetersPerSecond",
   "%"                       = "percent",
   "year"                    = "nominalYear",
   "K-factor (US customary)" = "kFactorUSCustomary"
@@ -250,18 +253,20 @@ eml_unit_map <- c(
 
 eml_custom_units <- data.frame(
   id             = c("squareKilometer", "meterPerMeter", "millimeterPerHour",
-                     "percent", "kFactorUSCustomary"),
-  unitType       = c("area", "dimensionless", "speed", "dimensionless", "dimensionless"),
+                     "percent", "kFactorUSCustomary", "cubicMetersPerSecond"),
+  unitType       = c("area", "dimensionless", "speed", "dimensionless", "dimensionless",
+                     "volumetricRate"),
   parentSI       = c("squareMeter", "dimensionless", "metersPerSecond", "dimensionless",
-                     "dimensionless"),
-  multiplierToSI = c("1000000", "1", "0.0000002777778", "0.01", "1"),
+                     "dimensionless", "cubicMetersPerSecond"),
+  multiplierToSI = c("1000000", "1", "0.0000002777778", "0.01", "1", "1"),
   description    = c("square kilometer",
                      "meters of elevation change per meter of distance",
                      "millimeters per hour",
                      "percent",
                      paste("soil erodibility K-factor in US customary units",
                            "(ton acre hour per hundred acre foot ton-force inch);",
-                           "listed as dimensionless only for EML unit typing")),
+                           "listed as dimensionless only for EML unit typing"),
+                     "cubic meters per second"),
   stringsAsFactors = FALSE
 )
 
@@ -295,7 +300,16 @@ eml_attribute_table <- function(dict, layer, is_raster) {
   # Identifiers and codes are labels, not quantities, even when stored as
   # numbers (e.g. nhdplus_id, hydro_seq, feature_code): describe them as text
   is_id    <- grepl("(_id|_seq|_code)$", d$variable)
-  is_coded <- d$variable %in% eml_code_lists$attributeName
+  # NLCD land cover years get the 16 class codes
+  lc_vars <- d$variable[grepl("^land_cover_[0-9]{4}$", d$variable)]
+  code_lists <- eml_code_lists
+  if (length(lc_vars) > 0) {
+    cl <- utils::read.csv(nlcd_classes_path())
+    code_lists <- rbind(code_lists, do.call(rbind, lapply(lc_vars, function(v)
+      data.frame(attributeName = v, code = as.character(cl$code), definition = cl$class,
+                 stringsAsFactors = FALSE))))
+  }
+  is_coded <- d$variable %in% code_lists$attributeName
   cls  <- ifelse(is_coded, "factor",
                  ifelse(d$data_type == "character" | is_id, "character",
                         ifelse(d$data_type == "Date", "Date", "numeric")))
@@ -323,7 +337,7 @@ eml_attribute_table <- function(dict, layer, is_raster) {
                                                "boundary or no source value")
   }
   list(attrs = attrs, cls = cls,
-       codes = eml_code_lists[eml_code_lists$attributeName %in% d$variable, ])
+       codes = code_lists[code_lists$attributeName %in% d$variable, ])
 }
 
 # The EML attributeList for one layer.

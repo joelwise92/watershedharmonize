@@ -64,10 +64,16 @@ huc12s_in <- function(huc) {
 #'   `4_product/`.
 #' @param layers Layers to build, from `"dem"`, `"streams"`, `"roads"` (Forest
 #'   Service), `"roads_tiger"` (Census), `"roads_blm"` (BLM), `"ownership"`
-#'   (PAD-US), `"soils"`, `"precip"`, `"forest"`, and `"disturbance"`. The watershed boundary is
-#'   always built.
+#'   (PAD-US), `"landcover"` (Annual NLCD), `"soils"`, `"precip"`, `"forest"`,
+#'   `"disturbance"`, and, if
+#'   asked for, `"gauges"` (USGS gauges and their daily discharge; needs the
+#'   dataRetrieval package). The watershed boundary is always built.
 #' @param crs EPSG code of the output coordinate system.
 #' @param resolution_m Cell size of the common grid in meters.
+#' @param gauge_buffer_m With `"gauges"`, distance around the watershed to
+#'   search for gauges, in meters.
+#' @param landcover_years With `"landcover"`, years of Annual NLCD land cover;
+#'   `NULL` for the latest year available.
 #' @param email Your email address for LANDFIRE requests (forest and
 #'   disturbance); see [get_forest()].
 #' @param eml_settings Optional settings for [build_eml()]. Without them, no
@@ -90,12 +96,14 @@ huc12s_in <- function(huc) {
 #' }
 build_watershed <- function(huc12, project_dir = ".",
                             layers = c("dem", "streams", "roads", "roads_tiger", "roads_blm",
-                                       "ownership", "soils", "precip", "forest", "disturbance"),
-                            crs = 5070, resolution_m = 10,
+                                       "ownership", "landcover", "soils", "precip", "forest",
+                                       "disturbance"),
+                            crs = 5070, resolution_m = 10, gauge_buffer_m = 0,
+                            landcover_years = NULL,
                             email = Sys.getenv("LANDFIRE_EMAIL"),
                             eml_settings = NULL, code_version = NA_character_, map = TRUE) {
-  all_layers <- c("dem", "streams", "roads", "roads_tiger", "roads_blm", "ownership", "soils",
-                  "precip", "forest", "disturbance")
+  all_layers <- c("dem", "streams", "roads", "roads_tiger", "roads_blm", "ownership",
+                  "landcover", "soils", "precip", "forest", "disturbance", "gauges")
   unknown <- setdiff(layers, all_layers)
   if (length(unknown) > 0) {
     stop("Unknown layer(s): ", paste(unknown, collapse = ", "), ". Choose from ",
@@ -164,6 +172,12 @@ build_watershed <- function(huc12, project_dir = ".",
                                 meta_dir = meta("ownership"), log_path = p$log),
        function(r) harmonize_ownership(r, ws_raw, crs = crs, resolution_m = resolution_m,
                                        clip_dir = p$clipped, out_dir = p$data))
+  step("landcover",
+       function() get_landcover(ws_raw, years = landcover_years,
+                                out_dir = file.path(p$input, "landcover"),
+                                meta_dir = meta("landcover"), log_path = p$log),
+       function(r) harmonize_landcover(r, ws_raw, crs = crs, resolution_m = resolution_m,
+                                       out_dir = p$data))
   step("soils",
        function() get_soils(ws_raw, out_dir = file.path(p$input, "soils"),
                             meta_dir = meta("soils"), log_path = p$log),
@@ -187,6 +201,20 @@ build_watershed <- function(huc12, project_dir = ".",
        function(r) harmonize_disturbance(r, ws_raw, crs = crs, resolution_m = resolution_m,
                                          out_dir = p$data)[1:5])
 
+  if ("gauges" %in% layers) {
+    step("gauges",
+         function() get_gauges(ws_raw, buffer_m = gauge_buffer_m,
+                               out_dir = file.path(p$input, "streamflow"), log_path = p$log),
+         function(r) harmonize_gauges(r, crs = crs, clip_dir = p$clipped, out_dir = p$data))
+    if (!is.null(raw$gauges) && nrow(sf::st_read(raw$gauges, quiet = TRUE)) > 0) {
+      layers <- c(layers, "streamflow")
+      step("streamflow",
+           function() get_streamflow(raw$gauges, out_dir = file.path(p$input, "streamflow"),
+                                     log_path = p$log),
+           function(r) harmonize_streamflow(r, out_dir = p$data))
+    }
+  }
+
   files <- dictionary_files(final)
   out <- function(name, ext) file.path(p$product, paste0(name, "_", huc12, ext))
   metadata <- list()
@@ -205,6 +233,7 @@ build_watershed <- function(huc12, project_dir = ".",
       plot_watershed(ws_final, dem_file = final$dem, streams_file = final$streams,
                      roads_file = unlist(final[intersect(c("roads", "roads_tiger", "roads_blm"),
                                                          names(final))]),
+                     gauges_file = final$gauges,
                      crs = crs, out_file = out("map", ".png")),
       error = function(e) {
         warning("HUC12 ", huc12, ": the map could not be drawn (", conditionMessage(e), ").",
@@ -243,8 +272,10 @@ build_watershed <- function(huc12, project_dir = ".",
 #' }
 build_watersheds <- function(huc12s, project_dir = ".",
                              layers = c("dem", "streams", "roads", "roads_tiger", "roads_blm",
-                                        "ownership", "soils", "precip", "forest", "disturbance"),
-                             crs = 5070, resolution_m = 10,
+                                        "ownership", "landcover", "soils", "precip", "forest",
+                                        "disturbance"),
+                             crs = 5070, resolution_m = 10, gauge_buffer_m = 0,
+                             landcover_years = NULL,
                              email = Sys.getenv("LANDFIRE_EMAIL"),
                              eml_settings = NULL, code_version = NA_character_, map = TRUE) {
   huc12s <- unique(as.character(huc12s))
@@ -263,7 +294,8 @@ build_watersheds <- function(huc12s, project_dir = ".",
     start <- Sys.time()
     res <- tryCatch(
       build_watershed(h, project_dir = project_dir, layers = layers, crs = crs,
-                      resolution_m = resolution_m, email = email,
+                      resolution_m = resolution_m, gauge_buffer_m = gauge_buffer_m,
+                      landcover_years = landcover_years, email = email,
                       eml_settings = eml_settings, code_version = code_version, map = map),
       error = function(e) e)
     minutes <- round(as.numeric(difftime(Sys.time(), start, units = "mins")), 1)
@@ -309,7 +341,8 @@ dictionary_files <- function(final) {
     if (layer == "ownership") {
       files$ownership <- unname(f[["ownership"]])
       files$ownership_manager <- unname(f[["ownership_manager"]])
-    } else if (layer %in% c("watershed_boundary", "streams", "roads", "roads_tiger", "roads_blm", "dem")) {
+    } else if (layer %in% c("watershed_boundary", "streams", "roads", "roads_tiger", "roads_blm",
+                            "dem", "gauges", "streamflow")) {
       files[[layer]] <- unname(unlist(f))[1]
     } else {
       files <- c(files, as.list(f))

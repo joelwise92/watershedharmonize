@@ -114,6 +114,19 @@ own_final <- harmonize_ownership(own_raw, ws_raw)
 read.csv(own_final[["legend"]])
 ```
 
+Stream gauges and daily discharge come from the USGS Water Data APIs, through
+the dataRetrieval package (`install.packages("dataRetrieval")`). Many HUC12s
+have no gauge inside them, so search a little beyond the boundary. USGS
+limits requests per hour; a free API key, saved as `API_USGS_PAT` in your
+`.Renviron`, raises the limit.
+
+```{r}
+gauges_raw <- get_gauges(ws_raw, buffer_m = 5000)
+q_raw      <- get_streamflow(gauges_raw, start = "2000-10-01")
+gauges_final <- harmonize_gauges(gauges_raw)
+q_final      <- harmonize_streamflow(q_raw)
+```
+
 ## Raster layers on the common grid
 
 Each raster is reprojected onto the same grid (see `make_template()`) and
@@ -125,6 +138,11 @@ nearest neighbor.
 # Elevation: USGS 3DEP 1/3 arc-second (about 10 m)
 dem_raw   <- get_dem(ws_raw)
 dem_final <- harmonize_dem(dem_raw, ws_raw)
+
+# Land cover from USGS Annual NLCD: the latest year, or any years since 1985
+lc_raw   <- get_landcover(ws_raw)                     # e.g. years = c(1985, 2005, 2025)
+lc_final <- harmonize_landcover(lc_raw, ws_raw)
+read.csv(lc_final[["land_cover_summary"]])
 
 # Soil erodibility (K-factor) from SSURGO: whole soil, fine earth, and
 # percent of each map unit with no K

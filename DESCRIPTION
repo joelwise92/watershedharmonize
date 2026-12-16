@@ -29,6 +29,7 @@ Imports:
     stats,
     xml2
 Suggests:
+    dataRetrieval,
     EML,
     knitr,
     rmarkdown,

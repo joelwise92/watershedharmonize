@@ -22,6 +22,8 @@ Functions so far:
 \item \code{\link[=get_roads]{get_roads()}}, \code{\link[=harmonize_roads]{harmonize_roads()}}: download USFS National Forest System roads and clip them.
 \item \code{\link[=get_roads_tiger]{get_roads_tiger()}}, \code{\link[=get_roads_blm]{get_roads_blm()}}: Census and BLM roads, as separate layers.
 \item \code{\link[=get_ownership]{get_ownership()}}, \code{\link[=harmonize_ownership]{harmonize_ownership()}}: land ownership and management from PAD-US.
+\item \code{\link[=get_gauges]{get_gauges()}}, \code{\link[=get_streamflow]{get_streamflow()}}, \code{\link[=harmonize_gauges]{harmonize_gauges()}}, \code{\link[=harmonize_streamflow]{harmonize_streamflow()}}: USGS gauges and daily discharge.
+\item \code{\link[=get_landcover]{get_landcover()}}, \code{\link[=harmonize_landcover]{harmonize_landcover()}}, \code{\link[=nlcd_classes_path]{nlcd_classes_path()}}: USGS Annual NLCD land cover.
 \item \code{\link[=get_soils]{get_soils()}}, \code{\link[=harmonize_soils]{harmonize_soils()}}: download SSURGO soils and grid their K-factors.
 \item \code{\link[=soil_k_by_mapunit]{soil_k_by_mapunit()}}: one K-factor per map unit from component and horizon records.
 \item \code{\link[=get_precip]{get_precip()}}, \code{\link[=harmonize_precip]{harmonize_precip()}}: download NOAA Atlas 14 rainfall grids and convert them to intensity on the common grid.

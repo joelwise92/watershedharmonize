@@ -68,7 +68,9 @@ get_ownership <- function(watershed_file,
 #'   the whole watershed.
 #' * **A raster** on the common grid (see [make_template()]) coding each cell
 #'   by land manager name, with 0 for private or unknown, plus a legend table
-#'   with each code's manager name, manager type, and area. Each cell takes
+#'   with each code's manager name, manager type, and area. The raster carries
+#'   the manager names too (in a companion `.tif.aux.xml` file), so maps label
+#'   managers by name; keep that file with the GeoTIFF. Each cell takes
 #'   the area under its center; where PAD-US areas overlap, fee land wins over
 #'   other categories.
 #'
@@ -144,12 +146,17 @@ harmonize_ownership <- function(ownership_file, watershed_file, crs = 5070, reso
   r <- terra::cover(burn(pad[is_fee, ]), burn(pad[!is_fee, ]))
   r <- terra::mask(r, terra::vect(ws))
   names(r) <- "ownership_manager"
+  counts <- terra::freq(r)   # before labels are attached, so values are codes
+
+  # Store manager names with the codes, so maps and GIS programs show names.
+  # They are kept in a companion file (.tif.aux.xml) next to the GeoTIFF.
+  levels(r) <- data.frame(value = c(0L, seq_along(names_found)),
+                          manager = c("Private or unknown", names_found))
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   raster_out <- file.path(out_dir, paste0("ownership_manager_", huc, "_", resolution_m, "m.tif"))
   terra::writeRaster(r, raster_out, filetype = "COG", datatype = "INT2S", NAflag = -9999,
                      overwrite = TRUE)
 
-  counts <- terra::freq(r)
   legend <- data.frame(code = c(0L, seq_along(names_found)),
                        manager_name = c("Private or unknown", names_found))
   legend$manager_type <- vapply(legend$manager_name, function(n) {

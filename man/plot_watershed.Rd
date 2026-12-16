@@ -9,6 +9,7 @@ plot_watershed(
   dem_file = NULL,
   streams_file = NULL,
   roads_file = NULL,
+  gauges_file = NULL,
   crs = 5070,
   main = NULL,
   out_file = NULL,
@@ -28,6 +29,10 @@ such as the results of \code{\link[=harmonize_streams]{harmonize_streams()}} and
 before or after \code{\link[=harmonize_attributes]{harmonize_attributes()}}. \code{roads_file} can hold several
 paths (for example Forest Service, Census, and BLM roads); all are drawn
 as roads.}
+
+\item{gauges_file}{Optional path to gauge points, such as the result of
+\code{\link[=harmonize_gauges]{harmonize_gauges()}}; drawn as yellow triangles. Gauges outside the map
+area (found with a search buffer) are not shown.}
 
 \item{crs}{EPSG code of the coordinate system to draw in.}
 

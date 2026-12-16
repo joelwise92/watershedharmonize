@@ -179,3 +179,26 @@ ownership,GAP_Sts,TRUE,gap_status,,,,,"GAP status code, 1 (most protected) to 4"
 ownership,Src_Date,TRUE,source_date,,,,,Date of the source data
 ownership,GIS_Acres,TRUE,area_km2_whole,acres,km2,0.004046856,,PAD-US area of the whole PAD-US polygon (not the clipped piece)
 ownership_manager,ownership_file,TRUE,ownership_manager_code,,,,,"Land manager code per cell: 0 private or unknown, other codes listed with manager names in ownership_legend_[HUC12].csv"
+gauges,monitoring_location_id,TRUE,gauge_id,,,,,"USGS monitoring location identifier, e.g. USGS-06077200"
+gauges,monitoring_location_name,TRUE,gauge_name,,,,,USGS monitoring location name
+gauges,site_type,TRUE,site_type,,,,,USGS site type
+gauges,drainage_area,TRUE,drainage_area_km2,mi2,km2,2.58998811,,Drainage area above the gauge as published by USGS
+gauges,contributing_drainage_area,TRUE,contributing_area_km2,mi2,km2,2.58998811,,Contributing drainage area above the gauge as published by USGS
+gauges,hydrologic_unit_code,TRUE,gauge_huc,,,,,Hydrologic unit code of the gauge location as published by USGS
+gauges,time_series_id,TRUE,time_series_id,,,,,USGS identifier of the daily mean discharge time series
+gauges,begin,TRUE,record_begin,,date,,,First date of the daily discharge record
+gauges,end,TRUE,record_end,,date,,,Last date of the daily discharge record
+gauges,inside_watershed,TRUE,inside_watershed,,,,,"TRUE if the gauge is inside the watershed, FALSE if only within the search buffer"
+streamflow,gauge_id,TRUE,gauge_id,,,,,USGS monitoring location identifier
+streamflow,date,TRUE,date,,date,,,Local date of the daily value
+streamflow,discharge_m3s,TRUE,discharge_m3s,ft3/s,m3/s,,,"Daily mean discharge, converted from ft3/s (x 0.0283168466)"
+streamflow,approval_status,TRUE,approval_status,,,,,"USGS approval status: Approved, or Provisional (may be revised)"
+streamflow,qualifier,TRUE,qualifier,,,,,"USGS qualifiers, e.g. ice-affected or estimated"
+land_cover_{year},nlcd_land_cover,TRUE,land_cover_{year},,,,,"Annual NLCD land cover class code for the year (16 classes, see nlcd_classes.csv); 30 m source resampled by nearest neighbor"
+impervious_{year},nlcd_impervious,TRUE,impervious_pct_{year},%,%,,,"Annual NLCD fractional impervious surface for the year; 30 m source resampled bilinearly"
+land_cover_summary,year,TRUE,year,,,,,Annual NLCD map year
+land_cover_summary,class_code,TRUE,class_code,,,,,NLCD land cover class code
+land_cover_summary,class_name,TRUE,class_name,,,,,NLCD land cover class name
+land_cover_summary,class_group,TRUE,class_group,,,,,"Broader NLCD class group (Forest, Developed, Wetlands, ...)"
+land_cover_summary,area_km2,TRUE,area_km2,km2,km2,,,Area of the class in the watershed for the year
+land_cover_summary,percent_of_watershed,TRUE,percent_of_watershed,%,%,,,Share of the watershed's mapped area in the class for the year

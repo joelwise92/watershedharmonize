@@ -56,7 +56,9 @@ test_that("harmonize_ownership fills private ground, rasterizes managers, and bu
   expect_equal(leg$manager_name, c("Private or unknown", "BLM", "USFS"))
   expect_equal(sum(leg$area_km2), 0.01, tolerance = 1e-6)
   r <- terra::rast(out[["ownership_manager"]])
-  at <- function(x, y) terra::extract(r, cbind(x, y))[[1]]
+  at <- function(x, y) unname(terra::values(r)[terra::cellFromXY(r, cbind(x, y)), 1])
+  expect_true(terra::is.factor(r))
+  expect_equal(terra::cats(r)[[1]]$manager[terra::cats(r)[[1]]$value == 0], "Private or unknown")
   expect_equal(at(15, 50), leg$code[leg$manager_name == "USFS"])
   expect_equal(at(85, 50), leg$code[leg$manager_name == "BLM"])
   expect_equal(at(55, 50), 0)

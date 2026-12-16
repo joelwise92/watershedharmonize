@@ -6,7 +6,7 @@
 
 Download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid.
 
-This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads (Forest Service, Census, and BLM), land ownership, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus the layer catalog, data dictionary, and EML metadata.
+This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads (Forest Service, Census, and BLM), land ownership, USGS stream gauges and discharge, Annual NLCD land cover, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus the layer catalog, data dictionary, and EML metadata.
 
 ## Install
 
@@ -78,6 +78,11 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `get_roads_blm()` | Download BLM roads, primitive roads, and trails, in pages with retries |
 | `get_ownership()` | Download USGS PAD-US land ownership and management areas |
 | `harmonize_ownership()` | Clip ownership to the watershed (uncovered ground = private or unknown) and grid the land manager |
+| `get_gauges()` | Find USGS stream gauges with daily discharge in or near a watershed |
+| `get_streamflow()` | Download their daily discharge in one request |
+| `harmonize_gauges()`, `harmonize_streamflow()` | Reproject gauges; convert discharge to m3/s |
+| `get_landcover()` | Download USGS Annual NLCD land cover or impervious surface for any years since 1985 |
+| `harmonize_landcover()` | Put land cover on the common grid and tabulate class areas per year |
 | `get_soils()` | Download SSURGO map unit polygons and horizon records from Soil Data Access |
 | `soil_k_by_mapunit()` | One K-factor per map unit: first horizon with a value, weighted by component percent |
 | `harmonize_soils()` | Grid whole-soil K, fine-earth K, and percent without K, masked to the watershed |

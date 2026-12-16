@@ -7,10 +7,12 @@
 build_watershed(
   huc12,
   project_dir = ".",
-  layers = c("dem", "streams", "roads", "roads_tiger", "roads_blm", "ownership", "soils",
-    "precip", "forest", "disturbance"),
+  layers = c("dem", "streams", "roads", "roads_tiger", "roads_blm", "ownership",
+    "landcover", "soils", "precip", "forest", "disturbance"),
   crs = 5070,
   resolution_m = 10,
+  gauge_buffer_m = 0,
+  landcover_years = NULL,
   email = Sys.getenv("LANDFIRE_EMAIL"),
   eml_settings = NULL,
   code_version = NA_character_,
@@ -25,12 +27,20 @@ build_watershed(
 
 \item{layers}{Layers to build, from \code{"dem"}, \code{"streams"}, \code{"roads"} (Forest
 Service), \code{"roads_tiger"} (Census), \code{"roads_blm"} (BLM), \code{"ownership"}
-(PAD-US), \code{"soils"}, \code{"precip"}, \code{"forest"}, and \code{"disturbance"}. The watershed boundary is
-always built.}
+(PAD-US), \code{"landcover"} (Annual NLCD), \code{"soils"}, \code{"precip"}, \code{"forest"},
+\code{"disturbance"}, and, if
+asked for, \code{"gauges"} (USGS gauges and their daily discharge; needs the
+dataRetrieval package). The watershed boundary is always built.}
 
 \item{crs}{EPSG code of the output coordinate system.}
 
 \item{resolution_m}{Cell size of the common grid in meters.}
+
+\item{gauge_buffer_m}{With \code{"gauges"}, distance around the watershed to
+search for gauges, in meters.}
+
+\item{landcover_years}{With \code{"landcover"}, years of Annual NLCD land cover;
+\code{NULL} for the latest year available.}
 
 \item{email}{Your email address for LANDFIRE requests (forest and
 disturbance); see \code{\link[=get_forest]{get_forest()}}.}

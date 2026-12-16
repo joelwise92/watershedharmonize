@@ -55,7 +55,8 @@ describe_layer <- function(file) {
 #'
 #' @return A named character vector, named by layer: `watershed_boundary`,
 #'   `dem`, `streams`, `soils`, `precip`, `forest`, `disturbance`, `roads`,
-#'   `roads_tiger`, `roads_blm`, `ownership`, `terrain`, `connectivity`.
+#'   `roads_tiger`, `roads_blm`, `ownership`, `landcover`, `gauges`, `streamflow`, `terrain`,
+#'   `connectivity`.
 #'
 #' @export
 #' @examples
@@ -108,6 +109,19 @@ processing_notes <- function() {
                       "rasterized to the common grid by cell center (fee land over other",
                       "categories where areas overlap), 0 = private or unknown, codes listed in",
                       "ownership_legend_[HUC12].csv; masked to watershed."),
+    landcover = paste("USGS Annual NLCD land cover (30 m, 16 classes) for the watershed plus",
+                      "300 m, from the MRLC Web Coverage Service or the Source Cooperative copy",
+                      "of the USGS mosaics (source and collection in the retrieval log); resampled to the common",
+                      "grid by nearest neighbor (each 30 m cell becomes 9 cells of the same",
+                      "class); masked to watershed; class names stored with the raster; class",
+                      "areas and percents per year in land_cover_summary_[HUC12].csv."),
+    gauges = paste("USGS monitoring locations with a daily mean discharge series (parameter",
+                   "00060, statistic 00003) within the search buffer of the watershed, one",
+                   "record per gauge (primary series); reprojected to output CRS; attributes",
+                   "renamed and converted per crosswalk (drainage areas from mi2 to km2)."),
+    streamflow = paste("USGS daily mean discharge for those gauges, requested together;",
+                       "converted from ft3/s to m3/s; approval status (Approved or",
+                       "Provisional) and qualifiers kept as published."),
     terrain = paste("Derived from the harmonized DEM: closed depressions filled (Planchon and",
                     "Darboux 2002, 1 mm per cell gradient across filled areas) for flow routing",
                     "only; slope of the filled surface in m/m from the eight surrounding cells;",
@@ -139,7 +153,10 @@ layer_functions <- c(
   roads       = "get_roads(); harmonize_roads(); harmonize_attributes()",
   roads_tiger = "get_roads_tiger(); harmonize_roads(); harmonize_attributes()",
   roads_blm   = "get_roads_blm(); harmonize_roads(); harmonize_attributes()",
-  ownership   = "get_ownership(); harmonize_ownership()"
+  ownership   = "get_ownership(); harmonize_ownership()",
+  landcover   = "get_landcover(); harmonize_landcover()",
+  gauges      = "get_gauges(); harmonize_gauges()",
+  streamflow  = "get_streamflow(); harmonize_streamflow()"
 )
 
 #' Build the layer catalog
@@ -256,6 +273,7 @@ build_layer_catalog <- function(raw, harmonized,
 build_data_dictionary <- function(files, crosswalk_file = crosswalk_path(),
                                   out_file = "4_product/data_dictionary.csv") {
   cw <- utils::read.csv(crosswalk_file, colClasses = "character", na.strings = "")
+  cw <- expand_year_rows(cw, names(files))
   cw <- cw[toupper(cw$keep) == "TRUE" & cw$layer %in% names(files), ]
   if (nrow(cw) == 0) {
     stop("None of the names in `files` match a kept crosswalk layer in ", crosswalk_file,
@@ -274,7 +292,8 @@ build_data_dictionary <- function(files, crosswalk_file = crosswalk_path(),
         paste(signif(mm$min, 6), "to", signif(mm$max, 6))
       vals <- list(type = "numeric (raster)", range = rng, n_missing = NA_integer_)
     } else {
-      d <- sf::st_drop_geometry(sf::st_read(file, quiet = TRUE))
+      d <- if (grepl("\\.csv$", file)) utils::read.csv(file, stringsAsFactors = FALSE) else
+        sf::st_drop_geometry(sf::st_read(file, quiet = TRUE))
       if (!row$harmonized_name %in% names(d)) {
         stop("Column ", row$harmonized_name, " is not in ", file,
              ". Was it made with harmonize_attributes() and this crosswalk?", call. = FALSE)
@@ -308,6 +327,26 @@ build_data_dictionary <- function(files, crosswalk_file = crosswalk_path(),
   dir.create(dirname(out_file), recursive = TRUE, showWarnings = FALSE)
   utils::write.csv(dictionary, out_file, row.names = FALSE)
   out_file
+}
+
+# Crosswalk rows for layers that have one variable per year use "{year}" in
+# their names (land_cover_{year}); turn each into a row for every matching
+# layer in `layers` (land_cover_2005, land_cover_2025, ...).
+expand_year_rows <- function(cw, layers) {
+  templ <- grepl("\\{year\\}", cw$layer)
+  if (!any(templ)) return(cw)
+  extra <- do.call(rbind, lapply(which(templ), function(i) {
+    pattern <- paste0("^", sub("\\{year\\}", "([0-9]{4})", cw$layer[i]), "$")
+    hits <- layers[grepl(pattern, layers)]
+    if (length(hits) == 0) return(NULL)
+    yrs <- sub(pattern, "\\1", hits)
+    rows <- cw[rep(i, length(hits)), ]
+    rows$layer <- hits
+    rows$harmonized_name <- vapply(yrs, function(y) sub("\\{year\\}", y, cw$harmonized_name[i]), "")
+    rows$description <- paste0(rows$description, " (", yrs, ")")
+    rows
+  }))
+  rbind(cw[!templ, ], extra)
 }
 
 # Data type, range, and missing count of one column.

@@ -18,6 +18,9 @@
 #'   before or after [harmonize_attributes()]. `roads_file` can hold several
 #'   paths (for example Forest Service, Census, and BLM roads); all are drawn
 #'   as roads.
+#' @param gauges_file Optional path to gauge points, such as the result of
+#'   [harmonize_gauges()]; drawn as yellow triangles. Gauges outside the map
+#'   area (found with a search buffer) are not shown.
 #' @param crs EPSG code of the coordinate system to draw in.
 #' @param main Title. By default the watershed name and HUC12, when the
 #'   boundary has them.
@@ -36,7 +39,7 @@
 #' plot_watershed(ws_final, dem_file = dem_final, out_file = "watershed_map.png")
 #' }
 plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
-                           roads_file = NULL, crs = 5070, main = NULL,
+                           roads_file = NULL, gauges_file = NULL, crs = 5070, main = NULL,
                            out_file = NULL, width = 8, height = 8, res = 200) {
   ws <- sf::st_transform(sf::st_read(watershed_file, quiet = TRUE), crs)
   if (is.null(main)) main <- map_title(ws)
@@ -97,6 +100,14 @@ plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
     key <- add_key(key, "Streams", "#1f5fa8", 1.5, 1)
   }
   terra::lines(ws_v, col = "black", lwd = 2)
+  if (!is.null(gauges_file)) {
+    g <- sf::st_transform(sf::st_read(gauges_file, quiet = TRUE), crs)
+    if (nrow(g) > 0) {
+      terra::points(terra::vect(g), pch = 24, bg = "#f2c14e", col = "black", cex = 1.3)
+    }
+    key$label <- c(key$label, "USGS gauge"); key$col <- c(key$col, "black")
+    key$lwd <- c(key$lwd, NA); key$lty <- c(key$lty, NA); key$pch <- c(rep(NA, length(key$label) - 1), 24)
+  }
 
   # terra limits drawing to the map area; lift that limit so the legend's
   # sample lines are not cut off in some plot windows (such as RStudio's)
@@ -110,7 +121,8 @@ plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
   x0 <- terra::xmin(e); x1 <- terra::xmax(e); y0 <- terra::ymin(e); y1 <- terra::ymax(e)
   pad <- 0.02 * max(x1 - x0, y1 - y0)
   graphics::legend(x0 + pad, y0 + pad, xjust = 0, yjust = 0, legend = key$label, col = key$col, lwd = key$lwd,
-                   lty = key$lty, bg = grDevices::adjustcolor("white", 0.8),
+                   lty = key$lty, pch = key$pch, pt.bg = "#f2c14e", pt.cex = 1.2,
+                   bg = grDevices::adjustcolor("white", 0.8),
                    box.col = NA, cex = 0.85, seg.len = 2.5, xpd = NA)
   km <- nice_km((x1 - x0) / 4000)
   terra::sbar(km * 1000, xy = c(x1 - pad - km * 1000, y0 + 2 * pad), type = "bar", divs = 2,

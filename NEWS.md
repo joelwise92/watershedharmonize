@@ -1,5 +1,28 @@
 # watershedharmonize (development version)
 
+* Added land cover: `get_landcover()` downloads USGS Annual NLCD (land cover
+  or fractional impervious surface, any year from 1985 on, the latest by
+  default). It tries the MRLC Web Coverage Service first and, if that
+  fails, reads the watershed's window from the Source Cooperative public copy
+  of the USGS Cloud-Optimized GeoTIFF mosaics (Collection 1.1, 1985-2024);
+  `source` picks one. The log records which was used. `harmonize_landcover()`
+  grids it and tabulates class areas per year. `build_watershed()` builds
+  the latest year by default (`landcover_years`). `nlcd_classes_path()` gives
+  the 16 classes.
+* Land cover and land manager rasters now carry their class and manager
+  names (in a `.tif.aux.xml` companion file), so maps label them by name.
+* Crosswalk rows can use `{year}` for layers with one variable per year.
+
+* Added stream gauges and discharge from the USGS Water Data APIs (through
+  the new `read_waterdata_*()` functions in dataRetrieval, an optional
+  dependency): `get_gauges()` finds gauges with daily mean discharge in or
+  near a watershed, `get_streamflow()` downloads all of them in one request,
+  `harmonize_gauges()` and `harmonize_streamflow()` tidy them (m3/s).
+  `build_watershed(layers = c(..., "gauges"), gauge_buffer_m = )` builds
+  them; maps can show gauges. Rate-limit errors point to a free USGS API key
+  (`API_USGS_PAT`).
+* The data dictionary and EML now describe CSV tables.
+
 * Added land ownership: `get_ownership()` (USGS PAD-US fee-manager areas)
   and `harmonize_ownership()` (a clipped vector layer covering the whole
   watershed, with uncovered ground labeled "Private or unknown", plus a
