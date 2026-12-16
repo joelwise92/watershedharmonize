@@ -38,9 +38,9 @@ files (see \code{\link[=describe_layer]{describe_layer()}}), how the layer was p
 \code{\link[=processing_notes]{processing_notes()}}), and the functions and code version that made it.
 }
 \details{
-Each layer is matched to the log row for its exact raw file, not just the
-newest row for the layer, so a log shared by several watersheds still
-gives the right entry. A layer can have several files (soils has two);
+Each layer is matched to the newest log row that lists all of its raw
+files, not just the newest row for the layer, so a log shared by several
+watersheds still gives the right entry. A layer can have several files (soils has two);
 the first is described and all are listed.
 }
 \examples{

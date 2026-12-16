@@ -1,3 +1,40 @@
+# watershedharmonize (development version)
+
+* Added weight helpers for `connectivity_index()`: `cover_weight()` (from
+  canopy cover, with user-set end points) and `disturbance_weight()` (a
+  C-factor style weight from disturbance type, severity, and years since,
+  using a table you fill in from `disturbance_weight_template()`; the
+  package ships no C values).
+
+* `get_soils()` now puts the HUC12 in the names of its two metadata tables
+  (`ssurgo_survey_areas_<HUC12>.csv`, `ssurgo_mapunits_<HUC12>.csv`), so
+  watersheds in one project no longer overwrite each other's.
+
+* Added `connectivity_index()`: the index of sediment connectivity of
+  Borselli et al. (2008) as adapted by Cavalli et al. (2013), with
+  D-infinity upslope area (Tarboton 1997), D8 downslope paths to the NHD
+  streams, bounded slope, and a roughness, uniform, or user-supplied
+  weighting factor. Also writes the weight and the D-infinity contributing
+  area.
+
+* Added `terrain_layers()`: filled DEM (Planchon-Darboux), slope (m/m), D8
+  flow direction, and contributing area (km2) from the harmonized DEM, in
+  plain R. These have crosswalk rows, so the data dictionary and EML
+  describe them, with flow-direction codes listed in the EML.
+
+* Added `build_watershed()`, which runs every step for one HUC12 (downloads,
+  harmonizing, catalog, dictionary, optional EML, and a map), and
+  `build_watersheds()`, which runs many in one project, keeps going when one
+  fails, and saves a summary table. `huc12s_in()` lists the HUC12s inside a
+  HUC8 or HUC10. A layer that fails (such as rainfall outside Atlas 14) is
+  recorded and the others continue.
+* `build_layer_catalog()` now matches each layer to the log entry that lists
+  all of its raw files, so watersheds sharing a download get their own entry.
+
+* Added `plot_watershed()`: one map of elevation over a hillshade with the
+  boundary, streams (thicker for higher Strahler order), and roads, a scale
+  bar, and a north arrow; drawn in the plot window or saved as a PNG.
+
 # watershedharmonize 0.1.1
 
 * README: install `remotes` first, build the vignette on install, and an

@@ -1,6 +1,6 @@
 Package: watershedharmonize
 Title: Download and Harmonize Public Geospatial Data for HUC12 Watersheds
-Version: 0.1.1
+Version: 0.1.1.9000
 Authors@R:
     person("Joel", "Wise", email = "joel.wise@student.montana.edu",
            role = c("aut", "cre"))

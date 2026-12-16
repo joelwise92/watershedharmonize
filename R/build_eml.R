@@ -267,7 +267,7 @@ eml_custom_units <- data.frame(
 
 # Coded variables: each code and its definition, written as an enumerated
 # domain instead of a number with units.
-eml_code_lists <- data.frame(
+eml_code_lists <- rbind(data.frame(
   attributeName = "dist_last_severity",
   code          = c("0", "1", "2", "3"),
   definition    = c(
@@ -279,7 +279,13 @@ eml_code_lists <- data.frame(
           "(e.g. Medium, Medium-High, Moderate, Moderate-Low, Moderate-High)"),
     "High: LANDFIRE SEVERITY label beginning with High"),
   stringsAsFactors = FALSE
-)
+), data.frame(
+  attributeName = "flow_direction_d8",
+  code          = c("0", "1", "2", "4", "8", "16", "32", "64", "128"),
+  definition    = c("Flow leaves the watershed (outlet on the boundary)", "East", "Southeast",
+                    "South", "Southwest", "West", "Northwest", "North", "Northeast"),
+  stringsAsFactors = FALSE
+))
 
 # The EML attribute table for one layer, from the data dictionary.
 eml_attribute_table <- function(dict, layer, is_raster) {

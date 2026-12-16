@@ -142,3 +142,10 @@ roads,pfsr_classification,FALSE,,,,,,
 roads,managing_org,FALSE,,,,,,
 roads,loc_error,FALSE,,,,,,
 roads,openforuseto,TRUE,open_for_use_to,,,,,"Vehicle classes the road is open to, as recorded by USFS"
+dem_filled,dem,TRUE,elevation_filled_m,m,m,,,"Elevation with closed depressions filled (Planchon and Darboux 2002) for flow routing; the elevation_m layer keeps its pits"
+slope,dem_filled,TRUE,slope_m_per_m,m/m,m/m,,,"Slope of the filled DEM as rise over run, from the eight surrounding cells"
+flow_dir,dem_filled,TRUE,flow_direction_d8,,,,,"D8 flow direction to the steepest downhill neighbor, coded as in ArcGIS and terra; 0 where flow leaves the watershed"
+flow_acc,flow_dir,TRUE,contributing_area_km2,km2,km2,,,"Contributing area: the area draining through the cell along D8 flow paths, the cell itself included"
+ic,dem_filled,TRUE,ic,,,,,"Index of sediment connectivity (Cavalli et al. 2013): log10 of the upslope component over the downslope impedance to the nearest stream; higher is better connected; NA on stream cells"
+ic_weight,dem,TRUE,ic_weight,,,,,"Weighting factor used in the connectivity index (by default 1 minus surface roughness over its maximum, bounded 0.001 to 1)"
+flow_acc_dinf,dem_filled,TRUE,contributing_area_dinf_km2,km2,km2,,,"Contributing area along D-infinity flow paths (Tarboton 1997), the cell itself included"

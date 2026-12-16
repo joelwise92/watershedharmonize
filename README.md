@@ -89,6 +89,13 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `dem_tile_info()` | Source dates and vertical datum of a 3DEP tile |
 | `make_template()` | The common grid every layer is aligned to |
 | `harmonize_dem()` | Put the DEM on the common grid, masked to the watershed |
+| `huc12s_in()` | Every HUC12 inside a HUC8 or HUC10 |
+| `build_watershed()` | Every step for one HUC12: all layers, metadata, and a map |
+| `build_watersheds()` | `build_watershed()` for many HUC12s, with a summary of what worked |
+| `plot_watershed()` | Map the watershed: elevation, hillshade, boundary, streams, and roads |
+| `terrain_layers()` | Filled DEM, slope, D8 flow direction, and contributing area from the DEM |
+| `connectivity_index()` | Index of sediment connectivity (Cavalli et al. 2013) to the stream network |
+| `cover_weight()`, `disturbance_weight()` | Weighting factors for the connectivity index, from canopy cover or from disturbance history with your own C-factor table |
 | `build_layer_catalog()` | One row per layer: source, version, retrieval date, checksum, processing |
 | `build_data_dictionary()` | One row per variable: units, description, actual range |
 | `build_eml()` | Schema-valid EML metadata (needs the EML and yaml packages) |

@@ -15,6 +15,9 @@ Functions so far:
 \item \code{\link[=find_huc12]{find_huc12()}}: the HUC12 that contains a point.
 \item \code{\link[=get_watershed]{get_watershed()}}, \code{\link[=harmonize_watershed]{harmonize_watershed()}}: download a HUC12 boundary and reproject it.
 \item \code{\link[=harmonize_attributes]{harmonize_attributes()}}, \code{\link[=crosswalk_path]{crosswalk_path()}}: rename and convert a vector layer's attributes with a crosswalk.
+\item \code{\link[=connectivity_index]{connectivity_index()}}: index of sediment connectivity to the stream network.
+\item \code{\link[=cover_weight]{cover_weight()}}, \code{\link[=disturbance_weight]{disturbance_weight()}}, \code{\link[=disturbance_weight_template]{disturbance_weight_template()}}: weighting factors for the connectivity index.
+\item \code{\link[=terrain_layers]{terrain_layers()}}: filled DEM, slope, flow direction, and contributing area.
 \item \code{\link[=get_streams]{get_streams()}}, \code{\link[=harmonize_streams]{harmonize_streams()}}: download NHDPlus HR flowlines and clip them.
 \item \code{\link[=get_roads]{get_roads()}}, \code{\link[=harmonize_roads]{harmonize_roads()}}: download USFS National Forest System roads and clip them.
 \item \code{\link[=get_soils]{get_soils()}}, \code{\link[=harmonize_soils]{harmonize_soils()}}: download SSURGO soils and grid their K-factors.
@@ -27,6 +30,8 @@ Functions so far:
 \item \code{\link[=get_dem]{get_dem()}}: download the 3DEP 10 m elevation model, with tile metadata.
 \item \code{\link[=harmonize_dem]{harmonize_dem()}}: put the DEM on the common grid, masked to the watershed.
 \item \code{\link[=make_template]{make_template()}}: the common grid itself, shared by every layer.
+\item \code{\link[=build_watershed]{build_watershed()}}, \code{\link[=build_watersheds]{build_watersheds()}}, \code{\link[=huc12s_in]{huc12s_in()}}: build everything for one watershed or many.
+\item \code{\link[=plot_watershed]{plot_watershed()}}: a quick map of the watershed and its layers.
 \item \code{\link[=build_layer_catalog]{build_layer_catalog()}}, \code{\link[=build_data_dictionary]{build_data_dictionary()}}, \code{\link[=build_eml]{build_eml()}}: the layer catalog, data dictionary, and EML metadata.
 \item \code{\link[=describe_layer]{describe_layer()}}, \code{\link[=processing_notes]{processing_notes()}}, \code{\link[=eml_settings_template]{eml_settings_template()}}: helpers for the metadata.
 \item \code{\link[=log_retrieval]{log_retrieval()}}: the provenance record for each download.

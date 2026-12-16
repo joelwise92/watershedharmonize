@@ -78,7 +78,8 @@ test_that("get_soils saves polygons, horizons, metadata, and a log row", {
                      meta_dir = file.path(dir, "meta"), log_path = log)
   expect_named(files, c("polygons", "horizons"))
   expect_true(all(file.exists(files)))
-  expect_true(file.exists(file.path(dir, "meta", "ssurgo_survey_areas.csv")))
+  expect_true(file.exists(file.path(dir, "meta", "ssurgo_survey_areas_999999999999.csv")))
+  expect_true(file.exists(file.path(dir, "meta", "ssurgo_mapunits_999999999999.csv")))
   expect_match(read.csv(log)$version, "MT999, version date 09/01/2026")
 
   # Second call reuses the files without asking the service

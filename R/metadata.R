@@ -54,7 +54,8 @@ describe_layer <- function(file) {
 #' XML, so avoid the characters `<` and `>`.
 #'
 #' @return A named character vector, named by layer: `watershed_boundary`,
-#'   `dem`, `streams`, `soils`, `precip`, `forest`, `disturbance`, `roads`.
+#'   `dem`, `streams`, `soils`, `precip`, `forest`, `disturbance`, `roads`,
+#'   `terrain`, `connectivity`.
 #'
 #' @export
 #' @examples
@@ -89,6 +90,18 @@ processing_notes <- function() {
                         "label with its assigned group and rank is listed in the watershed's",
                         "disturbance_codes_[HUC12].csv. Resampled to common grid with",
                         "nearest neighbor; masked to watershed; NoData = -9999."),
+    terrain = paste("Derived from the harmonized DEM: closed depressions filled (Planchon and",
+                    "Darboux 2002, 1 mm per cell gradient across filled areas) for flow routing",
+                    "only; slope of the filled surface in m/m from the eight surrounding cells;",
+                    "D8 flow direction to the steepest downhill neighbor; contributing area in",
+                    "km2 accumulated along D8 paths. Every boundary cell can be an outlet."),
+    connectivity = paste("Index of sediment connectivity (Cavalli et al. 2013) from the",
+                         "harmonized DEM, filled for routing: upslope component from D-infinity",
+                         "contributing area and mean weight and slope (Tarboton 1997);",
+                         "downslope impedance along D8 paths to the nearest stream (NHD streams",
+                         "rasterized and widened by one cell); slope bounded to 0.005-1 m/m;",
+                         "weight 1 - RI/RImax from surface roughness RI (5 x 5 standard",
+                         "deviation of the DEM minus its 5 x 5 mean), bounded below at 0.001."),
     roads   = paste("National Forest System roads only (no county, state, or private roads);",
                     "reprojected to output CRS; clipped to watershed; attributes renamed and",
                     "converted per crosswalk (GIS miles to km). road_length_km describes the",
@@ -115,9 +128,9 @@ layer_functions <- c(
 #' files (see [describe_layer()]), how the layer was processed (see
 #' [processing_notes()]), and the functions and code version that made it.
 #'
-#' Each layer is matched to the log row for its exact raw file, not just the
-#' newest row for the layer, so a log shared by several watersheds still
-#' gives the right entry. A layer can have several files (soils has two);
+#' Each layer is matched to the newest log row that lists all of its raw
+#' files, not just the newest row for the layer, so a log shared by several
+#' watersheds still gives the right entry. A layer can have several files (soils has two);
 #' the first is described and all are listed.
 #'
 #' @param raw,harmonized Named lists of file paths, one element per layer.
@@ -155,7 +168,11 @@ build_layer_catalog <- function(raw, harmonized,
   rows <- lapply(names(raw), function(layer) {
     raw_files <- unname(unlist(raw[[layer]]))
     out_files <- unname(unlist(harmonized[[layer]]))
-    match <- log[log$layer == layer & grepl(raw_files[1], log$file, fixed = TRUE), ]
+    # The log entry must list every raw file, so a file shared by several
+    # watersheds (such as a NOAA rainfall grid) matches this watershed's entry
+    has_all <- vapply(log$file, function(f) all(vapply(raw_files, grepl, logical(1),
+                                                       x = f, fixed = TRUE)), logical(1))
+    match <- log[log$layer == layer & has_all, ]
     if (nrow(match) == 0) {
       stop("No retrieval log entry for ", raw_files[1], " in ", log_path,
            ". Download it again with refresh = TRUE so it is logged.", call. = FALSE)

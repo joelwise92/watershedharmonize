@@ -122,6 +122,21 @@ dist_raw   <- get_disturbance(ws_raw)
 dist_final <- harmonize_disturbance(dist_raw, ws_raw)
 ```
 
+Terrain and flow routing come from the DEM, with no download: a
+depression-filled DEM, slope, D8 flow direction, and contributing area.
+
+```{r}
+terrain_final <- terrain_layers(dem_final)
+```
+
+The index of sediment connectivity (Cavalli et al. 2013) describes how well
+each hillslope cell is connected to the stream network for sediment
+transfer:
+
+```{r}
+ic_final <- connectivity_index(dem_final, streams_file = streams_final)
+```
+
 Most choices are arguments. For example, a 100-year, 24-hour storm, or
 disturbance since 2015 only:
 
@@ -132,6 +147,17 @@ get_disturbance(ws_raw, start_year = 2015)
 
 The output grid is set the same way in every `harmonize_*()` function, with
 `crs` and `resolution_m`. Use the same values for every layer.
+
+## Look at it
+
+A quick map shows whether everything lines up:
+
+```{r}
+plot_watershed(ws_final, dem_file = dem_final, streams_file = streams_final,
+               roads_file = roads_final)
+```
+
+Add `out_file = "4_product/watershed_map.png"` to save it as an image.
 
 ## Metadata
 
@@ -162,7 +188,9 @@ final_files <- c(
   as.list(soils_final[c("soil_kw", "soil_kf", "soil_pct_no_k")]),
   as.list(precip_final),
   as.list(forest_final),
-  as.list(dist_final[1:5])
+  as.list(dist_final[1:5]),
+  as.list(terrain_final),
+  as.list(ic_final)
 )
 dictionary <- build_data_dictionary(final_files)
 ```
@@ -192,6 +220,22 @@ build_eml(dictionary, catalog, ws_final, final_files, settings = "eml_settings.y
 The result, `4_product/eml.xml`, is checked against the EML schema and is
 ready for a repository such as HydroShare or the Environmental Data
 Initiative.
+
+## Many watersheds at once
+
+`build_watershed()` runs everything above for one HUC12, and
+`build_watersheds()` runs it for many in one project folder. For example,
+every HUC12 in the Smith River subbasin (HUC8 10030103):
+
+```{r}
+basin <- huc12s_in("10030103")
+summary <- build_watersheds(basin$huc12, eml_settings = "eml_settings.yml")
+summary
+```
+
+A watershed or layer that fails is recorded in the summary
+(`4_product/build_summary.csv`) and the run continues. Run the same call
+again later to fill in what failed: everything already downloaded is reused.
 
 ## A different watershed
 

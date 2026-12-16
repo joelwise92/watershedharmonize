@@ -43,7 +43,8 @@ table.
 }
 
 The survey areas with their version dates, and the map unit names, are
-saved as source metadata, and the survey version dates are written to
+saved as source metadata (\verb{ssurgo_survey_areas_<HUC12>.csv} and
+\verb{ssurgo_mapunits_<HUC12>.csv}), and the survey version dates are written to
 the retrieval log. SSURGO is updated once a year, so the version date
 tells you which edition you have.
 

@@ -8,7 +8,8 @@ processing_notes()
 }
 \value{
 A named character vector, named by layer: \code{watershed_boundary},
-\code{dem}, \code{streams}, \code{soils}, \code{precip}, \code{forest}, \code{disturbance}, \code{roads}.
+\code{dem}, \code{streams}, \code{soils}, \code{precip}, \code{forest}, \code{disturbance}, \code{roads},
+\code{terrain}, \code{connectivity}.
 }
 \description{
 One sentence or paragraph per layer describing what the package's
