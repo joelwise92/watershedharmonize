@@ -1,5 +1,18 @@
 # watershedharmonize (development version)
 
+* Added land ownership: `get_ownership()` (USGS PAD-US fee-manager areas)
+  and `harmonize_ownership()` (a clipped vector layer covering the whole
+  watershed, with uncovered ground labeled "Private or unknown", plus a
+  manager raster on the common grid and a legend with areas).
+  `build_watershed()` builds it by default.
+
+* Added two more road sources, each its own layer: `get_roads_tiger()`
+  (Census TIGER/Line roads for every county the watershed touches, vehicle
+  classes by default) and `get_roads_blm()` (BLM Ground Transportation
+  Linear Features). `harmonize_roads()` gains `prefix` for their file names,
+  and `build_watershed()` builds both by default. Maps draw all road layers.
+* Provider metadata downloads now share the package's retrying downloader.
+
 * Added weight helpers for `connectivity_index()`: `cover_weight()` (from
   canopy cover, with user-set end points) and `disturbance_weight()` (a
   C-factor style weight from disturbance type, severity, and years since,

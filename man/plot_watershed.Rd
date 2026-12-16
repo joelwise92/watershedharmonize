@@ -25,7 +25,9 @@ of \code{\link[=harmonize_dem]{harmonize_dem()}}.}
 
 \item{streams_file, roads_file}{Optional paths to stream and road lines,
 such as the results of \code{\link[=harmonize_streams]{harmonize_streams()}} and \code{\link[=harmonize_roads]{harmonize_roads()}},
-before or after \code{\link[=harmonize_attributes]{harmonize_attributes()}}.}
+before or after \code{\link[=harmonize_attributes]{harmonize_attributes()}}. \code{roads_file} can hold several
+paths (for example Forest Service, Census, and BLM roads); all are drawn
+as roads.}
 
 \item{crs}{EPSG code of the coordinate system to draw in.}
 

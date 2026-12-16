@@ -62,9 +62,10 @@ huc12s_in <- function(huc) {
 #' @param huc12 A 12-digit HUC12 code, as text.
 #' @param project_dir Folder holding `1_input/`, `3_incremental/`, and
 #'   `4_product/`.
-#' @param layers Layers to build, from `"dem"`, `"streams"`, `"roads"`,
-#'   `"soils"`, `"precip"`, `"forest"`, and `"disturbance"`. The watershed
-#'   boundary is always built.
+#' @param layers Layers to build, from `"dem"`, `"streams"`, `"roads"` (Forest
+#'   Service), `"roads_tiger"` (Census), `"roads_blm"` (BLM), `"ownership"`
+#'   (PAD-US), `"soils"`, `"precip"`, `"forest"`, and `"disturbance"`. The watershed boundary is
+#'   always built.
 #' @param crs EPSG code of the output coordinate system.
 #' @param resolution_m Cell size of the common grid in meters.
 #' @param email Your email address for LANDFIRE requests (forest and
@@ -88,12 +89,13 @@ huc12s_in <- function(huc) {
 #' result$failed     # empty if every layer worked
 #' }
 build_watershed <- function(huc12, project_dir = ".",
-                            layers = c("dem", "streams", "roads", "soils", "precip",
-                                       "forest", "disturbance"),
+                            layers = c("dem", "streams", "roads", "roads_tiger", "roads_blm",
+                                       "ownership", "soils", "precip", "forest", "disturbance"),
                             crs = 5070, resolution_m = 10,
                             email = Sys.getenv("LANDFIRE_EMAIL"),
                             eml_settings = NULL, code_version = NA_character_, map = TRUE) {
-  all_layers <- c("dem", "streams", "roads", "soils", "precip", "forest", "disturbance")
+  all_layers <- c("dem", "streams", "roads", "roads_tiger", "roads_blm", "ownership", "soils",
+                  "precip", "forest", "disturbance")
   unknown <- setdiff(layers, all_layers)
   if (length(unknown) > 0) {
     stop("Unknown layer(s): ", paste(unknown, collapse = ", "), ". Choose from ",
@@ -145,6 +147,23 @@ build_watershed <- function(huc12, project_dir = ".",
                             meta_dir = meta("roads"), log_path = p$log),
        function(r) harmonize_attributes(harmonize_roads(r, ws_raw, crs = crs, out_dir = p$clipped),
                                         "roads", out_dir = p$data))
+  step("roads_tiger",
+       function() get_roads_tiger(ws_raw, out_dir = file.path(p$input, "roads_tiger"),
+                                  meta_dir = meta("roads_tiger"), log_path = p$log),
+       function(r) harmonize_attributes(harmonize_roads(r, ws_raw, crs = crs, out_dir = p$clipped,
+                                                        prefix = "roads_tiger"),
+                                        "roads_tiger", out_dir = p$data))
+  step("roads_blm",
+       function() get_roads_blm(ws_raw, out_dir = file.path(p$input, "roads_blm"),
+                                meta_dir = meta("roads_blm"), log_path = p$log),
+       function(r) harmonize_attributes(harmonize_roads(r, ws_raw, crs = crs, out_dir = p$clipped,
+                                                        prefix = "roads_blm"),
+                                        "roads_blm", out_dir = p$data))
+  step("ownership",
+       function() get_ownership(ws_raw, out_dir = file.path(p$input, "ownership"),
+                                meta_dir = meta("ownership"), log_path = p$log),
+       function(r) harmonize_ownership(r, ws_raw, crs = crs, resolution_m = resolution_m,
+                                       clip_dir = p$clipped, out_dir = p$data))
   step("soils",
        function() get_soils(ws_raw, out_dir = file.path(p$input, "soils"),
                             meta_dir = meta("soils"), log_path = p$log),
@@ -184,7 +203,9 @@ build_watershed <- function(huc12, project_dir = ".",
     # A map is a convenience: if it fails, warn and keep the dataset
     metadata$map <- tryCatch(
       plot_watershed(ws_final, dem_file = final$dem, streams_file = final$streams,
-                     roads_file = final$roads, crs = crs, out_file = out("map", ".png")),
+                     roads_file = unlist(final[intersect(c("roads", "roads_tiger", "roads_blm"),
+                                                         names(final))]),
+                     crs = crs, out_file = out("map", ".png")),
       error = function(e) {
         warning("HUC12 ", huc12, ": the map could not be drawn (", conditionMessage(e), ").",
                 call. = FALSE)
@@ -221,8 +242,8 @@ build_watershed <- function(huc12, project_dir = ".",
 #' summary <- build_watersheds(basin$huc12, project_dir = "smith_river")
 #' }
 build_watersheds <- function(huc12s, project_dir = ".",
-                             layers = c("dem", "streams", "roads", "soils", "precip",
-                                        "forest", "disturbance"),
+                             layers = c("dem", "streams", "roads", "roads_tiger", "roads_blm",
+                                        "ownership", "soils", "precip", "forest", "disturbance"),
                              crs = 5070, resolution_m = 10,
                              email = Sys.getenv("LANDFIRE_EMAIL"),
                              eml_settings = NULL, code_version = NA_character_, map = TRUE) {
@@ -285,7 +306,10 @@ dictionary_files <- function(final) {
   files <- list()
   for (layer in names(final)) {
     f <- final[[layer]]
-    if (layer %in% c("watershed_boundary", "streams", "roads", "dem")) {
+    if (layer == "ownership") {
+      files$ownership <- unname(f[["ownership"]])
+      files$ownership_manager <- unname(f[["ownership_manager"]])
+    } else if (layer %in% c("watershed_boundary", "streams", "roads", "roads_tiger", "roads_blm", "dem")) {
       files[[layer]] <- unname(unlist(f))[1]
     } else {
       files <- c(files, as.list(f))

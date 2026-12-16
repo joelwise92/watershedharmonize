@@ -7,7 +7,8 @@
 build_watersheds(
   huc12s,
   project_dir = ".",
-  layers = c("dem", "streams", "roads", "soils", "precip", "forest", "disturbance"),
+  layers = c("dem", "streams", "roads", "roads_tiger", "roads_blm", "ownership", "soils",
+    "precip", "forest", "disturbance"),
   crs = 5070,
   resolution_m = 10,
   email = Sys.getenv("LANDFIRE_EMAIL"),
@@ -23,9 +24,10 @@ build_watersheds(
 \item{project_dir}{Folder holding \verb{1_input/}, \verb{3_incremental/}, and
 \verb{4_product/}.}
 
-\item{layers}{Layers to build, from \code{"dem"}, \code{"streams"}, \code{"roads"},
-\code{"soils"}, \code{"precip"}, \code{"forest"}, and \code{"disturbance"}. The watershed
-boundary is always built.}
+\item{layers}{Layers to build, from \code{"dem"}, \code{"streams"}, \code{"roads"} (Forest
+Service), \code{"roads_tiger"} (Census), \code{"roads_blm"} (BLM), \code{"ownership"}
+(PAD-US), \code{"soils"}, \code{"precip"}, \code{"forest"}, and \code{"disturbance"}. The watershed boundary is
+always built.}
 
 \item{crs}{EPSG code of the output coordinate system.}
 

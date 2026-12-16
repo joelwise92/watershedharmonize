@@ -55,7 +55,7 @@ describe_layer <- function(file) {
 #'
 #' @return A named character vector, named by layer: `watershed_boundary`,
 #'   `dem`, `streams`, `soils`, `precip`, `forest`, `disturbance`, `roads`,
-#'   `terrain`, `connectivity`.
+#'   `roads_tiger`, `roads_blm`, `ownership`, `terrain`, `connectivity`.
 #'
 #' @export
 #' @examples
@@ -90,6 +90,24 @@ processing_notes <- function() {
                         "label with its assigned group and rank is listed in the watershed's",
                         "disturbance_codes_[HUC12].csv. Resampled to common grid with",
                         "nearest neighbor; masked to watershed; NoData = -9999."),
+    roads_tiger = paste("Census TIGER/Line All Roads for every county touching the watershed,",
+                        "vehicle road classes only (MTFCC S1100, S1200, S1400, S1500, S1630, S1640,",
+                        "S1730, S1740, S1780); reprojected to output CRS; clipped to watershed;",
+                        "attributes renamed per crosswalk. Overlaps Forest Service roads in part;",
+                        "kept as a separate layer."),
+    roads_blm = paste("BLM Ground Transportation Linear Features Public Display, roads managed",
+                      "for public and limited public motorized use (layers 0 and 1), touching",
+                      "the watershed; reprojected to output CRS; clipped to",
+                      "watershed; attributes renamed and converted per crosswalk (GIS miles to",
+                      "km, whole route). Coded attributes keep BLM codes; see the layer",
+                      "description in source metadata."),
+    ownership = paste("USGS PAD-US fee-manager areas (fee lands plus DOD and tribal areas)",
+                      "touching the watershed; made valid; reprojected to output CRS; clipped to",
+                      "watershed; ground not covered by PAD-US labeled Private or unknown;",
+                      "attributes renamed per crosswalk (PAD-US codes kept). Manager name",
+                      "rasterized to the common grid by cell center (fee land over other",
+                      "categories where areas overlap), 0 = private or unknown, codes listed in",
+                      "ownership_legend_[HUC12].csv; masked to watershed."),
     terrain = paste("Derived from the harmonized DEM: closed depressions filled (Planchon and",
                     "Darboux 2002, 1 mm per cell gradient across filled areas) for flow routing",
                     "only; slope of the filled surface in m/m from the eight surrounding cells;",
@@ -118,7 +136,10 @@ layer_functions <- c(
   precip      = "get_precip(); harmonize_precip()",
   forest      = "get_forest(); harmonize_forest()",
   disturbance = "get_disturbance(); harmonize_disturbance()",
-  roads       = "get_roads(); harmonize_roads(); harmonize_attributes()"
+  roads       = "get_roads(); harmonize_roads(); harmonize_attributes()",
+  roads_tiger = "get_roads_tiger(); harmonize_roads(); harmonize_attributes()",
+  roads_blm   = "get_roads_blm(); harmonize_roads(); harmonize_attributes()",
+  ownership   = "get_ownership(); harmonize_ownership()"
 )
 
 #' Build the layer catalog

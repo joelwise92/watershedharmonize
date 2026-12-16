@@ -116,7 +116,8 @@ get_roads <- function(watershed_file, attempts = 3, wait_s = 15, page_size = 200
 
 #' Clip roads to the watershed in the output coordinate system
 #'
-#' Reprojects road segments (from [get_roads()]) and clips them to the
+#' Reprojects road segments (from [get_roads()], [get_roads_tiger()], or
+#' [get_roads_blm()]) and clips them to the
 #' watershed boundary, ready for [harmonize_attributes()] with
 #' `layer = "roads"`. Only the boundary's geometry is used, so no watershed
 #' attributes are added. Attributes such as `gis_miles` still describe the
@@ -127,8 +128,11 @@ get_roads <- function(watershed_file, attempts = 3, wait_s = 15, page_size = 200
 #' @param watershed_file Path to the watershed boundary with a `huc12` column.
 #' @param crs EPSG code of the output coordinate system.
 #' @param out_dir Folder for the clipped roads.
+#' @param prefix Start of the output file name: `"roads"` for Forest Service
+#'   roads, `"roads_tiger"` for [get_roads_tiger()], `"roads_blm"` for
+#'   [get_roads_blm()].
 #'
-#' @return The path of the clipped roads, `roads_<HUC12>.gpkg`.
+#' @return The path of the clipped roads, `<prefix>_<HUC12>.gpkg`.
 #'
 #' @export
 #' @examples
@@ -137,8 +141,8 @@ get_roads <- function(watershed_file, attempts = 3, wait_s = 15, page_size = 200
 #' final   <- harmonize_attributes(clipped, "roads")
 #' }
 harmonize_roads <- function(roads_file, watershed_file, crs = 5070,
-                            out_dir = "3_incremental/clipped") {
-  clip_to_watershed(roads_file, watershed_file, crs, out_dir, prefix = "roads")
+                            out_dir = "3_incremental/clipped", prefix = "roads") {
+  clip_to_watershed(roads_file, watershed_file, crs, out_dir, prefix = prefix)
 }
 
 # Fields requested from the road service: every attribute except internal IDs
@@ -216,7 +220,19 @@ empty_roads <- function() {
 }
 
 # Keep features that touch the watershed itself, not just its bounding box.
+# Polygons from large public datasets (such as PAD-US) are often slightly
+# invalid, which spherical (s2) geometry refuses, so for polygons the test
+# uses a repaired copy in a projected system; the features kept are the
+# originals, unchanged. Lines keep the original test.
 keep_touching <- function(x, boundary) {
-  b <- sf::st_transform(sf::st_geometry(boundary), sf::st_crs(x))
-  x[lengths(sf::st_intersects(x, b)) > 0, ]
+  if (nrow(x) == 0) return(x)
+  polys <- any(sf::st_geometry_type(x) %in% c("POLYGON", "MULTIPOLYGON"))
+  if (polys) {
+    xg <- sf::st_make_valid(sf::st_transform(sf::st_geometry(x), 5070))
+    b  <- sf::st_make_valid(sf::st_transform(sf::st_geometry(boundary), 5070))
+  } else {
+    xg <- sf::st_geometry(x)
+    b  <- sf::st_transform(sf::st_geometry(boundary), sf::st_crs(x))
+  }
+  x[lengths(sf::st_intersects(xg, b)) > 0, ]
 }

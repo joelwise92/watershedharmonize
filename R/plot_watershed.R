@@ -15,7 +15,9 @@
 #'   of [harmonize_dem()].
 #' @param streams_file,roads_file Optional paths to stream and road lines,
 #'   such as the results of [harmonize_streams()] and [harmonize_roads()],
-#'   before or after [harmonize_attributes()].
+#'   before or after [harmonize_attributes()]. `roads_file` can hold several
+#'   paths (for example Forest Service, Census, and BLM roads); all are drawn
+#'   as roads.
 #' @param crs EPSG code of the coordinate system to draw in.
 #' @param main Title. By default the watershed name and HUC12, when the
 #'   boundary has them.
@@ -78,10 +80,12 @@ plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
   }
 
   key <- list(label = "Watershed boundary", col = "black", lwd = 2, lty = 1)
-  if (!is.null(roads_file)) {
-    roads <- sf::st_transform(sf::st_read(roads_file, quiet = TRUE), crs)
-    if (nrow(roads) > 0) {
-      terra::lines(terra::vect(roads), col = "#7a4a1e", lwd = 1.2, lty = 2)
+  if (length(roads_file) > 0) {
+    for (rf in roads_file) {
+      roads <- sf::st_transform(sf::st_read(rf, quiet = TRUE), crs)
+      if (nrow(roads) > 0) {
+        terra::lines(terra::vect(roads), col = "#7a4a1e", lwd = 1.2, lty = 2)
+      }
     }
     key <- add_key(key, "Roads", "#7a4a1e", 1.2, 2)
   }

@@ -8,7 +8,8 @@ harmonize_roads(
   roads_file,
   watershed_file,
   crs = 5070,
-  out_dir = "3_incremental/clipped"
+  out_dir = "3_incremental/clipped",
+  prefix = "roads"
 )
 }
 \arguments{
@@ -19,12 +20,17 @@ harmonize_roads(
 \item{crs}{EPSG code of the output coordinate system.}
 
 \item{out_dir}{Folder for the clipped roads.}
+
+\item{prefix}{Start of the output file name: \code{"roads"} for Forest Service
+roads, \code{"roads_tiger"} for \code{\link[=get_roads_tiger]{get_roads_tiger()}}, \code{"roads_blm"} for
+\code{\link[=get_roads_blm]{get_roads_blm()}}.}
 }
 \value{
-The path of the clipped roads, \verb{roads_<HUC12>.gpkg}.
+The path of the clipped roads, \verb{<prefix>_<HUC12>.gpkg}.
 }
 \description{
-Reprojects road segments (from \code{\link[=get_roads]{get_roads()}}) and clips them to the
+Reprojects road segments (from \code{\link[=get_roads]{get_roads()}}, \code{\link[=get_roads_tiger]{get_roads_tiger()}}, or
+\code{\link[=get_roads_blm]{get_roads_blm()}}) and clips them to the
 watershed boundary, ready for \code{\link[=harmonize_attributes]{harmonize_attributes()}} with
 \code{layer = "roads"}. Only the boundary's geometry is used, so no watershed
 attributes are added. Attributes such as \code{gis_miles} still describe the

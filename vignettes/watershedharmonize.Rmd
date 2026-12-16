@@ -88,8 +88,31 @@ roads_raw   <- get_roads(ws_raw)
 roads_final <- harmonize_attributes(harmonize_roads(roads_raw, ws_raw), "roads")
 ```
 
-Roads are USFS National Forest System roads only. A watershed with none gets
-an empty layer with the usual columns.
+Roads come from three sources, each kept as its own layer because they
+overlap: Forest Service roads (above), Census TIGER/Line roads (public roads
+of every jurisdiction and many private roads), and BLM roads and trails. A
+watershed with none from a source gets an empty layer with the usual columns.
+
+```{r}
+tiger_raw   <- get_roads_tiger(ws_raw)
+tiger_final <- harmonize_attributes(harmonize_roads(tiger_raw, ws_raw, prefix = "roads_tiger"),
+                                    "roads_tiger")
+blm_raw     <- get_roads_blm(ws_raw)
+blm_final   <- harmonize_attributes(harmonize_roads(blm_raw, ws_raw, prefix = "roads_blm"),
+                                    "roads_blm")
+```
+
+Land ownership and management come from the USGS Protected Areas Database
+(PAD-US). It maps public and conservation land, so ground it does not cover
+is labeled "Private or unknown". The result is a vector layer covering the
+whole watershed, plus a raster of land manager on the common grid with a
+legend of codes and areas:
+
+```{r}
+own_raw   <- get_ownership(ws_raw)
+own_final <- harmonize_ownership(own_raw, ws_raw)
+read.csv(own_final[["legend"]])
+```
 
 ## Raster layers on the common grid
 
@@ -154,7 +177,7 @@ A quick map shows whether everything lines up:
 
 ```{r}
 plot_watershed(ws_final, dem_file = dem_final, streams_file = streams_final,
-               roads_file = roads_final)
+               roads_file = c(roads_final, tiger_final, blm_final))
 ```
 
 Add `out_file = "4_product/watershed_map.png"` to save it as an image.
@@ -169,11 +192,14 @@ processed.
 catalog <- build_layer_catalog(
   raw = list(watershed_boundary = ws_raw, dem = dem_raw, streams = streams_raw,
              soils = soils_raw, precip = precip_raw, forest = forest_raw,
-             disturbance = dist_raw, roads = roads_raw),
+             disturbance = dist_raw, roads = roads_raw, roads_tiger = tiger_raw,
+             roads_blm = blm_raw, ownership = own_raw),
   harmonized = list(watershed_boundary = ws_final, dem = dem_final,
                     streams = streams_final, soils = soils_final[1:3],
                     precip = precip_final, forest = forest_final,
-                    disturbance = dist_final[1:5], roads = roads_final)
+                    disturbance = dist_final[1:5], roads = roads_final,
+                    roads_tiger = tiger_final, roads_blm = blm_final,
+                    ownership = own_final[c("ownership", "ownership_manager")])
 )
 ```
 
@@ -184,7 +210,9 @@ layer and rasters by variable, matching the crosswalk:
 ```{r}
 final_files <- c(
   list(watershed_boundary = ws_final, streams = streams_final, roads = roads_final,
-       dem = dem_final),
+       roads_tiger = tiger_final, roads_blm = blm_final, dem = dem_final,
+       ownership = own_final[["ownership"]],
+       ownership_manager = own_final[["ownership_manager"]]),
   as.list(soils_final[c("soil_kw", "soil_kf", "soil_pct_no_k")]),
   as.list(precip_final),
   as.list(forest_final),

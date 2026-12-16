@@ -10,9 +10,9 @@ download_metadata <- function(urls, meta_dir, timeout_s = 300) {
   for (f in names(urls)) {
     dest <- file.path(meta_dir, f)
     ok <- tryCatch({
-      utils::download.file(urls[[f]], dest, mode = "wb", quiet = TRUE)
+      fetch_file(urls[[f]], dest, attempts = 1, what = f)
       TRUE
-    }, error = function(e) FALSE, warning = function(w) FALSE)
+    }, error = function(e) FALSE)
     if (ok) {
       saved <- c(saved, dest)
     } else {

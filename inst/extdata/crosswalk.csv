@@ -149,3 +149,33 @@ flow_acc,flow_dir,TRUE,contributing_area_km2,km2,km2,,,"Contributing area: the a
 ic,dem_filled,TRUE,ic,,,,,"Index of sediment connectivity (Cavalli et al. 2013): log10 of the upslope component over the downslope impedance to the nearest stream; higher is better connected; NA on stream cells"
 ic_weight,dem,TRUE,ic_weight,,,,,"Weighting factor used in the connectivity index (by default 1 minus surface roughness over its maximum, bounded 0.001 to 1)"
 flow_acc_dinf,dem_filled,TRUE,contributing_area_dinf_km2,km2,km2,,,"Contributing area along D-infinity flow paths (Tarboton 1997), the cell itself included"
+roads_tiger,LINEARID,TRUE,road_id,,,,,Census TIGER/Line linear feature identifier
+roads_tiger,FULLNAME,TRUE,road_name,,,,,Full road name (NA where unnamed)
+roads_tiger,RTTYP,TRUE,route_type,,,,,"Census route type: C county, I interstate, M common name, O other, S state, U U.S."
+roads_tiger,MTFCC,TRUE,feature_class_code,,,,,"Census MAF/TIGER feature class code, e.g. S1100 primary, S1200 secondary, S1400 local road, S1500 vehicular trail (4WD), S1740 private service road"
+roads_blm,GlobalID,TRUE,route_id,,,,,BLM GTLF global identifier
+roads_blm,blm_layer,TRUE,public_access,,,,,"Which BLM service layer the road came from: 0 managed for public motorized use, 1 managed for limited public motorized use"
+roads_blm,ROUTE_PRMRY_NM,TRUE,road_name,,,,,Route primary name (NA where unnamed)
+roads_blm,PLAN_ASSET_CLASS,TRUE,asset_class,,,,,"BLM asset class code (road, primitive road, trail, and others; see the layer description in source metadata)"
+roads_blm,PLAN_MODE_TRNSPRT,TRUE,mode_of_transport,,,,,BLM planned mode of transport code
+roads_blm,PLAN_OHV_ROUTE_DSGNTN,TRUE,ohv_designation,,,,,"BLM off-highway vehicle route designation code (open, limited, closed)"
+roads_blm,PLAN_ROUTE_DSGNTN_AUTH,TRUE,designation_authority,,,,,"Whether BLM has authority to designate the route (BLM, non-BLM, unknown)"
+roads_blm,OBSRVE_SRFCE_TYPE,TRUE,surface_type,,,,,BLM observed surface type code
+roads_blm,OBSRVE_ROUTE_USE_CLASS,TRUE,route_use_class,,,,,BLM observed route use class code
+roads_blm,ADMIN_ST,TRUE,admin_state,,,,,BLM administrative state
+roads_blm,GIS_MILES,TRUE,road_length_km,mi,km,1.609344,,Length of the whole route from GIS (not the clipped piece)
+ownership,FeatClass,TRUE,padus_feature_class,,,,,"PAD-US feature class (Fee, Proclamation for DOD and tribal areas); None for private or unknown ground"
+ownership,Category,TRUE,padus_category,,,,,PAD-US protection mechanism category
+ownership,Own_Type,TRUE,owner_type,,,,,"PAD-US owner type code (e.g. FED federal, STAT state, LOC local, PVT private conservation); Private or unknown where PAD-US has no area"
+ownership,Own_Name,TRUE,owner_name,,,,,"PAD-US owner name code (e.g. USFS, BLM, SLB state land board)"
+ownership,Loc_Own,TRUE,local_owner,,,,,Owner name as given by the data source
+ownership,Mang_Type,TRUE,manager_type,,,,,"PAD-US manager type code (USGS recommends manager over owner for federal land); Private or unknown where PAD-US has no area"
+ownership,Mang_Name,TRUE,manager_name,,,,,PAD-US manager name code
+ownership,Loc_Mang,TRUE,local_manager,,,,,Manager name as given by the data source
+ownership,Des_Tp,TRUE,designation_type,,,,,"PAD-US designation type code (e.g. NF national forest)"
+ownership,Unit_Nm,TRUE,unit_name,,,,,"Name of the area (e.g. the national forest)"
+ownership,Pub_Access,TRUE,public_access,,,,,"PAD-US public access code (OA open, RA restricted, XA closed, UK unknown)"
+ownership,GAP_Sts,TRUE,gap_status,,,,,"GAP status code, 1 (most protected) to 4"
+ownership,Src_Date,TRUE,source_date,,,,,Date of the source data
+ownership,GIS_Acres,TRUE,area_km2_whole,acres,km2,0.004046856,,PAD-US area of the whole PAD-US polygon (not the clipped piece)
+ownership_manager,ownership_file,TRUE,ownership_manager_code,,,,,"Land manager code per cell: 0 private or unknown, other codes listed with manager names in ownership_legend_[HUC12].csv"

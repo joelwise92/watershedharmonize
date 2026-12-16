@@ -20,6 +20,8 @@ Functions so far:
 \item \code{\link[=terrain_layers]{terrain_layers()}}: filled DEM, slope, flow direction, and contributing area.
 \item \code{\link[=get_streams]{get_streams()}}, \code{\link[=harmonize_streams]{harmonize_streams()}}: download NHDPlus HR flowlines and clip them.
 \item \code{\link[=get_roads]{get_roads()}}, \code{\link[=harmonize_roads]{harmonize_roads()}}: download USFS National Forest System roads and clip them.
+\item \code{\link[=get_roads_tiger]{get_roads_tiger()}}, \code{\link[=get_roads_blm]{get_roads_blm()}}: Census and BLM roads, as separate layers.
+\item \code{\link[=get_ownership]{get_ownership()}}, \code{\link[=harmonize_ownership]{harmonize_ownership()}}: land ownership and management from PAD-US.
 \item \code{\link[=get_soils]{get_soils()}}, \code{\link[=harmonize_soils]{harmonize_soils()}}: download SSURGO soils and grid their K-factors.
 \item \code{\link[=soil_k_by_mapunit]{soil_k_by_mapunit()}}: one K-factor per map unit from component and horizon records.
 \item \code{\link[=get_precip]{get_precip()}}, \code{\link[=harmonize_precip]{harmonize_precip()}}: download NOAA Atlas 14 rainfall grids and convert them to intensity on the common grid.
