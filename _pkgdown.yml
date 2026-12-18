@@ -1,0 +1,97 @@
+url: https://joelwise92.github.io/watershedharmonize/
+template:
+  bootstrap: 5
+
+reference:
+- title: Build whole watersheds
+  desc: One call per watershed (HUC12, HUC10, or HUC8), or many at once.
+  contents:
+  - build_watershed
+  - build_watersheds
+  - find_huc12
+  - huc12s_in
+  - plot_watershed
+- title: Boundary, grid, and elevation
+  contents:
+  - get_watershed
+  - harmonize_watershed
+  - make_template
+  - get_dem
+  - dem_tile_info
+  - harmonize_dem
+- title: Streams, water, and snow
+  contents:
+  - get_streams
+  - harmonize_streams
+  - get_gauges
+  - harmonize_gauges
+  - get_streamflow
+  - harmonize_streamflow
+  - get_waterbodies
+  - harmonize_waterbodies
+  - get_wetlands
+  - harmonize_wetlands
+  - get_dams
+  - harmonize_dams
+  - get_water_quality
+  - harmonize_water_quality
+  - get_snotel
+  - harmonize_snotel
+- title: Climate and precipitation
+  contents:
+  - get_climate
+  - harmonize_climate
+  - get_precip
+  - harmonize_precip
+- title: Soils, geology, and land cover
+  contents:
+  - get_soils
+  - harmonize_soils
+  - soil_k_by_mapunit
+  - get_geology
+  - harmonize_geology
+  - get_landcover
+  - harmonize_landcover
+  - get_forest
+  - harmonize_forest
+- title: Fire and disturbance
+  contents:
+  - get_fires
+  - harmonize_fires
+  - get_disturbance
+  - harmonize_disturbance
+- title: Roads and land ownership
+  contents:
+  - get_roads
+  - get_roads_tiger
+  - get_roads_blm
+  - harmonize_roads
+  - get_ownership
+  - harmonize_ownership
+- title: Terrain and stream metrics
+  contents:
+  - terrain_layers
+  - surface_layers
+  - wetness_index
+  - stream_distance_layers
+  - delineate_catchments
+  - watershed_metrics
+- title: Sediment connectivity
+  contents:
+  - connectivity_index
+  - cover_weight
+  - disturbance_weight
+  - disturbance_weight_template
+- title: Metadata
+  contents:
+  - harmonize_attributes
+  - describe_layer
+  - log_retrieval
+  - processing_notes
+  - build_layer_catalog
+  - build_data_dictionary
+  - build_eml
+  - eml_settings_template
+- title: Lookup tables shipped with the package
+  contents:
+  - ends_with("_path")

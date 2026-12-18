@@ -9,3 +9,6 @@
 ^3_incremental$
 ^4_product$
 ^eml_settings\.yml$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
