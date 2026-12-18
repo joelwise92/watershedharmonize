@@ -1,18 +1,24 @@
 Package: watershedharmonize
-Title: Download and Harmonize Public Geospatial Data for HUC12 Watersheds
+Title: Download and Harmonize Public Geospatial Data for Watersheds
 Version: 0.1.1.9000
 Authors@R:
     person("Joel", "Wise", email = "joel.wise@student.montana.edu",
            role = c("aut", "cre"))
 Description: Functions that download public geospatial layers for a
-    12-digit hydrologic unit (HUC12) watershed in the lower 48 United States,
-    record where each came from, and put them on a common grid. Covers the
-    USGS Watershed Boundary Dataset, the USGS 3D Elevation Program (3DEP)
-    1/3 arc-second elevation model, NHDPlus High Resolution streams, USDA
-    Forest Service roads, NRCS SSURGO soil erodibility (K-factor), NOAA
-    Atlas 14 rainfall intensity, and LANDFIRE forest structure and annual
-    disturbance history. Vector attributes are harmonized with a crosswalk,
-    and each dataset gets a layer catalog, a data dictionary, and Ecological
+    watershed in the lower 48 United States (a 12-, 10-, or 8-digit
+    hydrologic unit), record where each came from, and put them on a common
+    grid. Covers watershed boundaries, elevation (3DEP), streams and
+    waterbodies (NHDPlus HR), stream gauges and daily discharge, SNOTEL snow
+    and climate stations, gridMET and TerraClimate climate, NOAA Atlas 14
+    rainfall intensity, SSURGO soil erodibility, state geologic maps,
+    National Wetlands Inventory wetlands, National Inventory of Dams, Water
+    Quality Portal samples, Annual NLCD land cover, LANDFIRE forest
+    structure and disturbance, MTBS fire perimeters and burn severity,
+    roads, and PAD-US land ownership. Derives terrain and stream metrics
+    (slope, flow routing, curvature, wetness index, height above nearest
+    drainage, catchments, morphometrics) and an index of sediment
+    connectivity. Vector attributes are harmonized with a crosswalk, and
+    each dataset gets a layer catalog, a data dictionary, and Ecological
     Metadata Language (EML) metadata.
 License: MIT + file LICENSE
 Encoding: UTF-8

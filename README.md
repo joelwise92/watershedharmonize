@@ -21,7 +21,7 @@ On Windows, packages install as prebuilt binaries. On macOS and Linux, `sf` and 
 
 ## Example
 
-For a full walk-through, including setup and metadata, see the [Getting started article](vignettes/watershedharmonize.Rmd) (`vignette("watershedharmonize")` after installing with `build_vignettes = TRUE`).
+For a full walk-through, including setup and metadata, see the [Getting started article](https://joelwise92.github.io/watershedharmonize/articles/watershedharmonize.html) (`vignette("watershedharmonize")` after installing with `build_vignettes = TRUE`).
 
 ```r
 library(watershedharmonize)
@@ -134,6 +134,3 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `build_eml()` | Schema-valid EML metadata (needs the EML and yaml packages) |
 | `log_retrieval()` | Record a download in the retrieval log |
 
-## License
-
-MIT
