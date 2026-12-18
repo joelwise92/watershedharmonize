@@ -62,8 +62,8 @@ log_retrieval("example", "A test source", "https://example.org",
 read.csv(log_file)
 #>     layer        source                 url version
 #> 1 example A test source https://example.org      v1
-#>                                  file               retrieved
-#> 1 /tmp/RtmpbetNmL/file216cc7230c7.txt 2026-12-18 02:24:57 UTC
+#>                                   file               retrieved
+#> 1 /tmp/RtmpfTUc1N/file219a7a13edae.txt 2026-12-18 02:46:18 UTC
 #>                                md5
 #> 1 ddce269a1e3d054cae349621c198dd52
 ```

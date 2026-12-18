@@ -36,7 +36,7 @@ GDAL, GEOS, and PROJ libraries.
 
 For a full walk-through, including setup and metadata, see the [Getting
 started
-article](https://joelwise92.github.io/watershedharmonize/vignettes/watershedharmonize.Rmd)
+article](https://joelwise92.github.io/watershedharmonize/articles/watershedharmonize.html)
 ([`vignette("watershedharmonize")`](https://joelwise92.github.io/watershedharmonize/articles/watershedharmonize.md)
 after installing with `build_vignettes = TRUE`).
 
@@ -153,7 +153,3 @@ and MD5 checksum.
 | [`build_data_dictionary()`](https://joelwise92.github.io/watershedharmonize/reference/build_data_dictionary.md) | One row per variable: units, description, actual range |
 | [`build_eml()`](https://joelwise92.github.io/watershedharmonize/reference/build_eml.md) | Schema-valid EML metadata (needs the EML and yaml packages) |
 | [`log_retrieval()`](https://joelwise92.github.io/watershedharmonize/reference/log_retrieval.md) | Record a download in the retrieval log |
-
-## License
-
-MIT

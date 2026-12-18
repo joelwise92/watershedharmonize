@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Download and Harmonize Public Geospatial Data for HUC12 Watersheds • watershedharmonize</title>
+<title>Download and Harmonize Public Geospatial Data for Watersheds • watershedharmonize</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Download and Harmonize Public Geospatial Data for HUC12 Watersheds">
-<meta name="description" content="Functions that download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid. Covers the USGS Watershed Boundary Dataset, the USGS 3D Elevation Program (3DEP) 1/3 arc-second elevation model, NHDPlus High Resolution streams, USDA Forest Service roads, NRCS SSURGO soil erodibility (K-factor), NOAA Atlas 14 rainfall intensity, and LANDFIRE forest structure and annual disturbance history. Vector attributes are harmonized with a crosswalk, and each dataset gets a layer catalog, a data dictionary, and Ecological Metadata Language (EML) metadata.">
-<meta property="og:description" content="Functions that download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid. Covers the USGS Watershed Boundary Dataset, the USGS 3D Elevation Program (3DEP) 1/3 arc-second elevation model, NHDPlus High Resolution streams, USDA Forest Service roads, NRCS SSURGO soil erodibility (K-factor), NOAA Atlas 14 rainfall intensity, and LANDFIRE forest structure and annual disturbance history. Vector attributes are harmonized with a crosswalk, and each dataset gets a layer catalog, a data dictionary, and Ecological Metadata Language (EML) metadata.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Download and Harmonize Public Geospatial Data for Watersheds">
+<meta name="description" content="Functions that download public geospatial layers for a watershed in the lower 48 United States (a 12-, 10-, or 8-digit hydrologic unit), record where each came from, and put them on a common grid. Covers watershed boundaries, elevation (3DEP), streams and waterbodies (NHDPlus HR), stream gauges and daily discharge, SNOTEL snow and climate stations, gridMET and TerraClimate climate, NOAA Atlas 14 rainfall intensity, SSURGO soil erodibility, state geologic maps, National Wetlands Inventory wetlands, National Inventory of Dams, Water Quality Portal samples, Annual NLCD land cover, LANDFIRE forest structure and disturbance, MTBS fire perimeters and burn severity, roads, and PAD-US land ownership. Derives terrain and stream metrics (slope, flow routing, curvature, wetness index, height above nearest drainage, catchments, morphometrics) and an index of sediment connectivity. Vector attributes are harmonized with a crosswalk, and each dataset gets a layer catalog, a data dictionary, and Ecological Metadata Language (EML) metadata.">
+<meta property="og:description" content="Functions that download public geospatial layers for a watershed in the lower 48 United States (a 12-, 10-, or 8-digit hydrologic unit), record where each came from, and put them on a common grid. Covers watershed boundaries, elevation (3DEP), streams and waterbodies (NHDPlus HR), stream gauges and daily discharge, SNOTEL snow and climate stations, gridMET and TerraClimate climate, NOAA Atlas 14 rainfall intensity, SSURGO soil erodibility, state geologic maps, National Wetlands Inventory wetlands, National Inventory of Dams, Water Quality Portal samples, Annual NLCD land cover, LANDFIRE forest structure and disturbance, MTBS fire perimeters and burn severity, roads, and PAD-US land ownership. Derives terrain and stream metrics (slope, flow routing, curvature, wetness index, height above nearest drainage, catchments, morphometrics) and an index of sediment connectivity. Vector attributes are harmonized with a crosswalk, and each dataset gets a layer catalog, a data dictionary, and Ecological Metadata Language (EML) metadata.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -65,7 +65,7 @@
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h2>
-<p>For a full walk-through, including setup and metadata, see the <a href="vignettes/watershedharmonize.Rmd">Getting started article</a> (<code><a href="articles/watershedharmonize.html">vignette("watershedharmonize")</a></code> after installing with <code>build_vignettes = TRUE</code>).</p>
+<p>For a full walk-through, including setup and metadata, see the <a href="https://joelwise92.github.io/watershedharmonize/articles/watershedharmonize.html">Getting started article</a> (<code><a href="articles/watershedharmonize.html">vignette("watershedharmonize")</a></code> after installing with <code>build_vignettes = TRUE</code>).</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://joelwise92.github.io/watershedharmonize/">watershedharmonize</a></span><span class="op">)</span></span>
 <span></span>
@@ -396,11 +396,6 @@
 </tr>
 </tbody>
 </table>
-</div>
-<div class="section level2">
-<h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
-</h2>
-<p>MIT</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
