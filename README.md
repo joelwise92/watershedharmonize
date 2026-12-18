@@ -4,9 +4,9 @@
 [![R-CMD-check](https://github.com/joelwise92/watershedharmonize/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/joelwise92/watershedharmonize/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-Download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid.
+Download public geospatial layers for a watershed in the lower 48 United States (a 12-, 10-, or 8-digit hydrologic unit), record where each came from, and put them on a common grid.
 
-This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads (Forest Service, Census, and BLM), land ownership, USGS stream gauges and discharge, Annual NLCD land cover, gridMET and TerraClimate climate, MTBS fire perimeters and burn severity, SNOTEL snow stations, NHD waterbodies, NWI wetlands, National Inventory of Dams, USGS SGMC geology, Water Quality Portal samples, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus the layer catalog, data dictionary, and EML metadata.
+This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads (Forest Service, Census, and BLM), land ownership, USGS stream gauges and discharge, Annual NLCD land cover, gridMET and TerraClimate climate, MTBS fire perimeters and burn severity, SNOTEL snow stations, NHD waterbodies, NWI wetlands, National Inventory of Dams, USGS SGMC geology, Water Quality Portal samples, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus terrain and stream metrics (curvature, wetness index, height above nearest drainage, catchments, morphometrics), the index of sediment connectivity, and the layer catalog, data dictionary, and EML metadata.
 
 ## Install
 
@@ -66,7 +66,7 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | Function | What it does |
 | --- | --- |
 | `find_huc12()` | The HUC12 that contains a point |
-| `get_watershed()` | Download a HUC12 boundary from the Watershed Boundary Dataset |
+| `get_watershed()` | Download a HUC12, HUC10, or HUC8 boundary from the Watershed Boundary Dataset |
 | `harmonize_watershed()` | Reproject the boundary to the output coordinate system |
 | `harmonize_attributes()` | Rename and convert a vector layer's attributes with a crosswalk |
 | `crosswalk_path()` | The package's default crosswalk, to read or copy and edit |
@@ -118,8 +118,8 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `make_template()` | The common grid every layer is aligned to |
 | `harmonize_dem()` | Put the DEM on the common grid, masked to the watershed |
 | `huc12s_in()` | Every HUC12 inside a HUC8 or HUC10 |
-| `build_watershed()` | Every step for one HUC12: all layers, metadata, and a map |
-| `build_watersheds()` | `build_watershed()` for many HUC12s, with a summary of what worked |
+| `build_watershed()` | Every step for one watershed (HUC12, HUC10, or HUC8): all layers, metadata, and a map |
+| `build_watersheds()` | `build_watershed()` for many watersheds, with a summary of what worked |
 | `plot_watershed()` | Map the watershed: elevation, hillshade, boundary, streams, and roads |
 | `terrain_layers()` | Filled DEM, slope, D8 flow direction, and contributing area from the DEM |
 | `surface_layers()` | Aspect, and total, profile, and plan curvature |
