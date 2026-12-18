@@ -1,8 +1,8 @@
 # watershedharmonize
 
-Download public geospatial layers for a 12-digit hydrologic unit (HUC12)
-watershed in the lower 48 United States, record where each came from,
-and put them on a common grid.
+Download public geospatial layers for a watershed in the lower 48 United
+States (a 12-, 10-, or 8-digit hydrologic unit), record where each came
+from, and put them on a common grid.
 
 This package holds the functions from the [LRES 511 watershed
 pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The
@@ -13,8 +13,10 @@ Annual NLCD land cover, gridMET and TerraClimate climate, MTBS fire
 perimeters and burn severity, SNOTEL snow stations, NHD waterbodies, NWI
 wetlands, National Inventory of Dams, USGS SGMC geology, Water Quality
 Portal samples, soils, rainfall, forest structure, disturbance history,
-and the elevation layer, plus the layer catalog, data dictionary, and
-EML metadata.
+and the elevation layer, plus terrain and stream metrics (curvature,
+wetness index, height above nearest drainage, catchments,
+morphometrics), the index of sediment connectivity, and the layer
+catalog, data dictionary, and EML metadata.
 
 ## Install
 
@@ -86,7 +88,7 @@ and MD5 checksum.
 | Function | What it does |
 |----|----|
 | [`find_huc12()`](https://joelwise92.github.io/watershedharmonize/reference/find_huc12.md) | The HUC12 that contains a point |
-| [`get_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/get_watershed.md) | Download a HUC12 boundary from the Watershed Boundary Dataset |
+| [`get_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/get_watershed.md) | Download a HUC12, HUC10, or HUC8 boundary from the Watershed Boundary Dataset |
 | [`harmonize_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/harmonize_watershed.md) | Reproject the boundary to the output coordinate system |
 | [`harmonize_attributes()`](https://joelwise92.github.io/watershedharmonize/reference/harmonize_attributes.md) | Rename and convert a vector layer’s attributes with a crosswalk |
 | [`crosswalk_path()`](https://joelwise92.github.io/watershedharmonize/reference/crosswalk_path.md) | The package’s default crosswalk, to read or copy and edit |
@@ -138,8 +140,8 @@ and MD5 checksum.
 | [`make_template()`](https://joelwise92.github.io/watershedharmonize/reference/make_template.md) | The common grid every layer is aligned to |
 | [`harmonize_dem()`](https://joelwise92.github.io/watershedharmonize/reference/harmonize_dem.md) | Put the DEM on the common grid, masked to the watershed |
 | [`huc12s_in()`](https://joelwise92.github.io/watershedharmonize/reference/huc12s_in.md) | Every HUC12 inside a HUC8 or HUC10 |
-| [`build_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/build_watershed.md) | Every step for one HUC12: all layers, metadata, and a map |
-| [`build_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/build_watersheds.md) | [`build_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/build_watershed.md) for many HUC12s, with a summary of what worked |
+| [`build_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/build_watershed.md) | Every step for one watershed (HUC12, HUC10, or HUC8): all layers, metadata, and a map |
+| [`build_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/build_watersheds.md) | [`build_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/build_watershed.md) for many watersheds, with a summary of what worked |
 | [`plot_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/plot_watershed.md) | Map the watershed: elevation, hillshade, boundary, streams, and roads |
 | [`terrain_layers()`](https://joelwise92.github.io/watershedharmonize/reference/terrain_layers.md) | Filled DEM, slope, D8 flow direction, and contributing area from the DEM |
 | [`surface_layers()`](https://joelwise92.github.io/watershedharmonize/reference/surface_layers.md) | Aspect, and total, profile, and plan curvature |

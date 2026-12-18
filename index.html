@@ -51,8 +51,8 @@
 </h1></div>
 <!-- badges: start -->
 
-<p>Download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid.</p>
-<p>This package holds the functions from the <a href="https://github.com/joelwise92/lres511-watershed-pipeline" class="external-link">LRES 511 watershed pipeline</a>. The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads (Forest Service, Census, and BLM), land ownership, USGS stream gauges and discharge, Annual NLCD land cover, gridMET and TerraClimate climate, MTBS fire perimeters and burn severity, SNOTEL snow stations, NHD waterbodies, NWI wetlands, National Inventory of Dams, USGS SGMC geology, Water Quality Portal samples, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus the layer catalog, data dictionary, and EML metadata.</p>
+<p>Download public geospatial layers for a watershed in the lower 48 United States (a 12-, 10-, or 8-digit hydrologic unit), record where each came from, and put them on a common grid.</p>
+<p>This package holds the functions from the <a href="https://github.com/joelwise92/lres511-watershed-pipeline" class="external-link">LRES 511 watershed pipeline</a>. The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads (Forest Service, Census, and BLM), land ownership, USGS stream gauges and discharge, Annual NLCD land cover, gridMET and TerraClimate climate, MTBS fire perimeters and burn severity, SNOTEL snow stations, NHD waterbodies, NWI wetlands, National Inventory of Dams, USGS SGMC geology, Water Quality Portal samples, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus terrain and stream metrics (curvature, wetness index, height above nearest drainage, catchments, morphometrics), the index of sediment connectivity, and the layer catalog, data dictionary, and EML metadata.</p>
 <div class="section level2">
 <h2 id="install">Install<a class="anchor" aria-label="anchor" href="#install"></a>
 </h2>
@@ -121,7 +121,7 @@
 </tr>
 <tr>
 <td><code><a href="reference/get_watershed.html">get_watershed()</a></code></td>
-<td>Download a HUC12 boundary from the Watershed Boundary Dataset</td>
+<td>Download a HUC12, HUC10, or HUC8 boundary from the Watershed Boundary Dataset</td>
 </tr>
 <tr>
 <td><code><a href="reference/harmonize_watershed.html">harmonize_watershed()</a></code></td>
@@ -333,12 +333,12 @@
 </tr>
 <tr>
 <td><code><a href="reference/build_watershed.html">build_watershed()</a></code></td>
-<td>Every step for one HUC12: all layers, metadata, and a map</td>
+<td>Every step for one watershed (HUC12, HUC10, or HUC8): all layers, metadata, and a map</td>
 </tr>
 <tr>
 <td><code><a href="reference/build_watersheds.html">build_watersheds()</a></code></td>
 <td>
-<code><a href="reference/build_watershed.html">build_watershed()</a></code> for many HUC12s, with a summary of what worked</td>
+<code><a href="reference/build_watershed.html">build_watershed()</a></code> for many watersheds, with a summary of what worked</td>
 </tr>
 <tr>
 <td><code><a href="reference/plot_watershed.html">plot_watershed()</a></code></td>
