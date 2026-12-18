@@ -454,3 +454,37 @@ water_quality_summary,Activity_StartDate,TRUE,last_date,,date,,,Last sample date
 water_quality_summary,Result_Measure,TRUE,min,,,,,Smallest value (in unit)
 water_quality_summary,Result_Measure,TRUE,median,,,,,Median value (in unit)
 water_quality_summary,Result_Measure,TRUE,max,,,,,Largest value (in unit)
+watershed_metrics,huc12,TRUE,huc12,,,,,Hydrologic unit code of the watershed
+watershed_metrics,,TRUE,area_km2,,km2,,,Watershed area
+watershed_metrics,,TRUE,perimeter_km,,km,,,Length of the watershed boundary
+watershed_metrics,,TRUE,basin_length_km,,km,,,Basin length: the longest straight line between two points of the boundary
+watershed_metrics,,TRUE,elongation_ratio,,,,,Elongation ratio (Schumm 1956): diameter of a circle of the same area divided by basin length; 1 for a circle
+watershed_metrics,,TRUE,circularity_ratio,,,,,Circularity ratio (Miller 1953): area divided by the area of a circle with the same perimeter; 1 for a circle
+watershed_metrics,,TRUE,form_factor,,,,,Form factor (Horton 1932): area divided by basin length squared
+watershed_metrics,,TRUE,elev_min_m,,m,,,Lowest DEM elevation in the watershed
+watershed_metrics,,TRUE,elev_max_m,,m,,,Highest DEM elevation in the watershed
+watershed_metrics,,TRUE,elev_mean_m,,m,,,Mean DEM elevation in the watershed
+watershed_metrics,,TRUE,elev_median_m,,m,,,Median DEM elevation in the watershed
+watershed_metrics,,TRUE,relief_m,,m,,,Relief: highest minus lowest elevation
+watershed_metrics,,TRUE,relief_ratio,,m/m,,,Relief ratio (Schumm 1956): relief divided by basin length
+watershed_metrics,,TRUE,hypsometric_integral,,,,,"Hypsometric integral (Pike and Wilson 1971): (mean - lowest) / (highest - lowest) elevation"
+watershed_metrics,,TRUE,mean_slope_deg,,degrees,,,Mean slope of the DEM cells in the watershed
+watershed_metrics,,TRUE,mean_slope_mm,,m/m,,,Mean slope of the DEM cells in the watershed as rise over run
+watershed_metrics,,TRUE,stream_length_km,,km,,,Total length of the streams in the watershed (NA without streams)
+watershed_metrics,,TRUE,drainage_density_km_km2,,km/km2,,,Drainage density (Horton 1945): stream length divided by area (NA without streams)
+watershed_metrics,,TRUE,max_stream_order,,,,,Highest Strahler stream order in the watershed (NA if not available)
+hypsometric_curve,huc12,TRUE,huc12,,,,,Hydrologic unit code of the watershed
+hypsometric_curve,,TRUE,relative_elevation,,,,,Relative elevation: 0 at the lowest point and 1 at the highest
+hypsometric_curve,,TRUE,elevation_m,,m,,,Elevation at that relative elevation
+hypsometric_curve,,TRUE,relative_area_above,,,,,Share of the watershed area at or above that elevation
+aspect,dem,TRUE,aspect_deg,degrees,degrees,,,"Direction the slope faces, in degrees clockwise from north (0 north, 90 east); NA on flat cells"
+curvature,dem,TRUE,curvature_per_m,1/m,1/m,,,"Total curvature (Zevenbergen and Thorne 1987): positive on convex ground (ridges, hilltops), negative on concave ground (hollows, valleys)"
+profile_curvature,dem,TRUE,profile_curvature_per_m,1/m,1/m,,,"Curvature along the slope: positive where the slope steepens downhill (flow speeds up), negative where it flattens"
+plan_curvature,dem,TRUE,plan_curvature_per_m,1/m,1/m,,,"Curvature across the slope: positive where contours bend outward and flow spreads, negative where flow gathers"
+twi,dem_filled,TRUE,twi,,,,,"Topographic wetness index ln(a / tan b) (Beven and Kirkby 1979): a is upslope area per unit contour width (m), b the local slope; higher is wetter"
+hand,dem_filled,TRUE,hand_m,m,m,,,Height above nearest drainage (Renno et al. 2008): elevation above the stream cell the flow path first reaches; NA where the path never reaches a stream
+stream_distance,dem_filled,TRUE,stream_distance_m,m,m,,,Distance along the D8 flow path to the first stream cell; 0 on streams; NA where the path never reaches a stream
+catchments,outlet_x,TRUE,outlet_x,,m,,,Easting of the catchment outlet after snapping (output CRS)
+catchments,outlet_y,TRUE,outlet_y,,m,,,Northing of the catchment outlet after snapping (output CRS)
+catchments,snap_m,TRUE,snap_m,,m,,,Distance the point was moved to reach the outlet cell
+catchments,area_km2,TRUE,area_km2,,km2,,,Area draining to the outlet

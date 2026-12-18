@@ -1,5 +1,23 @@
 # watershedharmonize (development version)
 
+* New terrain and stream metrics, all from the harmonized DEM:
+  `watershed_metrics()` (area, perimeter, basin length, elongation,
+  circularity, form factor, relief, relief ratio, hypsometric integral and
+  curve, mean slope, stream length, drainage density, highest stream order);
+  `surface_layers()` (aspect, and total, profile, and plan curvature);
+  `wetness_index()` (topographic wetness index, D-infinity or D8);
+  `stream_distance_layers()` (height above nearest drainage and flow-path
+  distance to the stream); and `delineate_catchments()` (the area draining
+  to each of any set of points, snapped to the stream). Their columns are in
+  the crosswalk, so the data dictionary and EML describe them.
+
+* `get_watershed()`, `build_watershed()`, and `build_watersheds()` accept a
+  10- or 8-digit code to build a whole HUC10 or HUC8 as one watershed, so
+  flow accumulation and connectivity run through the entire unit instead of
+  stopping at HUC12 boundaries. A HUC10 at 10 m (about 4-6 million cells)
+  takes roughly 5-10 minutes each for terrain and connectivity and under
+  2 GB of memory; a HUC8 gets a warning suggesting `resolution_m = 30`.
+
 * `plot_watershed()` can draw more layers: `background` (any raster in place
   of the elevation colors, with a class legend or color bar), `geology_file`,
   `wetlands_file`, `waterbodies_file`, `fires_file` (labeled perimeters),

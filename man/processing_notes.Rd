@@ -12,7 +12,7 @@ A named character vector, named by layer: \code{watershed_boundary},
 \code{roads_tiger}, \code{roads_blm}, \code{ownership}, \code{landcover}, \code{gauges}, \code{streamflow},
 \code{fire}, \code{snotel}, \code{waterbodies}, \code{wetlands},
 \code{dams}, \code{geology}, \code{water_quality}, \code{climate_gridmet}, \code{climate_terraclimate}, \code{terrain},
-\code{connectivity}.
+\code{connectivity}, \code{surface}, \code{wetness}, \code{stream_distance}, \code{catchments}.
 }
 \description{
 One sentence or paragraph per layer describing what the package's

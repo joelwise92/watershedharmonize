@@ -58,7 +58,7 @@ describe_layer <- function(file) {
 #'   `roads_tiger`, `roads_blm`, `ownership`, `landcover`, `gauges`, `streamflow`,
 #'   `fire`, `snotel`, `waterbodies`, `wetlands`,
 #'   `dams`, `geology`, `water_quality`, `climate_gridmet`, `climate_terraclimate`, `terrain`,
-#'   `connectivity`.
+#'   `connectivity`, `surface`, `wetness`, `stream_distance`, `catchments`.
 #'
 #' @export
 #' @examples
@@ -184,6 +184,27 @@ processing_notes <- function() {
                     "only; slope of the filled surface in m/m from the eight surrounding cells;",
                     "D8 flow direction to the steepest downhill neighbor; contributing area in",
                     "km2 accumulated along D8 paths. Every boundary cell can be an outlet."),
+    watershed_metrics = paste("Shape, relief, slope, and drainage metrics computed from the",
+                              "harmonized boundary, DEM, and streams by watershed_metrics():",
+                              "basin length is the longest straight line across the boundary;",
+                              "slope from the DEM cells inside the watershed; drainage density",
+                              "from the streams clipped to the watershed. Hypsometric curve:",
+                              "share of the watershed area above each relative elevation."),
+    surface = paste("Aspect and curvature from the harmonized DEM by surface_layers():",
+                    "aspect in degrees clockwise from north (NA on flat cells); total,",
+                    "profile, and plan curvature in 1/m from the Zevenbergen and Thorne",
+                    "(1987) fit of each 3 x 3 neighborhood, positive where convex."),
+    wetness = paste("Topographic wetness index ln(a / tan b) (Beven and Kirkby 1979) by",
+                    "wetness_index(): specific catchment area a from D-infinity",
+                    "(Tarboton 1997) or D8 accumulation on the filled DEM divided by the",
+                    "cell width; slope b of the filled DEM, at least 0.001 m/m."),
+    stream_distance = paste("Height above nearest drainage (Renno et al. 2008) and flow-path",
+                            "distance to stream by stream_distance_layers(): D8 paths on the",
+                            "filled DEM followed to the first cell touched by a stream line;",
+                            "NA where a path leaves the DEM without reaching a stream."),
+    catchments = paste("Catchments delineated by delineate_catchments(): each point moved to",
+                       "the cell of largest D8 contributing area within the snap distance,",
+                       "then every cell draining to it on the filled DEM, as one polygon."),
     connectivity = paste("Index of sediment connectivity (Cavalli et al. 2013) from the",
                          "harmonized DEM, filled for routing: upslope component from D-infinity",
                          "contributing area and mean weight and slope (Tarboton 1997);",

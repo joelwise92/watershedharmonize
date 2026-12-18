@@ -118,7 +118,7 @@ test_that("the legend avoids the watershed and skips layers with nothing on the 
   far <- file.path(dir, "far.gpkg")
   sf::st_write(sf::st_sf(id = 1, geometry = sf::st_sfc(sf::st_point(c(50000, 50000)), crs = 5070)),
                far, quiet = TRUE)
-  png(file.path(dir, "l.png")); on.exit(dev.off(), add = TRUE)
+  png(file.path(dir, "l.png")); withr::defer(dev.off())
   out <- plot_watershed(ws, dams_file = far, snotel_file = far)
   expect_equal(attr(out, "legend"), "Watershed boundary")      # no dam or SNOTEL entry
   expect_equal(watershedharmonize:::known_palette("severity", c(0, 4)), c("#00000000", "#ff0000"))
@@ -193,7 +193,7 @@ test_that("fires can be named in the legend, each in its own color", {
   sf::st_write(sf::st_sf(fire_name = c("ELLIS", "BIG SNOWY"), fire_year = c(2021, 2006),
                          geometry = sf::st_sfc(sqr(100, 100, 200), sqr(500, 500, 300), crs = 5070)),
                fires, quiet = TRUE)
-  png(file.path(dir, "f.png"), width = 800, height = 600); on.exit(dev.off(), add = TRUE)
+  png(file.path(dir, "f.png"), width = 800, height = 600); withr::defer(dev.off())
   out <- plot_watershed(f$ws, fires_file = fires, fire_labels = "legend")
   expect_equal(attr(out, "legend"), c("Watershed boundary", "Big Snowy (2006)", "Ellis (2021)"))
   out2 <- plot_watershed(f$ws, fires_file = fires, fire_labels = "none")

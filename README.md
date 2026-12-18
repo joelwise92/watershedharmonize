@@ -122,6 +122,11 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `build_watersheds()` | `build_watershed()` for many HUC12s, with a summary of what worked |
 | `plot_watershed()` | Map the watershed: elevation, hillshade, boundary, streams, and roads |
 | `terrain_layers()` | Filled DEM, slope, D8 flow direction, and contributing area from the DEM |
+| `surface_layers()` | Aspect, and total, profile, and plan curvature |
+| `wetness_index()` | Topographic wetness index, from D-infinity or D8 flow |
+| `stream_distance_layers()` | Height above nearest drainage (HAND) and flow-path distance to the stream |
+| `delineate_catchments()` | The catchment draining to any point (a gauge, a culvert, a sample site) |
+| `watershed_metrics()` | Area, relief, hypsometric integral, slope, shape ratios, and drainage density |
 | `connectivity_index()` | Index of sediment connectivity (Cavalli et al. 2013) to the stream network |
 | `cover_weight()`, `disturbance_weight()` | Weighting factors for the connectivity index, from canopy cover or from disturbance history with your own C-factor table |
 | `build_layer_catalog()` | One row per layer: source, version, retrieval date, checksum, processing |
