@@ -1,0 +1,8 @@
+element,name,source_units,units,multiply,offset,default,description
+WTEQ,swe_mm,in,mm,25.4,0,TRUE,"Snow water equivalent at the start of the day, converted from inches"
+SNWD,snow_depth_cm,in,cm,2.54,0,TRUE,"Snow depth at the start of the day, converted from inches"
+PREC,precip_accum_mm,in,mm,25.4,0,TRUE,"Precipitation accumulated since the start of the water year (October 1), converted from inches"
+PRCP,precip_mm,in,mm,25.4,0,TRUE,"Daily precipitation (NRCS-derived from the accumulation), converted from inches"
+TAVG,tavg_c,degF,degC,0.5555555556,-17.7777777778,TRUE,"Daily mean air temperature, converted from degrees F"
+TMAX,tmax_c,degF,degC,0.5555555556,-17.7777777778,TRUE,"Daily maximum air temperature, converted from degrees F"
+TMIN,tmin_c,degF,degC,0.5555555556,-17.7777777778,TRUE,"Daily minimum air temperature, converted from degrees F"

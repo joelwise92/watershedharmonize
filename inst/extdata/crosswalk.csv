@@ -142,11 +142,11 @@ roads,pfsr_classification,FALSE,,,,,,
 roads,managing_org,FALSE,,,,,,
 roads,loc_error,FALSE,,,,,,
 roads,openforuseto,TRUE,open_for_use_to,,,,,"Vehicle classes the road is open to, as recorded by USFS"
-dem_filled,dem,TRUE,elevation_filled_m,m,m,,,"Elevation with closed depressions filled (Planchon and Darboux 2002) for flow routing; the elevation_m layer keeps its pits"
+dem_filled,dem,TRUE,elevation_filled_m,m,m,,,Elevation with closed depressions filled (Planchon and Darboux 2002) for flow routing; the elevation_m layer keeps its pits
 slope,dem_filled,TRUE,slope_m_per_m,m/m,m/m,,,"Slope of the filled DEM as rise over run, from the eight surrounding cells"
 flow_dir,dem_filled,TRUE,flow_direction_d8,,,,,"D8 flow direction to the steepest downhill neighbor, coded as in ArcGIS and terra; 0 where flow leaves the watershed"
 flow_acc,flow_dir,TRUE,contributing_area_km2,km2,km2,,,"Contributing area: the area draining through the cell along D8 flow paths, the cell itself included"
-ic,dem_filled,TRUE,ic,,,,,"Index of sediment connectivity (Cavalli et al. 2013): log10 of the upslope component over the downslope impedance to the nearest stream; higher is better connected; NA on stream cells"
+ic,dem_filled,TRUE,ic,,,,,Index of sediment connectivity (Cavalli et al. 2013): log10 of the upslope component over the downslope impedance to the nearest stream; higher is better connected; NA on stream cells
 ic_weight,dem,TRUE,ic_weight,,,,,"Weighting factor used in the connectivity index (by default 1 minus surface roughness over its maximum, bounded 0.001 to 1)"
 flow_acc_dinf,dem_filled,TRUE,contributing_area_dinf_km2,km2,km2,,,"Contributing area along D-infinity flow paths (Tarboton 1997), the cell itself included"
 roads_tiger,LINEARID,TRUE,road_id,,,,,Census TIGER/Line linear feature identifier
@@ -169,11 +169,11 @@ ownership,Category,TRUE,padus_category,,,,,PAD-US protection mechanism category
 ownership,Own_Type,TRUE,owner_type,,,,,"PAD-US owner type code (e.g. FED federal, STAT state, LOC local, PVT private conservation); Private or unknown where PAD-US has no area"
 ownership,Own_Name,TRUE,owner_name,,,,,"PAD-US owner name code (e.g. USFS, BLM, SLB state land board)"
 ownership,Loc_Own,TRUE,local_owner,,,,,Owner name as given by the data source
-ownership,Mang_Type,TRUE,manager_type,,,,,"PAD-US manager type code (USGS recommends manager over owner for federal land); Private or unknown where PAD-US has no area"
+ownership,Mang_Type,TRUE,manager_type,,,,,PAD-US manager type code (USGS recommends manager over owner for federal land); Private or unknown where PAD-US has no area
 ownership,Mang_Name,TRUE,manager_name,,,,,PAD-US manager name code
 ownership,Loc_Mang,TRUE,local_manager,,,,,Manager name as given by the data source
-ownership,Des_Tp,TRUE,designation_type,,,,,"PAD-US designation type code (e.g. NF national forest)"
-ownership,Unit_Nm,TRUE,unit_name,,,,,"Name of the area (e.g. the national forest)"
+ownership,Des_Tp,TRUE,designation_type,,,,,PAD-US designation type code (e.g. NF national forest)
+ownership,Unit_Nm,TRUE,unit_name,,,,,Name of the area (e.g. the national forest)
 ownership,Pub_Access,TRUE,public_access,,,,,"PAD-US public access code (OA open, RA restricted, XA closed, UK unknown)"
 ownership,GAP_Sts,TRUE,gap_status,,,,,"GAP status code, 1 (most protected) to 4"
 ownership,Src_Date,TRUE,source_date,,,,,Date of the source data
@@ -195,10 +195,262 @@ streamflow,discharge_m3s,TRUE,discharge_m3s,ft3/s,m3/s,,,"Daily mean discharge, 
 streamflow,approval_status,TRUE,approval_status,,,,,"USGS approval status: Approved, or Provisional (may be revised)"
 streamflow,qualifier,TRUE,qualifier,,,,,"USGS qualifiers, e.g. ice-affected or estimated"
 land_cover_{year},nlcd_land_cover,TRUE,land_cover_{year},,,,,"Annual NLCD land cover class code for the year (16 classes, see nlcd_classes.csv); 30 m source resampled by nearest neighbor"
-impervious_{year},nlcd_impervious,TRUE,impervious_pct_{year},%,%,,,"Annual NLCD fractional impervious surface for the year; 30 m source resampled bilinearly"
+impervious_{year},nlcd_impervious,TRUE,impervious_pct_{year},%,%,,,Annual NLCD fractional impervious surface for the year; 30 m source resampled bilinearly
 land_cover_summary,year,TRUE,year,,,,,Annual NLCD map year
 land_cover_summary,class_code,TRUE,class_code,,,,,NLCD land cover class code
 land_cover_summary,class_name,TRUE,class_name,,,,,NLCD land cover class name
 land_cover_summary,class_group,TRUE,class_group,,,,,"Broader NLCD class group (Forest, Developed, Wetlands, ...)"
 land_cover_summary,area_km2,TRUE,area_km2,km2,km2,,,Area of the class in the watershed for the year
 land_cover_summary,percent_of_watershed,TRUE,percent_of_watershed,%,%,,,Share of the watershed's mapped area in the class for the year
+climate_gridmet,day,TRUE,date,,date,,,Date of the gridMET day
+climate_terraclimate,time,TRUE,year,,year,,,Year of the TerraClimate month
+climate_terraclimate,time,TRUE,month,,,,,Month of the year (1-12)
+climate_gridmet,precipitation_amount,TRUE,precip_mm,mm,mm,,,Daily precipitation total; watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_minimum_temperature,TRUE,tmin_c,K,degC,,,"Daily minimum air temperature, converted from K (minus 273.15); watershed average of gridMET cells weighted by their area inside the watershed"
+climate_gridmet,daily_maximum_temperature,TRUE,tmax_c,K,degC,,,"Daily maximum air temperature, converted from K (minus 273.15); watershed average of gridMET cells weighted by their area inside the watershed"
+climate_gridmet,daily_minimum_relative_humidity,TRUE,rhmin_pct,%,%,,,Daily minimum relative humidity; watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_maximum_relative_humidity,TRUE,rhmax_pct,%,%,,,Daily maximum relative humidity; watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_mean_specific_humidity,TRUE,spec_humidity_kgkg,kg/kg,kg/kg,,,Daily mean specific humidity; watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_mean_shortwave_radiation_at_surface,TRUE,srad_wm2,W m-2,W/m2,,,Daily mean downward shortwave radiation at the surface; watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_mean_wind_speed,TRUE,wind_ms,m/s,m/s,,,Daily mean wind speed at 10 m; watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_mean_reference_evapotranspiration_grass,TRUE,pet_grass_mm,mm,mm,,,Daily reference evapotranspiration for grass (ASCE Penman-Monteith); watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_mean_reference_evapotranspiration_alfalfa,TRUE,et_ref_alfalfa_mm,mm,mm,,,Daily reference evapotranspiration for alfalfa (ASCE Penman-Monteith); watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_mean_vapor_pressure_deficit,TRUE,vpd_kpa,kPa,kPa,,,Daily mean vapor pressure deficit; watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_mean_burning_index_g,TRUE,burning_index,,,,,National Fire Danger Rating System burning index (fuel model G); watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,daily_mean_energy_release_component-g,TRUE,erc,,,,,National Fire Danger Rating System energy release component (fuel model G); watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,dead_fuel_moisture_100hr,TRUE,fm100_pct,%,%,,,100-hour dead fuel moisture; watershed average of gridMET cells weighted by their area inside the watershed
+climate_gridmet,dead_fuel_moisture_1000hr,TRUE,fm1000_pct,%,%,,,1000-hour dead fuel moisture; watershed average of gridMET cells weighted by their area inside the watershed
+climate_terraclimate,ppt,TRUE,precip_mm,mm,mm,,,Monthly precipitation total; watershed average of TerraClimate cells weighted by their area inside the watershed
+climate_terraclimate,tmin,TRUE,tmin_c,degC,degC,,,Monthly mean of daily minimum air temperature; watershed average of TerraClimate cells weighted by their area inside the watershed
+climate_terraclimate,tmax,TRUE,tmax_c,degC,degC,,,Monthly mean of daily maximum air temperature; watershed average of TerraClimate cells weighted by their area inside the watershed
+climate_terraclimate,aet,TRUE,aet_mm,mm,mm,,,"Actual evapotranspiration, monthly total (TerraClimate water balance); watershed average of TerraClimate cells weighted by their area inside the watershed"
+climate_terraclimate,def,TRUE,cwd_mm,mm,mm,,,"Climatic water deficit, monthly total (TerraClimate water balance); watershed average of TerraClimate cells weighted by their area inside the watershed"
+climate_terraclimate,pet,TRUE,pet_mm,mm,mm,,,"Reference evapotranspiration, monthly total (Penman-Monteith); watershed average of TerraClimate cells weighted by their area inside the watershed"
+climate_terraclimate,q,TRUE,runoff_mm,mm,mm,,,"Runoff, monthly total (TerraClimate water balance); watershed average of TerraClimate cells weighted by their area inside the watershed"
+climate_terraclimate,soil,TRUE,soil_moisture_mm,mm,mm,,,Soil moisture at the end of the month (TerraClimate water balance); watershed average of TerraClimate cells weighted by their area inside the watershed
+climate_terraclimate,swe,TRUE,swe_mm,mm,mm,,,Snow water equivalent at the end of the month (TerraClimate water balance); watershed average of TerraClimate cells weighted by their area inside the watershed
+climate_terraclimate,srad,TRUE,srad_wm2,W/m^2,W/m2,,,Monthly mean downward shortwave radiation at the surface; watershed average of TerraClimate cells weighted by their area inside the watershed
+climate_terraclimate,vap,TRUE,vap_kpa,kPa,kPa,,,Monthly mean vapor pressure; watershed average of TerraClimate cells weighted by their area inside the watershed
+climate_terraclimate,vpd,TRUE,vpd_kpa,kPa,kPa,,,Monthly mean vapor pressure deficit; watershed average of TerraClimate cells weighted by their area inside the watershed
+climate_terraclimate,ws,TRUE,wind_ms,m/s,m/s,,,Monthly mean wind speed at 10 m; watershed average of TerraClimate cells weighted by their area inside the watershed
+climate_terraclimate,PDSI,TRUE,pdsi,,,,,Palmer Drought Severity Index; watershed average of TerraClimate cells weighted by their area inside the watershed
+gridmet_precip_{period},precipitation_amount,TRUE,gridmet_precip_{period},mm,mm/yr,,,"Mean annual total of daily precipitation over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_tmin_{period},daily_minimum_temperature,TRUE,gridmet_tmin_{period},K,degC,,,"Mean of daily minimum air temperature, converted from K (minus 273.15) over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_tmax_{period},daily_maximum_temperature,TRUE,gridmet_tmax_{period},K,degC,,,"Mean of daily maximum air temperature, converted from K (minus 273.15) over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_rhmin_{period},daily_minimum_relative_humidity,TRUE,gridmet_rhmin_{period},%,%,,,"Mean of daily minimum relative humidity over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_rhmax_{period},daily_maximum_relative_humidity,TRUE,gridmet_rhmax_{period},%,%,,,"Mean of daily maximum relative humidity over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_spec_humidity_{period},daily_mean_specific_humidity,TRUE,gridmet_spec_humidity_{period},kg/kg,kg/kg,,,"Mean of daily mean specific humidity over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_srad_{period},daily_mean_shortwave_radiation_at_surface,TRUE,gridmet_srad_{period},W m-2,W/m2,,,"Mean of daily mean downward shortwave radiation at the surface over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_wind_{period},daily_mean_wind_speed,TRUE,gridmet_wind_{period},m/s,m/s,,,"Mean of daily mean wind speed at 10 m over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_pet_grass_{period},daily_mean_reference_evapotranspiration_grass,TRUE,gridmet_pet_grass_{period},mm,mm/yr,,,"Mean annual total of daily reference evapotranspiration for grass (ASCE Penman-Monteith) over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_et_ref_alfalfa_{period},daily_mean_reference_evapotranspiration_alfalfa,TRUE,gridmet_et_ref_alfalfa_{period},mm,mm/yr,,,"Mean annual total of daily reference evapotranspiration for alfalfa (ASCE Penman-Monteith) over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_vpd_{period},daily_mean_vapor_pressure_deficit,TRUE,gridmet_vpd_{period},kPa,kPa,,,"Mean of daily mean vapor pressure deficit over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_burning_index_{period},daily_mean_burning_index_g,TRUE,gridmet_burning_index_{period},,,,,"Mean of National Fire Danger Rating System burning index (fuel model G) over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_erc_{period},daily_mean_energy_release_component-g,TRUE,gridmet_erc_{period},,,,,"Mean of National Fire Danger Rating System energy release component (fuel model G) over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_fm100_{period},dead_fuel_moisture_100hr,TRUE,gridmet_fm100_{period},%,%,,,"Mean of 100-hour dead fuel moisture over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+gridmet_fm1000_{period},dead_fuel_moisture_1000hr,TRUE,gridmet_fm1000_{period},%,%,,,"Mean of 1000-hour dead fuel moisture over the period; gridMET cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_precip_{period},ppt,TRUE,terraclimate_precip_{period},mm,mm/yr,,,"Mean annual total of monthly precipitation over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_tmin_{period},tmin,TRUE,terraclimate_tmin_{period},degC,degC,,,"Mean of monthly mean of daily minimum air temperature over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_tmax_{period},tmax,TRUE,terraclimate_tmax_{period},degC,degC,,,"Mean of monthly mean of daily maximum air temperature over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_aet_{period},aet,TRUE,terraclimate_aet_{period},mm,mm/yr,,,"Mean annual total of actual evapotranspiration (TerraClimate water balance) over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_cwd_{period},def,TRUE,terraclimate_cwd_{period},mm,mm/yr,,,"Mean annual total of climatic water deficit (TerraClimate water balance) over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_pet_{period},pet,TRUE,terraclimate_pet_{period},mm,mm/yr,,,"Mean annual total of reference evapotranspiration (Penman-Monteith) over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_runoff_{period},q,TRUE,terraclimate_runoff_{period},mm,mm/yr,,,"Mean annual total of runoff (TerraClimate water balance) over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_soil_moisture_{period},soil,TRUE,terraclimate_soil_moisture_{period},mm,mm,,,"Mean of soil moisture at the end of the month (TerraClimate water balance) over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_swe_{period},swe,TRUE,terraclimate_swe_{period},mm,mm,,,"Mean of snow water equivalent at the end of the month (TerraClimate water balance) over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_srad_{period},srad,TRUE,terraclimate_srad_{period},W/m^2,W/m2,,,"Mean of monthly mean downward shortwave radiation at the surface over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_vap_{period},vap,TRUE,terraclimate_vap_{period},kPa,kPa,,,"Mean of monthly mean vapor pressure over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_vpd_{period},vpd,TRUE,terraclimate_vpd_{period},kPa,kPa,,,"Mean of monthly mean vapor pressure deficit over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_wind_{period},ws,TRUE,terraclimate_wind_{period},m/s,m/s,,,"Mean of monthly mean wind speed at 10 m over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+terraclimate_pdsi_{period},PDSI,TRUE,terraclimate_pdsi_{period},,,,,"Mean of Palmer Drought Severity Index over the period; TerraClimate cells (about 4 km) averaged, then interpolated bilinearly to the common grid"
+fires,fire_id,TRUE,fire_id,,,,,"MTBS fire identifier (state, latitude, longitude, and ignition date)"
+fires,fire_name,TRUE,fire_name,,,,,Fire name
+fires,year,TRUE,fire_year,,year,,,Year of the fire
+fires,startmonth,TRUE,start_month,,,,,Month the fire started (1-12)
+fires,startday,TRUE,start_day,,,,,Day of the month the fire started
+fires,fire_type,TRUE,fire_type,,,,,"Fire type: Wildfire, Prescribed Fire, Wildland Fire Use, or Unknown"
+fires,acres,TRUE,fire_area_km2,acres,km2,0.0040468564224,,"Area of the whole fire, not only the part in the watershed; converted from acres"
+fires,area_in_watershed_km2,TRUE,area_in_watershed_km2,,km2,,,Area of the fire inside the watershed (computed after clipping)
+fires,asmnt_type,TRUE,assessment_type,,,,,"MTBS assessment type (such as Initial, Extended, or Initial (SS) for a single post-fire scene)"
+fires,irwinid,TRUE,irwin_id,,,,,Integrated Reporting of Wildland-Fire Information (IRWIN) incident identifier; NA where none
+fires,map_prog,TRUE,mapping_program,,,,,Program that mapped the fire
+fires,map_id,FALSE,,,,,,
+fires,ig_date,FALSE,,,,,,
+fires,pre_id,TRUE,prefire_scene_id,,,,,Pre-fire Landsat or Sentinel scene used for mapping
+fires,post_id,TRUE,postfire_scene_id,,,,,Post-fire scene used for mapping
+fires,perim_id,TRUE,perimeter_scene_id,,,,,Scene used to delineate the perimeter
+fires,dnbr_offst,TRUE,dnbr_offset,,,,,dNBR offset: mean dNBR of unburned area outside the fire
+fires,dnbr_stddv,TRUE,dnbr_offset_stddev,,,,,Standard deviation of the unburned-area dNBR used for the offset
+fires,nodata_threshold,TRUE,dnbr_nodata_threshold,,,,,Analyst's threshold for no data in the fire's (d)NBR image
+fires,greenness_threshold,TRUE,dnbr_greenness_threshold,,,,,Analyst's (d)NBR threshold for increased greenness
+fires,low_threshold,TRUE,dnbr_low_threshold,,,,,Analyst's (d)NBR threshold for low severity
+fires,moderate_threshold,TRUE,dnbr_moderate_threshold,,,,,Analyst's (d)NBR threshold for moderate severity
+fires,high_threshold,TRUE,dnbr_high_threshold,,,,,Analyst's (d)NBR threshold for high severity
+fires,comments,TRUE,comments,,,,,MTBS analyst comments
+fire_severity_{year},dnbr6,TRUE,fire_severity_{year},,,,,MTBS thematic burn severity class for the year (codes in mtbs_severity_classes.csv); 30 m mosaic resampled by nearest neighbor
+fire_severity_summary,year,TRUE,year,,year,,,Fire year
+fire_severity_summary,class_code,TRUE,class_code,,,,,MTBS burn severity class code
+fire_severity_summary,class_name,TRUE,class_name,,,,,MTBS burn severity class name
+fire_severity_summary,area_km2,TRUE,area_km2,km2,km2,,,Area of the class in the watershed for the year
+fire_severity_summary,percent_of_watershed,TRUE,percent_of_watershed,%,%,,,Share of the watershed's mapped area in the class for the year
+snotel_stations,stationTriplet,TRUE,station_triplet,,,,,"NRCS station identifier: station ID, state, and network (SNTL)"
+snotel_stations,stationId,FALSE,,,,,,
+snotel_stations,stateCode,TRUE,state,,,,,State the station is in
+snotel_stations,networkCode,FALSE,,,,,,
+snotel_stations,name,TRUE,station_name,,,,,Station name
+snotel_stations,dcoCode,FALSE,,,,,,
+snotel_stations,countyName,TRUE,county,,,,,County the station is in
+snotel_stations,huc,TRUE,station_huc,,,,,Hydrologic unit code of the station's location
+snotel_stations,elevation,TRUE,elevation_m,ft,m,0.3048,,"Station elevation, converted from feet"
+snotel_stations,latitude,FALSE,,,,,,
+snotel_stations,longitude,FALSE,,,,,,
+snotel_stations,dataTimeZone,TRUE,utc_offset_hours,,,,,Time zone of the station's data as hours from UTC (standard time)
+snotel_stations,shefId,FALSE,,,,,,
+snotel_stations,operator,FALSE,,,,,,
+snotel_stations,beginDate,TRUE,record_start,,date,,,First day of the station's record
+snotel_stations,endDate,FALSE,,,,,,
+snotel_stations,pedonCode,FALSE,,,,,,
+snotel_stations,distance_km,TRUE,distance_km,,km,,,Distance from the station to the watershed boundary (0 inside the watershed)
+snotel_stations,inside_watershed,TRUE,inside_watershed,,,,,TRUE if the station is inside the watershed
+snotel,stationTriplet,TRUE,station_triplet,,,,,NRCS station identifier (matches snotel_stations)
+snotel,date,TRUE,date,,date,,,Date of the daily value
+snotel,WTEQ,TRUE,swe_mm,in,mm,25.4,,Snow water equivalent at the start of the day
+snotel,SNWD,TRUE,snow_depth_cm,in,cm,2.54,,Snow depth at the start of the day
+snotel,PREC,TRUE,precip_accum_mm,in,mm,25.4,,Precipitation accumulated since the start of the water year (October 1)
+snotel,PRCP,TRUE,precip_mm,in,mm,25.4,,Daily precipitation (NRCS-derived from the accumulation)
+snotel,TAVG,TRUE,tavg_c,degF,degC,,,"Daily mean air temperature, converted from degrees F ((F - 32) / 1.8)"
+snotel,TMAX,TRUE,tmax_c,degF,degC,,,"Daily maximum air temperature, converted from degrees F ((F - 32) / 1.8)"
+snotel,TMIN,TRUE,tmin_c,degF,degC,,,"Daily minimum air temperature, converted from degrees F ((F - 32) / 1.8)"
+waterbodies,permanent_identifier,TRUE,permanent_id,,,,,NHD permanent feature identifier
+waterbodies,fdate,TRUE,feature_date,milliseconds since 1970-01-01,date,,,Date the feature was last edited in NHD
+waterbodies,resolution,FALSE,,,,,,
+waterbodies,gnis_id,TRUE,gnis_id,,,,,Geographic Names Information System identifier (NA where unnamed)
+waterbodies,gnis_name,TRUE,waterbody_name,,,,,Waterbody name (NA where unnamed)
+waterbodies,areasqkm,TRUE,waterbody_area_km2,km2,km2,,,"Area of the whole waterbody, not only the part in the watershed"
+waterbodies,area_in_watershed_km2,TRUE,area_in_watershed_km2,,km2,,,Area of the waterbody inside the watershed (computed after clipping)
+waterbodies,elevation,FALSE,,,,,,
+waterbodies,reachcode,TRUE,reach_code,,,,,NHD reach code
+waterbodies,ftype,TRUE,feature_type,,,,,"NHD feature type code (390 lake/pond, 436 reservoir, 466 swamp/marsh, ...; see nhd_waterbody_types.csv)"
+waterbodies,type_name,TRUE,feature_type_name,,,,,Name of the NHD feature type
+waterbodies,fcode,TRUE,feature_code,,,,,"NHD feature code: the type plus characteristics such as perennial or intermittent"
+waterbodies,visibilityfilter,FALSE,,,,,,
+waterbodies,nhdplusid,TRUE,nhdplus_id,,,,,NHDPlus HR identifier
+waterbodies,vpuid,TRUE,vpu_id,,,,,NHDPlus HR vector processing unit
+waterbodies,onoffnet,TRUE,on_network,,,,,"1 if the waterbody is part of the NHDPlus flow network, 0 if not"
+waterbodies,purpcode,TRUE,purpose_code,,,,,NHD purpose code (NA where none)
+waterbodies,burn,FALSE,,,,,,
+wetlands,ATTRIBUTE,TRUE,cowardin_code,,,,,"NWI Cowardin classification code (system, subsystem, class, subclass, water regime, special modifiers)"
+wetlands,WETLAND_TYPE,TRUE,wetland_type,,,,,"NWI general wetland type (such as Freshwater Emergent Wetland, Riverine)"
+wetlands,QAQC_CODE,TRUE,qaqc_code,,,,,NWI quality control code (NA where none)
+wetlands,ACRES,TRUE,wetland_area_km2,acres,km2,0.0040468564224,,"Area of the whole polygon, not only the part in the watershed; converted from acres"
+wetlands,area_in_watershed_km2,TRUE,area_in_watershed_km2,,km2,,,Area of the polygon inside the watershed (computed after clipping)
+wetlands,system_code,TRUE,system_code,,,,,Cowardin system code (first letter of the code)
+wetlands,system_name,TRUE,system_name,,,,,"Cowardin system: Marine, Estuarine, Riverine, Lacustrine, or Palustrine"
+wetlands,class_code,TRUE,class_code,,,,,Cowardin class code (first class of a mixed code)
+wetlands,class_name,TRUE,class_name,,,,,Cowardin class name (see nwi_codes.csv)
+wetlands,water_regime_code,TRUE,water_regime_code,,,,,Cowardin water regime code
+wetlands,water_regime_name,TRUE,water_regime_name,,,,,Cowardin water regime name for nontidal codes (NA for tidal or other codes)
+dams,NIDID,TRUE,nid_id,,,,,National Inventory of Dams identifier
+dams,FEDERAL_ID,TRUE,federal_id,,,,,Federal identifier of the dam
+dams,NAME,TRUE,dam_name,,,,,Dam name
+dams,OTHER_NAMES,TRUE,other_names,,,,,Other names of the dam
+dams,PRIMARY_OWNER_TYPE,TRUE,primary_owner_type,,,,,"Type of the primary owner (such as Federal, State, Local Government, Public Utility, Private); owner names are not included"
+dams,OWNER_TYPES,TRUE,owner_types,,,,,Types of all owners
+dams,STATE,TRUE,state,,,,,State
+dams,COUNTYSTATE,TRUE,county,,,,,County and state
+dams,RIVER_OR_STREAM,TRUE,river_or_stream,,,,,River or stream the dam is on
+dams,PRIMARY_PURPOSE,TRUE,primary_purpose,,,,,"Primary purpose (such as Irrigation, Recreation, Flood Risk Reduction)"
+dams,PURPOSES,TRUE,purposes,,,,,All purposes
+dams,PRIMARY_DAM_TYPE,TRUE,primary_dam_type,,,,,"Primary dam type (such as Earth, Rockfill, Concrete)"
+dams,DAM_TYPES,TRUE,dam_types,,,,,All dam types
+dams,YEARS_MODIFIED,TRUE,years_modified,,,,,Years and kinds of major modifications
+dams,SPILLWAY_TYPE,TRUE,spillway_type,,,,,Spillway type
+dams,HAZARD_POTENTIAL,TRUE,hazard_potential,,,,,"Hazard potential classification (High, Significant, Low, Undetermined): the likely consequences of failure, not the dam's condition"
+dams,CONDITION_ASSESSMENT,TRUE,condition_assessment,,,,,Most recent condition assessment
+dams,OPERATIONAL_STATUS,TRUE,operational_status,,,,,Operational status
+dams,DATA_UPDATED,TRUE,data_updated,milliseconds since 1970-01-01,date,,,Date the dam's NID record was last updated
+dams,DAM_HEIGHT,TRUE,dam_height_m,ft,m,0.3048,,"Dam height, converted from feet"
+dams,HYDRAULIC_HEIGHT,TRUE,hydraulic_height_m,ft,m,0.3048,,"Hydraulic height (maximum design water depth), converted from feet"
+dams,STRUCTURAL_HEIGHT,TRUE,structural_height_m,ft,m,0.3048,,"Structural height, converted from feet"
+dams,NID_HEIGHT,TRUE,nid_height_m,ft,m,0.3048,,"Largest of the dam, hydraulic, and structural heights, converted from feet"
+dams,DAM_LENGTH,TRUE,dam_length_m,ft,m,0.3048,,"Length of the dam crest, converted from feet"
+dams,YEAR_COMPLETED,TRUE,year_completed,,year,,,Year the dam was completed
+dams,NID_STORAGE,TRUE,nid_storage_m3,acre-ft,m3,1233.48183754752,,"Largest of the maximum and normal storage, converted from acre-feet"
+dams,MAX_STORAGE,TRUE,max_storage_m3,acre-ft,m3,1233.48183754752,,"Maximum storage at the top of the dam, converted from acre-feet"
+dams,NORMAL_STORAGE,TRUE,normal_storage_m3,acre-ft,m3,1233.48183754752,,"Normal storage, converted from acre-feet"
+dams,SURFACE_AREA,TRUE,surface_area_km2,acres,km2,0.0040468564224,,"Reservoir surface area at normal level, converted from acres"
+dams,DRAINAGE_AREA,TRUE,drainage_area_km2,mi2,km2,2.589988110336,,"Drainage area above the dam, converted from square miles"
+dams,MAX_DISCHARGE,TRUE,max_discharge_m3s,ft3/s,m3/s,0.028316846592,,"Maximum spillway discharge, converted from cubic feet per second"
+dams,distance_km,TRUE,distance_km,,km,,,Distance from the dam to the watershed boundary (0 inside the watershed)
+dams,inside_watershed,TRUE,inside_watershed,,,,,TRUE if the dam is inside the watershed
+geology,state,TRUE,state,,,,,State whose geologic map the unit comes from (units are not reconciled across state lines)
+geology,orig_label,TRUE,original_label,,,,,Unit label on the original state geologic map
+geology,sgmc_label,TRUE,sgmc_label,,,,,SGMC unit label
+geology,unit_link,TRUE,unit_link,,,,,"SGMC unit identifier (state, label, and version); one feature per unit"
+geology,unit_name,TRUE,unit_name,,,,,Unit name and description
+geology,age_min,TRUE,age_youngest,,,,,"Youngest age of the unit (SGMC AGE_MIN), as eon - era - period - epoch - age"
+geology,age_max,TRUE,age_oldest,,,,,"Oldest age of the unit (SGMC AGE_MAX), as eon - era - period - epoch - age"
+geology,major1,TRUE,major_lith_1,,,,,First major lithology
+geology,major2,TRUE,major_lith_2,,,,,Second major lithology
+geology,major3,TRUE,major_lith_3,,,,,Third major lithology
+geology,minor1,TRUE,minor_lith_1,,,,,First minor lithology
+geology,minor2,TRUE,minor_lith_2,,,,,Second minor lithology
+geology,minor3,TRUE,minor_lith_3,,,,,Third minor lithology
+geology,minor4,TRUE,minor_lith_4,,,,,Fourth minor lithology
+geology,minor5,TRUE,minor_lith_5,,,,,Fifth minor lithology
+geology,incidental,TRUE,incidental_lith,,,,,Incidental lithologies
+geology,indetermin,TRUE,indeterminate_lith,,,,,Lithologies whose share is not known
+geology,ref_id,TRUE,ref_id,,,,,SGMC reference identifier of the source map (NA from the ScienceBase copy)
+geology,reference,TRUE,source_map,,,,,Citation of the source state geologic map
+geology,generalize,TRUE,generalized_lithology,,,,,"SGMC generalized lithology (such as Sedimentary, carbonate; Igneous, volcanic)"
+geology,digital_ur,TRUE,digital_url,,,,,Web address of the digital source map
+geology,ngmdb1,TRUE,ngmdb_url_1,,,,,National Geologic Map Database page for the source map
+geology,ngmdb2,TRUE,ngmdb_url_2,,,,,Second National Geologic Map Database page
+geology,ngmdb3,TRUE,ngmdb_url_3,,,,,Third National Geologic Map Database page
+geology,area_in_watershed_km2,TRUE,area_in_watershed_km2,,km2,,,Area of the unit inside the watershed
+geology,percent_of_watershed,TRUE,percent_of_watershed,%,%,,,Share of the watershed's area in the unit
+wq_sites,Org_Identifier,TRUE,organization_id,,,,,Water Quality Portal organization identifier
+wq_sites,Org_FormalName,TRUE,organization_name,,,,,Organization that runs the site
+wq_sites,ProviderName,TRUE,provider,,,,,"Data system that provided the site (such as NWIS, STORET)"
+wq_sites,Location_Identifier,TRUE,site_id,,,,,Monitoring location identifier (organization prefix and site code)
+wq_sites,Location_Name,TRUE,site_name,,,,,Monitoring location name
+wq_sites,Location_Type,TRUE,site_type,,,,,"Monitoring location type (such as River/Stream, Spring, Lake)"
+wq_sites,Location_StatePostalCode,TRUE,state,,,,,State
+wq_sites,Location_CountyName,TRUE,county,,,,,County
+wq_sites,Location_HUCTwelveDigitCode,TRUE,site_huc12,,,,,HUC12 reported for the site (NA where not reported)
+wq_sites,Location_DrainageAreaMeasure,TRUE,drainage_area,,,,,Drainage area as reported (units in drainage_area_unit)
+wq_sites,Location_DrainageAreaMeasureUnit,TRUE,drainage_area_unit,,,,,Unit of the drainage area as reported
+wq_sites,distance_km,TRUE,distance_km,,km,,,Distance from the site to the watershed boundary (0 inside the watershed)
+wq_sites,inside_watershed,TRUE,inside_watershed,,,,,TRUE if the site is inside the watershed
+water_quality,Location_Identifier,TRUE,site_id,,,,,Monitoring location identifier (matches wq_sites)
+water_quality,Org_Identifier,TRUE,organization,,,,,Organization that reported the result
+water_quality,Activity_ActivityIdentifier,TRUE,activity_id,,,,,Sampling activity identifier (results from one sample share it)
+water_quality,Activity_TypeCode,TRUE,activity_type,,,,,"Activity type (such as Sample-Routine, Field Msr/Obs, Quality Control Sample-Field Blank)"
+water_quality,Activity_TypeCode,TRUE,is_qc_sample,,,,,TRUE for quality-control samples (blanks and replicates)
+water_quality,Activity_StartDate,TRUE,date,,date,,,Sample date (local)
+water_quality,Activity_StartDateTime,TRUE,datetime_utc,,,,,Sample date and time in UTC (NA where no time was reported)
+water_quality,Activity_Media,TRUE,medium,,,,,"Sampled medium (such as Water, Air)"
+water_quality,Result_Characteristic,TRUE,characteristic,,,,,"Characteristic measured (such as Total suspended solids, Temperature, water)"
+water_quality,Result_SampleFraction,TRUE,sample_fraction,,,,,"Sample fraction (such as Dissolved, Total, Suspended)"
+water_quality,Result_Measure,TRUE,value,,,,,Numeric result value (units in unit; NA where the result is not a number)
+water_quality,Result_Measure,TRUE,value_text,,,,,Result as reported where it is not a number; NA otherwise
+water_quality,Result_MeasureUnit,TRUE,unit,,,,,Unit of the result as reported (not converted)
+water_quality,Result_ResultDetectionCondition,TRUE,detection_condition,,,,,"Detection condition (such as Not Detected), NA where detected"
+water_quality,DetectionLimit_MeasureA,TRUE,detection_limit,,,,,Detection or quantitation limit (units in detection_limit_unit)
+water_quality,DetectionLimit_MeasureUnitA,TRUE,detection_limit_unit,,,,,Unit of the detection limit
+water_quality,DetectionLimit_TypeA,TRUE,detection_limit_type,,,,,Type of detection limit
+water_quality,Result_MeasureQualifierCode,TRUE,qualifier,,,,,Result qualifier code as reported
+water_quality,Result_MeasureStatusIdentifier,TRUE,status,,,,,"Result status (such as Accepted, Preliminary)"
+water_quality,ResultAnalyticalMethod_Name,TRUE,method,,,,,Analytical method name
+water_quality,USGSpcode,TRUE,usgs_pcode,,,,,USGS parameter code (USGS results only)
+water_quality_summary,Result_Characteristic,TRUE,characteristic,,,,,Characteristic measured
+water_quality_summary,Result_SampleFraction,TRUE,sample_fraction,,,,,Sample fraction
+water_quality_summary,Result_MeasureUnit,TRUE,unit,,,,,Unit of the values summarized
+water_quality_summary,,TRUE,n_results,,,,,Number of results (quality-control samples excluded)
+water_quality_summary,,TRUE,n_values,,,,,Number of results with a numeric value
+water_quality_summary,,TRUE,n_sites,,,,,Number of sites with the characteristic
+water_quality_summary,Activity_StartDate,TRUE,first_date,,date,,,First sample date
+water_quality_summary,Activity_StartDate,TRUE,last_date,,date,,,Last sample date
+water_quality_summary,Result_Measure,TRUE,min,,,,,Smallest value (in unit)
+water_quality_summary,Result_Measure,TRUE,median,,,,,Median value (in unit)
+water_quality_summary,Result_Measure,TRUE,max,,,,,Largest value (in unit)

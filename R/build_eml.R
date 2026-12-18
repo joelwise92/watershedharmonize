@@ -246,19 +246,31 @@ eml_unit_map <- c(
   "m/m"                     = "meterPerMeter",
   "mm/hr"                   = "millimeterPerHour",
   "m3/s"                    = "cubicMetersPerSecond",
+  "m3"                      = "cubicMeter",
   "%"                       = "percent",
   "year"                    = "nominalYear",
+  "mm"                      = "millimeter",
+  "cm"                      = "centimeter",
+  "mm/yr"                   = "millimeterPerYear",
+  "degC"                    = "celsius",
+  "kg/kg"                   = "kilogramPerKilogram",
+  "W/m2"                    = "wattPerMeterSquared",
+  "m/s"                     = "metersPerSecond",
+  "kPa"                     = "kilopascal",
   "K-factor (US customary)" = "kFactorUSCustomary"
 )
 
 eml_custom_units <- data.frame(
   id             = c("squareKilometer", "meterPerMeter", "millimeterPerHour",
-                     "percent", "kFactorUSCustomary", "cubicMetersPerSecond"),
+                     "percent", "kFactorUSCustomary", "cubicMetersPerSecond",
+                     "millimeterPerYear", "kilogramPerKilogram", "wattPerMeterSquared"),
   unitType       = c("area", "dimensionless", "speed", "dimensionless", "dimensionless",
-                     "volumetricRate"),
+                     "volumetricRate", "speed", "dimensionless", "irradiance"),
   parentSI       = c("squareMeter", "dimensionless", "metersPerSecond", "dimensionless",
-                     "dimensionless", "cubicMetersPerSecond"),
-  multiplierToSI = c("1000000", "1", "0.0000002777778", "0.01", "1", "1"),
+                     "dimensionless", "cubicMetersPerSecond", "metersPerSecond",
+                     "dimensionless", "wattPerMeterSquared"),
+  multiplierToSI = c("1000000", "1", "0.0000002777778", "0.01", "1", "1",
+                     "0.00000000003168809", "1", "1"),
   description    = c("square kilometer",
                      "meters of elevation change per meter of distance",
                      "millimeters per hour",
@@ -266,7 +278,10 @@ eml_custom_units <- data.frame(
                      paste("soil erodibility K-factor in US customary units",
                            "(ton acre hour per hundred acre foot ton-force inch);",
                            "listed as dimensionless only for EML unit typing"),
-                     "cubic meters per second"),
+                     "cubic meters per second",
+                     "millimeters per year (here, mean annual total)",
+                     "kilograms of water vapor per kilogram of moist air",
+                     "watts per square meter"),
   stringsAsFactors = FALSE
 )
 
@@ -307,6 +322,14 @@ eml_attribute_table <- function(dict, layer, is_raster) {
     cl <- utils::read.csv(nlcd_classes_path())
     code_lists <- rbind(code_lists, do.call(rbind, lapply(lc_vars, function(v)
       data.frame(attributeName = v, code = as.character(cl$code), definition = cl$class,
+                 stringsAsFactors = FALSE))))
+  }
+  # MTBS burn severity years get the severity classes
+  fire_vars <- d$variable[grepl("^fire_severity_[0-9]{4}$", d$variable)]
+  if (length(fire_vars) > 0) {
+    fc <- utils::read.csv(mtbs_severity_classes_path())
+    code_lists <- rbind(code_lists, do.call(rbind, lapply(fire_vars, function(v)
+      data.frame(attributeName = v, code = as.character(fc$code), definition = fc$description,
                  stringsAsFactors = FALSE))))
   }
   is_coded <- d$variable %in% code_lists$attributeName

@@ -1,0 +1,30 @@
+source,variable,dataset,grid,source_units,multiply,offset,name,units,map_name,annual,default,description
+gridmet,pr,agg_met_pr_1979_CurrentYear_CONUS.nc,precipitation_amount,mm,1,0,precip_mm,mm,precip,sum,TRUE,Daily precipitation total
+gridmet,tmmn,agg_met_tmmn_1979_CurrentYear_CONUS.nc,daily_minimum_temperature,K,1,-273.15,tmin_c,degC,tmin,mean,TRUE,"Daily minimum air temperature, converted from K (minus 273.15)"
+gridmet,tmmx,agg_met_tmmx_1979_CurrentYear_CONUS.nc,daily_maximum_temperature,K,1,-273.15,tmax_c,degC,tmax,mean,TRUE,"Daily maximum air temperature, converted from K (minus 273.15)"
+gridmet,rmin,agg_met_rmin_1979_CurrentYear_CONUS.nc,daily_minimum_relative_humidity,%,1,0,rhmin_pct,%,rhmin,mean,FALSE,Daily minimum relative humidity
+gridmet,rmax,agg_met_rmax_1979_CurrentYear_CONUS.nc,daily_maximum_relative_humidity,%,1,0,rhmax_pct,%,rhmax,mean,FALSE,Daily maximum relative humidity
+gridmet,sph,agg_met_sph_1979_CurrentYear_CONUS.nc,daily_mean_specific_humidity,kg/kg,1,0,spec_humidity_kgkg,kg/kg,spec_humidity,mean,FALSE,Daily mean specific humidity
+gridmet,srad,agg_met_srad_1979_CurrentYear_CONUS.nc,daily_mean_shortwave_radiation_at_surface,W m-2,1,0,srad_wm2,W/m2,srad,mean,TRUE,Daily mean downward shortwave radiation at the surface
+gridmet,vs,agg_met_vs_1979_CurrentYear_CONUS.nc,daily_mean_wind_speed,m/s,1,0,wind_ms,m/s,wind,mean,FALSE,Daily mean wind speed at 10 m
+gridmet,pet,agg_met_pet_1979_CurrentYear_CONUS.nc,daily_mean_reference_evapotranspiration_grass,mm,1,0,pet_grass_mm,mm,pet_grass,sum,TRUE,Daily reference evapotranspiration for grass (ASCE Penman-Monteith)
+gridmet,etr,agg_met_etr_1979_CurrentYear_CONUS.nc,daily_mean_reference_evapotranspiration_alfalfa,mm,1,0,et_ref_alfalfa_mm,mm,et_ref_alfalfa,sum,FALSE,Daily reference evapotranspiration for alfalfa (ASCE Penman-Monteith)
+gridmet,vpd,agg_met_vpd_1979_CurrentYear_CONUS.nc,daily_mean_vapor_pressure_deficit,kPa,1,0,vpd_kpa,kPa,vpd,mean,TRUE,Daily mean vapor pressure deficit
+gridmet,bi,agg_met_bi_1979_CurrentYear_CONUS.nc,daily_mean_burning_index_g,,1,0,burning_index,,burning_index,mean,FALSE,National Fire Danger Rating System burning index (fuel model G)
+gridmet,erc,agg_met_erc_1979_CurrentYear_CONUS.nc,daily_mean_energy_release_component-g,,1,0,erc,,erc,mean,FALSE,National Fire Danger Rating System energy release component (fuel model G)
+gridmet,fm100,agg_met_fm100_1979_CurrentYear_CONUS.nc,dead_fuel_moisture_100hr,%,1,0,fm100_pct,%,fm100,mean,FALSE,100-hour dead fuel moisture
+gridmet,fm1000,agg_met_fm1000_1979_CurrentYear_CONUS.nc,dead_fuel_moisture_1000hr,%,1,0,fm1000_pct,%,fm1000,mean,FALSE,1000-hour dead fuel moisture
+terraclimate,ppt,agg_terraclimate_ppt_1950_CurrentYear_GLOBE.nc,ppt,mm,1,0,precip_mm,mm,precip,sum,TRUE,Monthly precipitation total
+terraclimate,tmin,agg_terraclimate_tmin_1950_CurrentYear_GLOBE.nc,tmin,degC,1,0,tmin_c,degC,tmin,mean,TRUE,Monthly mean of daily minimum air temperature
+terraclimate,tmax,agg_terraclimate_tmax_1950_CurrentYear_GLOBE.nc,tmax,degC,1,0,tmax_c,degC,tmax,mean,TRUE,Monthly mean of daily maximum air temperature
+terraclimate,aet,agg_terraclimate_aet_1950_CurrentYear_GLOBE.nc,aet,mm,1,0,aet_mm,mm,aet,sum,TRUE,"Actual evapotranspiration, monthly total (TerraClimate water balance)"
+terraclimate,def,agg_terraclimate_def_1950_CurrentYear_GLOBE.nc,def,mm,1,0,cwd_mm,mm,cwd,sum,TRUE,"Climatic water deficit, monthly total (TerraClimate water balance)"
+terraclimate,pet,agg_terraclimate_pet_1950_CurrentYear_GLOBE.nc,pet,mm,1,0,pet_mm,mm,pet,sum,TRUE,"Reference evapotranspiration, monthly total (Penman-Monteith)"
+terraclimate,q,agg_terraclimate_q_1950_CurrentYear_GLOBE.nc,q,mm,1,0,runoff_mm,mm,runoff,sum,TRUE,"Runoff, monthly total (TerraClimate water balance)"
+terraclimate,soil,agg_terraclimate_soil_1950_CurrentYear_GLOBE.nc,soil,mm,1,0,soil_moisture_mm,mm,soil_moisture,mean,TRUE,"Soil moisture at the end of the month (TerraClimate water balance)"
+terraclimate,swe,agg_terraclimate_swe_1950_CurrentYear_GLOBE.nc,swe,mm,1,0,swe_mm,mm,swe,mean,TRUE,"Snow water equivalent at the end of the month (TerraClimate water balance)"
+terraclimate,srad,agg_terraclimate_srad_1950_CurrentYear_GLOBE.nc,srad,W/m^2,1,0,srad_wm2,W/m2,srad,mean,FALSE,Monthly mean downward shortwave radiation at the surface
+terraclimate,vap,agg_terraclimate_vap_1950_CurrentYear_GLOBE.nc,vap,kPa,1,0,vap_kpa,kPa,vap,mean,FALSE,Monthly mean vapor pressure
+terraclimate,vpd,agg_terraclimate_vpd_1950_CurrentYear_GLOBE.nc,vpd,kPa,1,0,vpd_kpa,kPa,vpd,mean,FALSE,Monthly mean vapor pressure deficit
+terraclimate,ws,agg_terraclimate_ws_1950_CurrentYear_GLOBE.nc,ws,m/s,1,0,wind_ms,m/s,wind,mean,FALSE,Monthly mean wind speed at 10 m
+terraclimate,pdsi,agg_terraclimate_PDSI_1950_CurrentYear_GLOBE.nc,PDSI,,1,0,pdsi,,pdsi,mean,FALSE,Palmer Drought Severity Index

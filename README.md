@@ -6,7 +6,7 @@
 
 Download public geospatial layers for a 12-digit hydrologic unit (HUC12) watershed in the lower 48 United States, record where each came from, and put them on a common grid.
 
-This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads (Forest Service, Census, and BLM), land ownership, USGS stream gauges and discharge, Annual NLCD land cover, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus the layer catalog, data dictionary, and EML metadata.
+This package holds the functions from the [LRES 511 watershed pipeline](https://github.com/joelwise92/lres511-watershed-pipeline). The pipeline uses them for one study; this package lets any project use them. It covers the watershed boundary, streams, roads (Forest Service, Census, and BLM), land ownership, USGS stream gauges and discharge, Annual NLCD land cover, gridMET and TerraClimate climate, MTBS fire perimeters and burn severity, SNOTEL snow stations, NHD waterbodies, NWI wetlands, National Inventory of Dams, USGS SGMC geology, Water Quality Portal samples, soils, rainfall, forest structure, disturbance history, and the elevation layer, plus the layer catalog, data dictionary, and EML metadata.
 
 ## Install
 
@@ -72,6 +72,16 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `crosswalk_path()` | The package's default crosswalk, to read or copy and edit |
 | `get_streams()` | Download NHDPlus HR network flowlines, in tiles with retries |
 | `harmonize_streams()` | Clip the flowlines to the watershed in the output coordinate system |
+| `get_waterbodies()` | Download NHDPlus HR lakes, ponds, reservoirs, and wetlands touching a watershed |
+| `harmonize_waterbodies()` | Clip them, add area inside the watershed and type names, and rename attributes |
+| `get_wetlands()` | Download National Wetlands Inventory polygons touching a watershed |
+| `harmonize_wetlands()` | Clip them, add area inside the watershed, and decode Cowardin codes into named parts |
+| `get_dams()` | Download National Inventory of Dams records in or near a watershed (owner types only, no names) |
+| `harmonize_dams()` | Reproject dams and convert heights, storage, areas, and discharge to metric |
+| `get_geology()` | Download USGS State Geologic Map Compilation units touching a watershed |
+| `harmonize_geology()` | Clip units, merge each unit's pieces, and add area and percent of the watershed |
+| `get_water_quality()` | Find Water Quality Portal sites in a watershed and download their results (WQX 3.0, which has current USGS data) |
+| `harmonize_water_quality()` | Tidy results into one row per result, flag quality-control samples, and summarize by characteristic |
 | `get_roads()` | Download USFS National Forest System roads, in pages with retries |
 | `harmonize_roads()` | Clip the roads to the watershed in the output coordinate system |
 | `get_roads_tiger()` | Download Census TIGER/Line roads (all jurisdictions) for the counties a watershed touches |
@@ -81,8 +91,17 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `get_gauges()` | Find USGS stream gauges with daily discharge in or near a watershed |
 | `get_streamflow()` | Download their daily discharge in one request |
 | `harmonize_gauges()`, `harmonize_streamflow()` | Reproject gauges; convert discharge to m3/s |
+| `get_snotel()` | Find NRCS SNOTEL stations near a watershed and download their daily snow and weather records |
+| `harmonize_snotel()` | Reproject the stations; combine their records in one table in metric units |
+| `snotel_elements_path()` | The SNOTEL elements available, with their units and conversions |
 | `get_landcover()` | Download USGS Annual NLCD land cover or impervious surface for any years since 1985 |
 | `harmonize_landcover()` | Put land cover on the common grid and tabulate class areas per year |
+| `get_climate()` | Download daily gridMET or monthly TerraClimate climate for a box around a watershed |
+| `harmonize_climate()` | Watershed-average climate table, plus period-mean maps on the common grid |
+| `climate_variables_path()` | The climate variables available, with their units and defaults |
+| `get_fires()` | Download MTBS perimeters of fires touching a watershed and each fire year's burn severity |
+| `harmonize_fires()` | Clip perimeters (with area inside the watershed), grid labeled severity, and tabulate it by year |
+| `mtbs_severity_classes_path()` | The MTBS burn severity class codes |
 | `get_soils()` | Download SSURGO map unit polygons and horizon records from Soil Data Access |
 | `soil_k_by_mapunit()` | One K-factor per map unit: first horizon with a value, weighted by component percent |
 | `harmonize_soils()` | Grid whole-soil K, fine-earth K, and percent without K, masked to the watershed |

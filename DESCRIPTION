@@ -19,6 +19,7 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1)
 Imports:
+    jsonlite,
     nhdplusTools,
     rlandfire (>= 2.0.0),
     sf,

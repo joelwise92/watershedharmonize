@@ -9,7 +9,9 @@ processing_notes()
 \value{
 A named character vector, named by layer: \code{watershed_boundary},
 \code{dem}, \code{streams}, \code{soils}, \code{precip}, \code{forest}, \code{disturbance}, \code{roads},
-\code{roads_tiger}, \code{roads_blm}, \code{ownership}, \code{landcover}, \code{gauges}, \code{streamflow}, \code{terrain},
+\code{roads_tiger}, \code{roads_blm}, \code{ownership}, \code{landcover}, \code{gauges}, \code{streamflow},
+\code{fire}, \code{snotel}, \code{waterbodies}, \code{wetlands},
+\code{dams}, \code{geology}, \code{water_quality}, \code{climate_gridmet}, \code{climate_terraclimate}, \code{terrain},
 \code{connectivity}.
 }
 \description{

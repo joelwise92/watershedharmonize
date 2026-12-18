@@ -1,0 +1,26 @@
+part,code,name
+system,M,Marine
+system,E,Estuarine
+system,R,Riverine
+system,L,Lacustrine
+system,P,Palustrine
+class,RB,Rock Bottom
+class,UB,Unconsolidated Bottom
+class,AB,Aquatic Bed
+class,RF,Reef
+class,RS,Rocky Shore
+class,US,Unconsolidated Shore
+class,SB,Streambed
+class,ML,Moss-Lichen
+class,EM,Emergent
+class,SS,Scrub-Shrub
+class,FO,Forested
+water_regime,A,Temporarily Flooded
+water_regime,B,Saturated
+water_regime,C,Seasonally Flooded
+water_regime,E,Seasonally Flooded/Saturated
+water_regime,F,Semipermanently Flooded
+water_regime,G,Intermittently Exposed
+water_regime,H,Permanently Flooded
+water_regime,J,Intermittently Flooded
+water_regime,K,Artificially Flooded

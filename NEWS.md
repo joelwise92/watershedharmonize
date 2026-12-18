@@ -1,5 +1,89 @@
 # watershedharmonize (development version)
 
+* `plot_watershed()` can draw more layers: `background` (any raster in place
+  of the elevation colors, with a class legend or color bar), `geology_file`,
+  `wetlands_file`, `waterbodies_file`, `fires_file` (labeled perimeters),
+  `dams_file`, and `snotel_file`. The legend lists only layers with
+  something on the map, goes to the right of the map by default (beside a
+  color bar or under a list of classes) with the north arrow and scale bar
+  in the map's emptiest corners; `legend_pos = "below"` or a corner name
+  places it elsewhere. Without `background_title`, the legend title is made
+  from the file name (such as "Land cover 2024"). `palette` recolors the
+  background or elevation (an `hcl.colors()` palette name, a vector of
+  colors, or for classes a vector named by class), and `colors` recolors
+  individual layers; both keep the defaults when left out. `fire_labels =
+  "legend"` names each fire in the legend in its own color instead of on the
+  map (`"none"` for no names). `scale_bar`, `north_arrow`, and
+  `raster_legend` can each be turned off, and its entries are returned as attribute
+  `"legend"`. Land cover and burn severity backgrounds use the standard NLCD
+  and MTBS colors. The title sits above the map's left edge, clear of a
+  color bar's title.
+
+* Added water quality: `get_water_quality()` finds Water Quality Portal
+  sites inside a watershed (or within a distance) and downloads their
+  physical and chemical results from the WQX 3.0 services, which include
+  USGS data after March 2024; requests go by site ID in small groups and are
+  retried, because WQX 3.0 sometimes stops partway.
+  `harmonize_water_quality()` makes a long results table (units as
+  reported, quality-control samples flagged) and a summary by
+  characteristic. `build_watershed()` builds them with the opt-in layer
+  `"water_quality"`.
+
+* Added geology: `get_geology()` downloads USGS State Geologic Map
+  Compilation units touching a watershed (USGS energy program service, with
+  the ScienceBase copy as a fallback); `harmonize_geology()` clips them,
+  merges each map unit's pieces, and adds area and percent of the
+  watershed. `build_watershed()` builds them with the opt-in layer
+  `"geology"`.
+
+* Added dams: `get_dams()` downloads National Inventory of Dams records
+  inside a watershed or within a distance of it (USACE map service; owner
+  types only, never owner names); `harmonize_dams()` converts heights,
+  storage, areas, and discharge to metric. `build_watershed()` builds them
+  with the opt-in layer `"dams"`.
+
+* Added wetlands: `get_wetlands()` downloads National Wetlands Inventory
+  polygons touching a watershed (USFWS map service, paged at 500 features);
+  `harmonize_wetlands()` clips them, adds each polygon's area inside the
+  watershed, and splits the Cowardin code into system, class, and water
+  regime with names (`nwi_codes_path()`). `build_watershed()` builds them
+  with the opt-in layer `"wetlands"`.
+
+* Added waterbodies: `get_waterbodies()` downloads NHDPlus HR waterbodies
+  touching a watershed, querying the map service directly so timeouts are
+  reported as errors, not as "no waterbodies"; `harmonize_waterbodies()`
+  clips them and adds each one's area inside the watershed and its feature
+  type name (`nhd_waterbody_types_path()`). `build_watershed()` builds them
+  with the opt-in layer `"waterbodies"`.
+
+* Added SNOTEL: `get_snotel()` finds NRCS SNOTEL stations within a distance
+  of a watershed (30 km by default) and downloads their daily snow water
+  equivalent, snow depth, precipitation, and temperature from the NRCS Air
+  and Water Database REST API; `harmonize_snotel()` reprojects the stations
+  and combines the records in one table in metric units.
+  `snotel_elements_path()` lists the elements. `build_watershed()` builds
+  them with the opt-in layer `"snotel"`. The package now imports jsonlite.
+
+* Added fire: `get_fires()` downloads MTBS burned area boundaries for every
+  fire touching a watershed (USDA Forest Service map service) and, for each
+  fire year, the 30 m MTBS thematic burn severity (Forest Service image
+  service on GeoPlatform, one year at a time). `harmonize_fires()` clips the
+  perimeters and adds each fire's area inside the watershed, grids severity
+  with class names, and tabulates class areas by year.
+  `mtbs_severity_classes_path()` lists the codes. `build_watershed()` builds
+  them with the opt-in layer `"fire"`.
+
+* Added climate: `get_climate()` downloads daily gridMET (1979 on) or monthly
+  TerraClimate (1950 on, with water balance variables) for a box around a
+  watershed from the University of Idaho THREDDS server, checking each
+  variable's dates against the server's own description and each file's
+  number of days or months. `harmonize_climate()` writes a watershed-average
+  table (cells weighted by their area inside the watershed; temperatures in
+  degrees C) and, for a period of whole years, mean maps on the common grid.
+  `climate_variables_path()` lists the variables. `build_watershed()` builds
+  them with the opt-in layers `"climate_gridmet"` and `"climate_terraclimate"`.
+* Crosswalk rows can use `{period}` (two years) as well as `{year}`.
+
 * Added land cover: `get_landcover()` downloads USGS Annual NLCD (land cover
   or fractional impervious surface, any year from 1985 on, the latest by
   default). It tries the MRLC Web Coverage Service first and, if that

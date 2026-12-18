@@ -55,7 +55,9 @@ describe_layer <- function(file) {
 #'
 #' @return A named character vector, named by layer: `watershed_boundary`,
 #'   `dem`, `streams`, `soils`, `precip`, `forest`, `disturbance`, `roads`,
-#'   `roads_tiger`, `roads_blm`, `ownership`, `landcover`, `gauges`, `streamflow`, `terrain`,
+#'   `roads_tiger`, `roads_blm`, `ownership`, `landcover`, `gauges`, `streamflow`,
+#'   `fire`, `snotel`, `waterbodies`, `wetlands`,
+#'   `dams`, `geology`, `water_quality`, `climate_gridmet`, `climate_terraclimate`, `terrain`,
 #'   `connectivity`.
 #'
 #' @export
@@ -115,6 +117,61 @@ processing_notes <- function() {
                       "grid by nearest neighbor (each 30 m cell becomes 9 cells of the same",
                       "class); masked to watershed; class names stored with the raster; class",
                       "areas and percents per year in land_cover_summary_[HUC12].csv."),
+    climate_gridmet = paste("gridMET daily climate (about 4 km, 1/24 degree) cut to a box",
+                            "around the watershed plus 5 km by the THREDDS NetCDF Subset Service;",
+                            "watershed average per day of the cells weighted by their area",
+                            "inside the watershed (cells without a value that day left out);",
+                            "temperatures converted from K to degrees C. Period maps: mean",
+                            "annual totals (precipitation, reference ET) or means over whole",
+                            "years on the source grid, interpolated bilinearly to the common",
+                            "grid and masked to watershed."),
+    climate_terraclimate = paste("TerraClimate monthly climate and water balance (about 4 km)",
+                                 "cut to a box around the watershed plus 5 km by the THREDDS",
+                                 "NetCDF Subset Service; watershed average per month of the",
+                                 "cells weighted by their area inside the watershed. Period",
+                                 "maps: mean annual totals (precipitation, AET, PET, runoff,",
+                                 "climatic water deficit) or means over whole years on the",
+                                 "source grid, interpolated bilinearly to the common grid and",
+                                 "masked to watershed."),
+    fire = paste("MTBS burned area boundaries of fires touching the watershed, reprojected",
+                 "to output CRS, clipped to watershed, area inside the watershed added,",
+                 "attributes renamed and converted per crosswalk (acres to km2;",
+                 "fire_area_km2 is the whole fire). MTBS thematic burn severity for each",
+                 "fire year, requested from the image service one year at a time in",
+                 "EPSG:5070 at 30 m (nearest neighbor), resampled to the common grid by",
+                 "nearest neighbor, masked to watershed, class names stored with the",
+                 "raster; class areas per year in fire_severity_summary_[HUC12].csv."),
+    water_quality = paste("Water Quality Portal sites inside the watershed or within the search",
+                          "distance (WQX 3.0 site search by box, kept by standardized location),",
+                          "reprojected, attributes renamed per crosswalk. Results (WQX 3.0",
+                          "basicPhysChem profile, requested by site ID) as one row per result,",
+                          "values and units as reported (not converted); quality-control samples",
+                          "flagged and left out of the summary."),
+    geology = paste("USGS SGMC geologic map units touching the watershed, reprojected to",
+                    "output CRS, clipped to watershed, pieces of each map unit merged into one",
+                    "feature, area and percent of watershed added, blank text set to NA,",
+                    "attributes renamed per crosswalk (age_min/age_max to",
+                    "age_youngest/age_oldest)."),
+    dams = paste("National Inventory of Dams records inside the watershed or within the",
+                 "search distance, reprojected to output CRS, attributes renamed and",
+                 "converted per crosswalk (feet to m, acre-feet to m3, acres and square",
+                 "miles to km2, ft3/s to m3/s); owner names not retrieved, only owner types."),
+    wetlands = paste("USFWS National Wetlands Inventory polygons touching the watershed,",
+                     "reprojected to output CRS, clipped to watershed, area inside the",
+                     "watershed added, Cowardin code split into system, first class, and water",
+                     "regime with names, attributes renamed and converted per crosswalk (acres",
+                     "to km2); wetland_area_km2 is the whole polygon."),
+    waterbodies = paste("NHDPlus HR waterbodies touching the watershed, reprojected to output",
+                        "CRS, clipped to watershed, area inside the watershed and feature type",
+                        "name added, attributes renamed and converted per crosswalk (feature",
+                        "date from milliseconds); waterbody_area_km2 is the whole waterbody."),
+    snotel = paste("NRCS SNOTEL stations within the search distance of the watershed",
+                   "(the AWDB station list filtered by distance to the watershed), reprojected",
+                   "to output CRS, attributes renamed and converted per crosswalk (elevation",
+                   "from feet to meters). Daily records of every station combined into one",
+                   "table, one row per station and day, converted from inches to mm (snow",
+                   "depth to cm) and from degrees F to degrees C; values as reported by NRCS,",
+                   "without further quality screening."),
     gauges = paste("USGS monitoring locations with a daily mean discharge series (parameter",
                    "00060, statistic 00003) within the search buffer of the watershed, one",
                    "record per gauge (primary series); reprojected to output CRS; attributes",
@@ -141,6 +198,9 @@ processing_notes <- function() {
   )
 }
 
+# Table layers whose columns depend on what was downloaded.
+optional_column_layers <- c("climate_gridmet", "climate_terraclimate", "snotel")
+
 # Package functions that retrieve and process each layer.
 layer_functions <- c(
   watershed_boundary = "get_watershed(); harmonize_watershed(); harmonize_attributes()",
@@ -156,7 +216,16 @@ layer_functions <- c(
   ownership   = "get_ownership(); harmonize_ownership()",
   landcover   = "get_landcover(); harmonize_landcover()",
   gauges      = "get_gauges(); harmonize_gauges()",
-  streamflow  = "get_streamflow(); harmonize_streamflow()"
+  streamflow  = "get_streamflow(); harmonize_streamflow()",
+  fire        = "get_fires(); harmonize_fires(); harmonize_attributes()",
+  snotel      = "get_snotel(); harmonize_snotel(); harmonize_attributes()",
+  waterbodies = "get_waterbodies(); harmonize_waterbodies(); harmonize_attributes()",
+  wetlands    = "get_wetlands(); harmonize_wetlands(); harmonize_attributes()",
+  dams        = "get_dams(); harmonize_dams(); harmonize_attributes()",
+  geology     = "get_geology(); harmonize_geology(); harmonize_attributes()",
+  water_quality = "get_water_quality(); harmonize_water_quality(); harmonize_attributes()",
+  climate_gridmet      = "get_climate(source = \"gridmet\"); harmonize_climate()",
+  climate_terraclimate = "get_climate(source = \"terraclimate\"); harmonize_climate()"
 )
 
 #' Build the layer catalog
@@ -275,6 +344,16 @@ build_data_dictionary <- function(files, crosswalk_file = crosswalk_path(),
   cw <- utils::read.csv(crosswalk_file, colClasses = "character", na.strings = "")
   cw <- expand_year_rows(cw, names(files))
   cw <- cw[toupper(cw$keep) == "TRUE" & cw$layer %in% names(files), ]
+  # Climate tables hold only the variables someone chose to download, so
+  # their other crosswalk rows are skipped rather than reported missing
+  optional <- which(cw$layer %in% optional_column_layers)
+  if (length(optional) > 0) {
+    present <- vapply(optional, function(i) {
+      f <- unlist(files[[cw$layer[i]]])[1]
+      cw$harmonized_name[i] %in% names(utils::read.csv(f, nrows = 1, check.names = FALSE))
+    }, logical(1))
+    cw <- cw[!seq_len(nrow(cw)) %in% optional[!present], , drop = FALSE]
+  }
   if (nrow(cw) == 0) {
     stop("None of the names in `files` match a kept crosswalk layer in ", crosswalk_file,
          call. = FALSE)
@@ -333,17 +412,21 @@ build_data_dictionary <- function(files, crosswalk_file = crosswalk_path(),
 # their names (land_cover_{year}); turn each into a row for every matching
 # layer in `layers` (land_cover_2005, land_cover_2025, ...).
 expand_year_rows <- function(cw, layers) {
-  templ <- grepl("\\{year\\}", cw$layer)
+  # {year} is one year (land_cover_2025); {period} is two (gridmet_precip_1991_2020)
+  slots <- c("{year}" = "([0-9]{4})", "{period}" = "([0-9]{4}_[0-9]{4})")
+  templ <- grepl("\\{(year|period)\\}", cw$layer)
   if (!any(templ)) return(cw)
   extra <- do.call(rbind, lapply(which(templ), function(i) {
-    pattern <- paste0("^", sub("\\{year\\}", "([0-9]{4})", cw$layer[i]), "$")
+    slot <- regmatches(cw$layer[i], regexpr("\\{(year|period)\\}", cw$layer[i]))
+    pattern <- paste0("^", sub(slot, slots[[slot]], cw$layer[i], fixed = TRUE), "$")
     hits <- layers[grepl(pattern, layers)]
     if (length(hits) == 0) return(NULL)
     yrs <- sub(pattern, "\\1", hits)
     rows <- cw[rep(i, length(hits)), ]
     rows$layer <- hits
-    rows$harmonized_name <- vapply(yrs, function(y) sub("\\{year\\}", y, cw$harmonized_name[i]), "")
-    rows$description <- paste0(rows$description, " (", yrs, ")")
+    rows$harmonized_name <- vapply(yrs, function(y) sub(slot, y, cw$harmonized_name[i],
+                                                       fixed = TRUE), "")
+    rows$description <- paste0(rows$description, " (", sub("_", "-", yrs), ")")
     rows
   }))
   rbind(cw[!templ, ], extra)

@@ -13,6 +13,9 @@ build_watershed(
   resolution_m = 10,
   gauge_buffer_m = 0,
   landcover_years = NULL,
+  climate_start = NULL,
+  climate_end = NULL,
+  climate_period = NULL,
   email = Sys.getenv("LANDFIRE_EMAIL"),
   eml_settings = NULL,
   code_version = NA_character_,
@@ -30,7 +33,17 @@ Service), \code{"roads_tiger"} (Census), \code{"roads_blm"} (BLM), \code{"owners
 (PAD-US), \code{"landcover"} (Annual NLCD), \code{"soils"}, \code{"precip"}, \code{"forest"},
 \code{"disturbance"}, and, if
 asked for, \code{"gauges"} (USGS gauges and their daily discharge; needs the
-dataRetrieval package). The watershed boundary is always built.}
+dataRetrieval package), \code{"fire"} (MTBS perimeters and burn severity),
+\code{"snotel"} (NRCS SNOTEL stations within 30 km and their daily records),
+\code{"waterbodies"} (NHDPlus HR lakes, ponds, reservoirs, and wetlands),
+\code{"wetlands"} (National Wetlands Inventory), \code{"dams"} (National Inventory
+of Dams, inside the watershed), \code{"geology"} (USGS State Geologic Map
+Compilation), \code{"water_quality"} (Water Quality Portal sites and results
+inside the watershed; needs dataRetrieval),
+\code{"climate_gridmet"} (daily gridMET), and
+\code{"climate_terraclimate"} (monthly TerraClimate); climate uses each
+source's default variables (see \code{\link[=get_climate]{get_climate()}}). The watershed boundary
+is always built.}
 
 \item{crs}{EPSG code of the output coordinate system.}
 
@@ -41,6 +54,12 @@ search for gauges, in meters.}
 
 \item{landcover_years}{With \code{"landcover"}, years of Annual NLCD land cover;
 \code{NULL} for the latest year available.}
+
+\item{climate_start, climate_end}{With climate layers, first and last date
+or year; \code{NULL} for the whole record. See \code{\link[=get_climate]{get_climate()}}.}
+
+\item{climate_period}{With climate layers, two years for period-mean maps,
+such as \code{c(1991, 2020)}; \code{NULL} for no maps. See \code{\link[=harmonize_climate]{harmonize_climate()}}.}
 
 \item{email}{Your email address for LANDFIRE requests (forest and
 disturbance); see \code{\link[=get_forest]{get_forest()}}.}

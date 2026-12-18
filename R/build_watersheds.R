@@ -67,13 +67,27 @@ huc12s_in <- function(huc) {
 #'   (PAD-US), `"landcover"` (Annual NLCD), `"soils"`, `"precip"`, `"forest"`,
 #'   `"disturbance"`, and, if
 #'   asked for, `"gauges"` (USGS gauges and their daily discharge; needs the
-#'   dataRetrieval package). The watershed boundary is always built.
+#'   dataRetrieval package), `"fire"` (MTBS perimeters and burn severity),
+#'   `"snotel"` (NRCS SNOTEL stations within 30 km and their daily records),
+#'   `"waterbodies"` (NHDPlus HR lakes, ponds, reservoirs, and wetlands),
+#'   `"wetlands"` (National Wetlands Inventory), `"dams"` (National Inventory
+#'   of Dams, inside the watershed), `"geology"` (USGS State Geologic Map
+#'   Compilation), `"water_quality"` (Water Quality Portal sites and results
+#'   inside the watershed; needs dataRetrieval),
+#'   `"climate_gridmet"` (daily gridMET), and
+#'   `"climate_terraclimate"` (monthly TerraClimate); climate uses each
+#'   source's default variables (see [get_climate()]). The watershed boundary
+#'   is always built.
 #' @param crs EPSG code of the output coordinate system.
 #' @param resolution_m Cell size of the common grid in meters.
 #' @param gauge_buffer_m With `"gauges"`, distance around the watershed to
 #'   search for gauges, in meters.
 #' @param landcover_years With `"landcover"`, years of Annual NLCD land cover;
 #'   `NULL` for the latest year available.
+#' @param climate_start,climate_end With climate layers, first and last date
+#'   or year; `NULL` for the whole record. See [get_climate()].
+#' @param climate_period With climate layers, two years for period-mean maps,
+#'   such as `c(1991, 2020)`; `NULL` for no maps. See [harmonize_climate()].
 #' @param email Your email address for LANDFIRE requests (forest and
 #'   disturbance); see [get_forest()].
 #' @param eml_settings Optional settings for [build_eml()]. Without them, no
@@ -99,11 +113,16 @@ build_watershed <- function(huc12, project_dir = ".",
                                        "ownership", "landcover", "soils", "precip", "forest",
                                        "disturbance"),
                             crs = 5070, resolution_m = 10, gauge_buffer_m = 0,
-                            landcover_years = NULL,
+                            landcover_years = NULL, climate_start = NULL,
+                            climate_end = NULL, climate_period = NULL,
                             email = Sys.getenv("LANDFIRE_EMAIL"),
                             eml_settings = NULL, code_version = NA_character_, map = TRUE) {
   all_layers <- c("dem", "streams", "roads", "roads_tiger", "roads_blm", "ownership",
-                  "landcover", "soils", "precip", "forest", "disturbance", "gauges")
+                  "landcover", "soils", "precip", "forest", "disturbance", "gauges",
+                  "fire", "snotel", "waterbodies", "wetlands", "dams", "geology",
+                  "water_quality",
+                  "climate_gridmet",
+                  "climate_terraclimate")
   unknown <- setdiff(layers, all_layers)
   if (length(unknown) > 0) {
     stop("Unknown layer(s): ", paste(unknown, collapse = ", "), ". Choose from ",
@@ -201,6 +220,53 @@ build_watershed <- function(huc12, project_dir = ".",
        function(r) harmonize_disturbance(r, ws_raw, crs = crs, resolution_m = resolution_m,
                                          out_dir = p$data)[1:5])
 
+  step("fire",
+       function() get_fires(ws_raw, out_dir = file.path(p$input, "fire"),
+                            meta_dir = meta("fire"), log_path = p$log),
+       function(r) harmonize_fires(r, ws_raw, crs = crs, resolution_m = resolution_m,
+                                   clip_dir = p$clipped, out_dir = p$data))
+
+  step("waterbodies",
+       function() get_waterbodies(ws_raw, out_dir = file.path(p$input, "waterbodies"),
+                                  meta_dir = meta("waterbodies"), log_path = p$log),
+       function(r) harmonize_waterbodies(r, ws_raw, crs = crs, clip_dir = p$clipped,
+                                         out_dir = p$data))
+  step("wetlands",
+       function() get_wetlands(ws_raw, out_dir = file.path(p$input, "wetlands"),
+                               meta_dir = meta("wetlands"), log_path = p$log),
+       function(r) harmonize_wetlands(r, ws_raw, crs = crs, clip_dir = p$clipped,
+                                      out_dir = p$data))
+  step("dams",
+       function() get_dams(ws_raw, out_dir = file.path(p$input, "dams"),
+                           meta_dir = meta("dams"), log_path = p$log),
+       function(r) harmonize_dams(r, crs = crs, clip_dir = p$clipped, out_dir = p$data))
+  step("geology",
+       function() get_geology(ws_raw, out_dir = file.path(p$input, "geology"),
+                              meta_dir = meta("geology"), log_path = p$log),
+       function(r) harmonize_geology(r, ws_raw, crs = crs, clip_dir = p$clipped,
+                                     out_dir = p$data))
+  step("water_quality",
+       function() get_water_quality(ws_raw, out_dir = file.path(p$input, "water_quality"),
+                                    log_path = p$log),
+       function(r) harmonize_water_quality(r, crs = crs, clip_dir = p$clipped,
+                                           out_dir = p$data))
+  step("snotel",
+       function() get_snotel(ws_raw, out_dir = file.path(p$input, "snotel"),
+                             meta_dir = meta("snotel"), log_path = p$log),
+       function(r) harmonize_snotel(r, crs = crs, clip_dir = p$clipped, out_dir = p$data))
+
+  for (src in c("gridmet", "terraclimate")) {
+    local({
+      s <- src
+      step(paste0("climate_", s),
+           function() get_climate(ws_raw, source = s, start = climate_start, end = climate_end,
+                                  out_dir = file.path(p$input, "climate"),
+                                  meta_dir = meta("climate"), log_path = p$log),
+           function(r) harmonize_climate(r, ws_raw, period = climate_period, crs = crs,
+                                         resolution_m = resolution_m, out_dir = p$data))
+    })
+  }
+
   if ("gauges" %in% layers) {
     step("gauges",
          function() get_gauges(ws_raw, buffer_m = gauge_buffer_m,
@@ -275,7 +341,8 @@ build_watersheds <- function(huc12s, project_dir = ".",
                                         "ownership", "landcover", "soils", "precip", "forest",
                                         "disturbance"),
                              crs = 5070, resolution_m = 10, gauge_buffer_m = 0,
-                             landcover_years = NULL,
+                             landcover_years = NULL, climate_start = NULL,
+                             climate_end = NULL, climate_period = NULL,
                              email = Sys.getenv("LANDFIRE_EMAIL"),
                              eml_settings = NULL, code_version = NA_character_, map = TRUE) {
   huc12s <- unique(as.character(huc12s))
@@ -295,7 +362,9 @@ build_watersheds <- function(huc12s, project_dir = ".",
     res <- tryCatch(
       build_watershed(h, project_dir = project_dir, layers = layers, crs = crs,
                       resolution_m = resolution_m, gauge_buffer_m = gauge_buffer_m,
-                      landcover_years = landcover_years, email = email,
+                      landcover_years = landcover_years, climate_start = climate_start,
+                      climate_end = climate_end, climate_period = climate_period,
+                      email = email,
                       eml_settings = eml_settings, code_version = code_version, map = map),
       error = function(e) e)
     minutes <- round(as.numeric(difftime(Sys.time(), start, units = "mins")), 1)
@@ -342,7 +411,7 @@ dictionary_files <- function(final) {
       files$ownership <- unname(f[["ownership"]])
       files$ownership_manager <- unname(f[["ownership_manager"]])
     } else if (layer %in% c("watershed_boundary", "streams", "roads", "roads_tiger", "roads_blm",
-                            "dem", "gauges", "streamflow")) {
+                            "dem", "gauges", "streamflow", "waterbodies", "wetlands", "dams", "geology")) {
       files[[layer]] <- unname(unlist(f))[1]
     } else {
       files <- c(files, as.list(f))

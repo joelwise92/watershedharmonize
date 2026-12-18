@@ -1,0 +1,8 @@
+code,class,description
+0,Outside mapped fire,Not inside a fire MTBS mapped for that year
+1,Unburned to low,Unburned to low burn severity
+2,Low,Low burn severity
+3,Moderate,Moderate burn severity
+4,High,High burn severity
+5,Increased greenness,Increased post-fire vegetation response
+6,Non-processing area,"Non-processing area mask: clouds, cloud shadow, or Landsat 7 scan-line gaps"
