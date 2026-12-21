@@ -1,10 +1,13 @@
 # Build the full dataset for one watershed
 
-Runs every step for one HUC12: downloads each layer, harmonizes it, and
-builds the layer catalog, data dictionary, and (optionally) EML metadata
-and a map. All files go under `project_dir` in the usual folders
-(`1_input/`, `3_incremental/`, `4_product/`), with the HUC12 in every
-file name, so many watersheds can share one project.
+Runs every step for one HUC12: downloads each layer, harmonizes it,
+builds the layer catalog and data dictionary, writes each layer's
+description and source into its GeoTIFF or GeoPackage (see
+[`embed_metadata()`](https://joelwise92.github.io/watershedharmonize/reference/embed_metadata.md)),
+and optionally builds EML metadata and a map. All files go under
+`project_dir` in the usual folders (`1_input/`, `3_incremental/`,
+`4_product/`), with the HUC12 in every file name, so many watersheds can
+share one project.
 
 ## Usage
 
@@ -32,7 +35,11 @@ build_watershed(
 
 - huc12:
 
-  A 12-digit HUC12 code, as text.
+  A 12-digit HUC12 code, as text, or a 10- or 8-digit code to build a
+  whole HUC10 or HUC8 as one watershed (flow routing and connectivity
+  then run through the whole unit). A HUC10 at 10 m is a few million
+  cells and needs a few GB of memory; a HUC8 is about ten times that, so
+  consider `resolution_m = 30` for one.
 
 - project_dir:
 

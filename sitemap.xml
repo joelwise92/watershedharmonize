@@ -22,6 +22,7 @@
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/describe_layer.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/disturbance_weight.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/disturbance_weight_template.html</loc></url>
+<url><loc>https://joelwise92.github.io/watershedharmonize/reference/embed_metadata.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/eml_settings_template.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/find_huc12.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/get_climate.html</loc></url>
@@ -78,6 +79,8 @@
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/nwi_codes_path.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/plot_watershed.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/processing_notes.html</loc></url>
+<url><loc>https://joelwise92.github.io/watershedharmonize/reference/road_density.html</loc></url>
+<url><loc>https://joelwise92.github.io/watershedharmonize/reference/road_stream_crossings.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/snotel_elements_path.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/soil_k_by_mapunit.html</loc></url>
 <url><loc>https://joelwise92.github.io/watershedharmonize/reference/stream_distance_layers.html</loc></url>

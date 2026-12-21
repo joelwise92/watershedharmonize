@@ -18,7 +18,7 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
 ## Boundary, grid, and elevation
 
 - [`get_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/get_watershed.md)
-  : Download a HUC12 watershed boundary
+  : Download a watershed boundary (HUC12, or a whole HUC10 or HUC8)
 - [`harmonize_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/harmonize_watershed.md)
   : Reproject a watershed boundary to the output coordinate system
 - [`make_template()`](https://joelwise92.github.io/watershedharmonize/reference/make_template.md)
@@ -120,6 +120,10 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
   : Download BLM roads for a watershed
 - [`harmonize_roads()`](https://joelwise92.github.io/watershedharmonize/reference/harmonize_roads.md)
   : Clip roads to the watershed in the output coordinate system
+- [`road_stream_crossings()`](https://joelwise92.github.io/watershedharmonize/reference/road_stream_crossings.md)
+  : Find where roads cross streams
+- [`road_density()`](https://joelwise92.github.io/watershedharmonize/reference/road_density.md)
+  : Road density for a watershed and near its streams
 - [`get_ownership()`](https://joelwise92.github.io/watershedharmonize/reference/get_ownership.md)
   : Download land ownership and management for a watershed
 - [`harmonize_ownership()`](https://joelwise92.github.io/watershedharmonize/reference/harmonize_ownership.md)
@@ -167,6 +171,8 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
   : Build the data dictionary
 - [`build_eml()`](https://joelwise92.github.io/watershedharmonize/reference/build_eml.md)
   : Write EML metadata for a harmonized watershed dataset
+- [`embed_metadata()`](https://joelwise92.github.io/watershedharmonize/reference/embed_metadata.md)
+  : Write metadata into the data files themselves
 - [`eml_settings_template()`](https://joelwise92.github.io/watershedharmonize/reference/eml_settings_template.md)
   : Path to the EML settings template
 

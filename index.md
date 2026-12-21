@@ -148,10 +148,13 @@ and MD5 checksum.
 | [`wetness_index()`](https://joelwise92.github.io/watershedharmonize/reference/wetness_index.md) | Topographic wetness index, from D-infinity or D8 flow |
 | [`stream_distance_layers()`](https://joelwise92.github.io/watershedharmonize/reference/stream_distance_layers.md) | Height above nearest drainage (HAND) and flow-path distance to the stream |
 | [`delineate_catchments()`](https://joelwise92.github.io/watershedharmonize/reference/delineate_catchments.md) | The catchment draining to any point (a gauge, a culvert, a sample site) |
+| [`road_stream_crossings()`](https://joelwise92.github.io/watershedharmonize/reference/road_stream_crossings.md) | Points where roads cross streams, with road and stream attributes (flow class, order, drainage area) |
+| [`road_density()`](https://joelwise92.github.io/watershedharmonize/reference/road_density.md) | Road density for the watershed and within set distances of streams, with crossings per km of stream |
 | [`watershed_metrics()`](https://joelwise92.github.io/watershedharmonize/reference/watershed_metrics.md) | Area, relief, hypsometric integral, slope, shape ratios, and drainage density |
 | [`connectivity_index()`](https://joelwise92.github.io/watershedharmonize/reference/connectivity_index.md) | Index of sediment connectivity (Cavalli et al. 2013) to the stream network |
 | [`cover_weight()`](https://joelwise92.github.io/watershedharmonize/reference/cover_weight.md), [`disturbance_weight()`](https://joelwise92.github.io/watershedharmonize/reference/disturbance_weight.md) | Weighting factors for the connectivity index, from canopy cover or from disturbance history with your own C-factor table |
 | [`build_layer_catalog()`](https://joelwise92.github.io/watershedharmonize/reference/build_layer_catalog.md) | One row per layer: source, version, retrieval date, checksum, processing |
 | [`build_data_dictionary()`](https://joelwise92.github.io/watershedharmonize/reference/build_data_dictionary.md) | One row per variable: units, description, actual range |
 | [`build_eml()`](https://joelwise92.github.io/watershedharmonize/reference/build_eml.md) | Schema-valid EML metadata (needs the EML and yaml packages) |
+| [`embed_metadata()`](https://joelwise92.github.io/watershedharmonize/reference/embed_metadata.md) | Write each layer’s description, units, and source into its GeoTIFF or GeoPackage |
 | [`log_retrieval()`](https://joelwise92.github.io/watershedharmonize/reference/log_retrieval.md) | Record a download in the retrieval log |

@@ -2,6 +2,29 @@
 
 ## watershedharmonize (development version)
 
+- New
+  [`road_stream_crossings()`](https://joelwise92.github.io/watershedharmonize/reference/road_stream_crossings.md)
+  finds every point where a road crosses a stream, with the road’s name
+  and ID and the stream’s name, order, flow class (perennial,
+  intermittent, ephemeral), and drainage area; roads that run along a
+  stream are reported once as an overlap. New
+  [`road_density()`](https://joelwise92.github.io/watershedharmonize/reference/road_density.md)
+  gives road length per area for the whole watershed and within set
+  distances of streams (30 and 100 m by default), plus crossings per km
+  of stream, one row per road layer.
+
+- New
+  [`embed_metadata()`](https://joelwise92.github.io/watershedharmonize/reference/embed_metadata.md)
+  writes each layer’s description, units, source, retrieval date,
+  processing, and package version into its GeoTIFF (TIFF tags) or
+  GeoPackage (layer description and metadata items), so a file copied on
+  its own still says what it is; QGIS and ArcGIS show these items.
+  [`build_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/build_watershed.md)
+  runs it after the data dictionary.
+
+- Added `codemeta.json`, software metadata for Zenodo and other indexes,
+  written from DESCRIPTION by `dev/codemeta.R`.
+
 - New terrain and stream metrics, all from the harmonized DEM:
   [`watershed_metrics()`](https://joelwise92.github.io/watershedharmonize/reference/watershed_metrics.md)
   (area, perimeter, basin length, elongation, circularity, form factor,
