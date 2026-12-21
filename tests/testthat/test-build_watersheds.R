@@ -71,7 +71,7 @@ test_that("build_watersheds keeps going and saves a summary", {
 })
 
 test_that("build_watersheds checks codes and the LANDFIRE email before starting", {
-  expect_error(build_watersheds(c("100301030801", "1003"), layers = "dem"), "Not 12-digit")
+  expect_error(build_watersheds(c("100301030801", "1003"), layers = "dem"), "Not 12-, 10-, or 8-digit")
   expect_error(build_watersheds("100301030801", layers = "forest", email = ""), "LANDFIRE_EMAIL")
 })
 

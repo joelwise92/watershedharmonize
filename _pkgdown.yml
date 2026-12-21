@@ -66,6 +66,8 @@ reference:
   - get_roads_tiger
   - get_roads_blm
   - harmonize_roads
+  - road_stream_crossings
+  - road_density
   - get_ownership
   - harmonize_ownership
 - title: Terrain and stream metrics
@@ -91,6 +93,7 @@ reference:
   - build_layer_catalog
   - build_data_dictionary
   - build_eml
+  - embed_metadata
   - eml_settings_template
 - title: Lookup tables shipped with the package
   contents:

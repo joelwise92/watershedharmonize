@@ -58,7 +58,8 @@ describe_layer <- function(file) {
 #'   `roads_tiger`, `roads_blm`, `ownership`, `landcover`, `gauges`, `streamflow`,
 #'   `fire`, `snotel`, `waterbodies`, `wetlands`,
 #'   `dams`, `geology`, `water_quality`, `climate_gridmet`, `climate_terraclimate`, `terrain`,
-#'   `connectivity`, `surface`, `wetness`, `stream_distance`, `catchments`.
+#'   `connectivity`, `surface`, `wetness`, `stream_distance`, `catchments`,
+#'   `road_crossings`, `road_density`.
 #'
 #' @export
 #' @examples
@@ -205,6 +206,16 @@ processing_notes <- function() {
     catchments = paste("Catchments delineated by delineate_catchments(): each point moved to",
                        "the cell of largest D8 contributing area within the snap distance,",
                        "then every cell draining to it on the filled DEM, as one polygon."),
+    road_crossings = paste("Road-stream crossings by road_stream_crossings(): intersections of",
+                           "the harmonized road and stream lines, one point per crossing (a",
+                           "road running along a stream reported once, at the middle of the",
+                           "overlap; points repeated at shared vertices removed); depends on",
+                           "how well the road and stream datasets line up."),
+    road_density = paste("Road density by road_density(): road length inside the watershed",
+                         "and inside bands within each buffer distance of the streams,",
+                         "divided by each zone's area; one row per road layer (layers can",
+                         "overlap, so they are not added); crossings counted as in",
+                         "road_stream_crossings()."),
     connectivity = paste("Index of sediment connectivity (Cavalli et al. 2013) from the",
                          "harmonized DEM, filled for routing: upslope component from D-infinity",
                          "contributing area and mean weight and slope (Tarboton 1997);",

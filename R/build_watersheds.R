@@ -48,8 +48,9 @@ huc12s_in <- function(huc) {
 #' Build the full dataset for one watershed
 #'
 #' Runs every step for one HUC12: downloads each layer, harmonizes it,
-#' and builds the layer catalog, data dictionary, and (optionally) EML
-#' metadata and a map. All files go under `project_dir` in the usual folders
+#' builds the layer catalog and data dictionary, writes each layer's
+#' description and source into its GeoTIFF or GeoPackage (see
+#' [embed_metadata()]), and optionally builds EML metadata and a map. All files go under `project_dir` in the usual folders
 #' (`1_input/`, `3_incremental/`, `4_product/`), with the HUC12 in every
 #' file name, so many watersheds can share one project.
 #'
@@ -59,7 +60,11 @@ huc12s_in <- function(huc) {
 #' that worked. Downloads already on disk are reused, so running again after
 #' a failure only repeats what is missing.
 #'
-#' @param huc12 A 12-digit HUC12 code, as text.
+#' @param huc12 A 12-digit HUC12 code, as text, or a 10- or 8-digit code to
+#'   build a whole HUC10 or HUC8 as one watershed (flow routing and
+#'   connectivity then run through the whole unit). A HUC10 at 10 m is a few
+#'   million cells and needs a few GB of memory; a HUC8 is about ten times
+#'   that, so consider `resolution_m = 30` for one.
 #' @param project_dir Folder holding `1_input/`, `3_incremental/`, and
 #'   `4_product/`.
 #' @param layers Layers to build, from `"dem"`, `"streams"`, `"roads"` (Forest
@@ -132,6 +137,11 @@ build_watershed <- function(huc12, project_dir = ".",
   meta <- function(layer) file.path(p$input, "source_metadata", layer)
 
   # The boundary is needed by everything else, so a failure here stops
+  if (nchar(huc12) == 8 && resolution_m < 30) {
+    warning("HUC8 ", huc12, " at ", resolution_m, " m is tens of millions of cells; terrain and ",
+            "connectivity may need 20 GB or more of memory and many hours. Consider ",
+            "resolution_m = 30.", call. = FALSE, immediate. = TRUE)
+  }
   ws_raw   <- get_watershed(huc12, out_dir = file.path(p$input, "watershed"), log_path = p$log)
   ws_final <- harmonize_attributes(
     harmonize_watershed(ws_raw, crs = crs, out_dir = p$clipped),
@@ -149,7 +159,7 @@ build_watershed <- function(huc12, project_dir = ".",
     }, error = function(e) e)
     if (inherits(result, "error")) {
       failed[[layer]] <<- conditionMessage(result)
-      message("HUC12 ", huc12, ": ", layer, " failed: ", conditionMessage(result))
+      message(huc_label(huc12), " ", huc12, ": ", layer, " failed: ", conditionMessage(result))
     } else {
       raw[[layer]]   <<- if (layer == "precip") {
         # The point table pins the log entry to this watershed; the grids are shared
@@ -288,6 +298,11 @@ build_watershed <- function(huc12, project_dir = ".",
                                           code_version = code_version,
                                           out_file = out("layer_catalog", ".csv"))
   metadata$dictionary <- build_data_dictionary(files, out_file = out("data_dictionary", ".csv"))
+  # Embedded metadata is a convenience: if it fails, warn and keep the dataset
+  tryCatch(embed_metadata(files, catalog_file = metadata$catalog, code_version = code_version),
+           error = function(e) warning(huc_label(huc12), " ", huc12,
+                                       ": metadata could not be written into the files (",
+                                       conditionMessage(e), ").", call. = FALSE))
   if (!is.null(eml_settings)) {
     metadata$eml <- build_eml(metadata$dictionary, metadata$catalog, ws_final, files,
                               settings = eml_settings, crs = crs, resolution_m = resolution_m,
@@ -302,7 +317,7 @@ build_watershed <- function(huc12, project_dir = ".",
                      gauges_file = final$gauges,
                      crs = crs, out_file = out("map", ".png")),
       error = function(e) {
-        warning("HUC12 ", huc12, ": the map could not be drawn (", conditionMessage(e), ").",
+        warning(huc_label(huc12), " ", huc12, ": the map could not be drawn (", conditionMessage(e), ").",
                 call. = FALSE)
         NULL
       })
@@ -346,9 +361,9 @@ build_watersheds <- function(huc12s, project_dir = ".",
                              email = Sys.getenv("LANDFIRE_EMAIL"),
                              eml_settings = NULL, code_version = NA_character_, map = TRUE) {
   huc12s <- unique(as.character(huc12s))
-  bad <- huc12s[!grepl("^[0-9]{12}$", huc12s)]
+  bad <- huc12s[!grepl("^([0-9]{8}|[0-9]{10}|[0-9]{12})$", huc12s)]
   if (length(bad) > 0) {
-    stop("Not 12-digit HUC12 codes: ", paste(utils::head(bad, 5), collapse = ", "),
+    stop("Not 12-, 10-, or 8-digit codes: ", paste(utils::head(bad, 5), collapse = ", "),
          ". Codes can start with 0, so keep them as text.", call. = FALSE)
   }
   # Check once, before hours of work, that LANDFIRE requests can be made
@@ -357,7 +372,7 @@ build_watersheds <- function(huc12s, project_dir = ".",
   rows <- vector("list", length(huc12s))
   for (i in seq_along(huc12s)) {
     h <- huc12s[i]
-    message(sprintf("[%d/%d] HUC12 %s", i, length(huc12s), h))
+    message(sprintf("[%d/%d] %s %s", i, length(huc12s), huc_label(h), h))
     start <- Sys.time()
     res <- tryCatch(
       build_watershed(h, project_dir = project_dir, layers = layers, crs = crs,
@@ -378,7 +393,7 @@ build_watersheds <- function(huc12s, project_dir = ".",
                  message = paste(res$failed, collapse = " | "),
                  minutes = minutes, stringsAsFactors = FALSE)
     }
-    message(sprintf("[%d/%d] HUC12 %s: %s (%.1f min)", i, length(huc12s), h,
+    message(sprintf("[%d/%d] %s %s: %s (%.1f min)", i, length(huc12s), huc_label(h), h,
                     rows[[i]]$status, minutes))
   }
   summary <- do.call(rbind, rows)

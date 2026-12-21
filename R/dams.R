@@ -84,7 +84,7 @@ get_dams <- function(watershed_file, buffer_m = 0, attempts = 3, out_dir = "1_in
 harmonize_dams <- function(dams_file, crs = 5070, clip_dir = "3_incremental/clipped",
                            out_dir = "4_product/data") {
   dams <- sf::st_transform(sf::st_read(dams_file, quiet = TRUE), crs)
-  huc  <- sub(".*_huc12_([0-9]{12})\\.gpkg$", "\\1", dams_file)
+  huc  <- sub(".*_huc12_([0-9]{8,12})\\.gpkg$", "\\1", dams_file)
   dir.create(clip_dir, recursive = TRUE, showWarnings = FALSE)
   moved <- file.path(clip_dir, paste0("dams_", huc, ".gpkg"))
   sf::st_write(dams, moved, delete_dsn = TRUE, quiet = TRUE)

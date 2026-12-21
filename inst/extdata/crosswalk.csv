@@ -488,3 +488,26 @@ catchments,outlet_x,TRUE,outlet_x,,m,,,Easting of the catchment outlet after sna
 catchments,outlet_y,TRUE,outlet_y,,m,,,Northing of the catchment outlet after snapping (output CRS)
 catchments,snap_m,TRUE,snap_m,,m,,,Distance the point was moved to reach the outlet cell
 catchments,area_km2,TRUE,area_km2,,km2,,,Area draining to the outlet
+road_crossings,,TRUE,crossing_id,,,,,Crossing number within the file
+road_crossings,,TRUE,road_source,,,,,"Road layer the crossing came from (from the file name, such as roads for Forest Service roads, or the name given)"
+road_crossings,,TRUE,road_id,,,,,Identifier of the road in its source layer
+road_crossings,,TRUE,road_name,,,,,Road name (NA where unnamed)
+road_crossings,,TRUE,nhdplus_id,,,,,NHDPlus HR identifier of the stream crossed
+road_crossings,,TRUE,stream_name,,,,,Name of the stream crossed (NA for unnamed reaches)
+road_crossings,,TRUE,stream_order,,,,,Strahler order of the stream crossed
+road_crossings,,TRUE,feature_code,,,,,"NHD feature code of the stream crossed (46003 intermittent, 46006 perennial, 46007 ephemeral, 55800 artificial path)"
+road_crossings,,TRUE,stream_flow,,,,,"Flow class decoded from the feature code: perennial, intermittent, ephemeral, or artificial path"
+road_crossings,,TRUE,drainage_area_km2,,km2,,,Drainage area of the stream crossed at the downstream end of its flowline
+road_crossings,,TRUE,crossing_type,,,,,"cross where the road crosses the stream; overlap where the road runs along the stream (reported once, at the middle of the overlap)"
+road_crossings,,TRUE,x,,m,,,Easting of the crossing (output CRS)
+road_crossings,,TRUE,y,,m,,,Northing of the crossing (output CRS)
+road_density,,TRUE,huc12,,,,,Hydrologic unit code of the watershed
+road_density,,TRUE,road_source,,,,,Road layer (from the file name or the name given)
+road_density,,TRUE,zone,,,,,"watershed for the whole watershed; stream buffer for ground within buffer_m of a stream, inside the watershed"
+road_density,,TRUE,buffer_m,,m,,,Distance from streams that defines the stream buffer zone (empty for the watershed)
+road_density,,TRUE,zone_area_km2,,km2,,,Area of the zone
+road_density,,TRUE,road_length_km,,km,,,Length of road inside the zone
+road_density,,TRUE,road_density_km_km2,,km/km2,,,Road length per area of the zone
+road_density,,TRUE,stream_length_km,,km,,,Length of stream inside the watershed (watershed rows only)
+road_density,,TRUE,n_crossings,,,,,Number of road-stream crossings inside the watershed (watershed rows only)
+road_density,,TRUE,crossings_per_stream_km,,,,,Road-stream crossings per km of stream (watershed rows only)

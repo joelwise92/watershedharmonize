@@ -142,7 +142,7 @@ harmonize_water_quality <- function(wq_files, crs = 5070, clip_dir = "3_incremen
   if (is.null(names(wq_files)) || !"sites" %in% names(wq_files)) {
     stop("Pass the result of get_water_quality(), as returned.", call. = FALSE)
   }
-  huc <- sub(".*_huc12_([0-9]{12})\\.gpkg$", "\\1", wq_files[["sites"]])
+  huc <- sub(".*_huc12_([0-9]{8,12})\\.gpkg$", "\\1", wq_files[["sites"]])
   sites <- sf::st_transform(sf::st_read(wq_files[["sites"]], quiet = TRUE), crs)
   dir.create(clip_dir, recursive = TRUE, showWarnings = FALSE)
   moved <- file.path(clip_dir, paste0("wq_sites_", huc, ".gpkg"))

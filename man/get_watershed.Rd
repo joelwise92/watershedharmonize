@@ -2,7 +2,7 @@
 % Please edit documentation in R/get_watershed.R
 \name{get_watershed}
 \alias{get_watershed}
-\title{Download a HUC12 watershed boundary}
+\title{Download a watershed boundary (HUC12, or a whole HUC10 or HUC8)}
 \usage{
 get_watershed(
   huc12,
@@ -12,8 +12,10 @@ get_watershed(
 )
 }
 \arguments{
-\item{huc12}{The 12-digit HUC12 code, as text (keep leading zeros), such as
-\code{"100301030801"}. Use \code{\link[=find_huc12]{find_huc12()}} to look one up from a point.}
+\item{huc12}{The hydrologic unit code, as text (keep leading zeros): 12
+digits for a HUC12 (such as \code{"100301030801"}), or 10 or 8 digits for a
+whole HUC10 or HUC8. Use \code{\link[=find_huc12]{find_huc12()}} to look a HUC12 up from a point;
+its first 10 or 8 digits are the HUC10 and HUC8 that contain it.}
 
 \item{out_dir}{Folder for the downloaded boundary.}
 
@@ -22,16 +24,22 @@ get_watershed(
 \item{refresh}{Download again even if the file exists.}
 }
 \value{
-The path of the saved boundary, \verb{wbd_huc12_<HUC12>.gpkg}, with the
-WBD's own attributes (including \code{huc12}, \code{name}, \code{states}, \code{areasqkm},
-\code{tohuc}, and \code{loaddate}).
+The path of the saved boundary, \verb{wbd_huc12_<code>.gpkg} (or
+\code{wbd_huc10_}, \code{wbd_huc08_}), with the WBD's own attributes (including the
+code, \code{name}, \code{states}, \code{areasqkm}, and \code{loaddate}).
 }
 \description{
-Downloads one 12-digit hydrologic unit (HUC12) boundary from the USGS
-Watershed Boundary Dataset (WBD) and saves it unchanged as a GeoPackage.
-Every other layer starts from this file.
+Downloads one hydrologic unit boundary from the USGS Watershed Boundary
+Dataset (WBD) and saves it as a GeoPackage. Every other layer starts from
+this file. Usually this is a HUC12; a 10- or 8-digit code gives the whole
+HUC10 or HUC8 as one watershed, so that flow routing and connectivity run
+through the entire unit instead of stopping at HUC12 boundaries.
 }
 \details{
+The WBD attributes are kept unchanged. For a HUC10 or HUC8 a \code{huc12} column
+holding the unit's own code is added, because every layer function names
+its files from that column.
+
 If the boundary was already downloaded, that file is reused. Raw files are
 never edited, so an existing file is as valid as a new download, and
 reusing it means the rest of a project can run while the USGS service is
@@ -41,6 +49,7 @@ delete the file or set \code{refresh = TRUE}.
 \examples{
 \dontrun{
 ws_file <- get_watershed("100301030801")   # Upper Tenderfoot Creek, MT
+basin   <- get_watershed("1003010308")     # all of Tenderfoot Creek (HUC10)
 }
 }
 \seealso{

@@ -144,7 +144,7 @@ harmonize_snotel <- function(snotel_files, crs = 5070, clip_dir = "3_incremental
   # Same columns, in table order, for every station
   cols <- el$name[el$name %in% names(tab)]
   tab <- tab[order(tab$station_triplet, tab$date), c("station_triplet", "date", cols)]
-  huc <- sub(".*_huc12_([0-9]{12})\\.gpkg$", "\\1", snotel_files[["stations"]])
+  huc <- sub(".*_huc12_([0-9]{8,12})\\.gpkg$", "\\1", snotel_files[["stations"]])
   f <- file.path(out_dir, paste0("snotel_daily_", huc, ".csv"))
   utils::write.csv(tab, f, row.names = FALSE)
   c(out, snotel = f)

@@ -2,8 +2,8 @@
 
 test_that("a HUC12 code must be 12 digits given as text", {
   expect_error(get_watershed(100301030801), "given as text")
-  expect_error(get_watershed("10030103080"), "12-digit")
-  expect_error(get_watershed(c("100301030801", "100301030802")), "one 12-digit")
+  expect_error(get_watershed("10030103080"), "12-, 10-, or 8-digit")
+  expect_error(get_watershed(c("100301030801", "100301030802")), "one 12-, 10-, or 8-digit")
 })
 
 test_that("an existing download is reused without contacting the service", {

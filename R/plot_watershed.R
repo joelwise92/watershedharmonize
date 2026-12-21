@@ -440,9 +440,9 @@ plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
 # "Upper Tenderfoot Creek (HUC12 100301030801)", or whatever parts exist.
 map_title <- function(ws) {
   name <- first_column(ws, c("watershed_name", "name"))
-  huc  <- first_column(ws, c("huc12"))
-  if (!is.na(name) && !is.na(huc)) paste0(name, " (HUC12 ", huc, ")")
-  else if (!is.na(huc)) paste("HUC12", huc)
+  huc  <- first_column(ws, c("huc12", "huc10", "huc8"))
+  if (!is.na(name) && !is.na(huc)) paste0(name, " (", huc_label(huc), " ", huc, ")")
+  else if (!is.na(huc)) paste(huc_label(huc), huc)
   else if (!is.na(name)) name
   else ""
 }
@@ -570,7 +570,7 @@ nice_km <- function(x) {
 # A readable legend title from a product file name such as
 # land_cover_2024_100301030705_10m.tif; the layer name if not recognized.
 layer_title <- function(file, layer_name) {
-  base <- sub("_[0-9]{12}(_[0-9]+m)?\\.tif$", "", basename(file))
+  base <- sub("_([0-9]{12}|[0-9]{10}|[0-9]{8})(_[0-9]+m)?\\.tif$", "", basename(file))
   year <- regmatches(base, regexpr("_(19|20)[0-9]{2}(_(19|20)[0-9]{2})?$", base))
   stem <- if (length(year)) substr(base, 1, nchar(base) - nchar(year)) else base
   known <- c(land_cover = "Land cover", impervious = "Impervious surface (%)",
