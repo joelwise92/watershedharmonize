@@ -1,5 +1,13 @@
 # watershedharmonize (development version)
 
+* New `rusle()` estimates average annual soil loss with the Revised
+  Universal Soil Loss Equation on the common grid, writing R, K, LS, C, P,
+  and soil loss as separate rasters. K comes from SSURGO, LS from the DEM by
+  the unit contributing area method, and C from land cover with a starting
+  table (`rusle_c_template()`) or from any C raster, such as one from
+  `disturbance_weight()`. `rusle_r_from_precip()` estimates R from annual
+  precipitation, such as the gridMET normals.
+
 * New `compare_watersheds()` gathers each watershed's
   `watershed_metrics()`, `road_density()`, and `zonal_summary()` tables into
   one table with a row per watershed: shape and relief, road density and

@@ -13,7 +13,7 @@ A named character vector, named by layer: \code{watershed_boundary},
 \code{fire}, \code{snotel}, \code{waterbodies}, \code{wetlands},
 \code{dams}, \code{geology}, \code{water_quality}, \code{climate_gridmet}, \code{climate_terraclimate}, \code{terrain},
 \code{connectivity}, \code{surface}, \code{wetness}, \code{stream_distance}, \code{catchments},
-\code{road_crossings}, \code{road_density}, \code{zonal_summary}.
+\code{road_crossings}, \code{road_density}, \code{zonal_summary}, \code{rusle}.
 }
 \description{
 One sentence or paragraph per layer describing what the package's

@@ -529,3 +529,9 @@ zonal_summary,,TRUE,class,,,,,Class code (categorical rasters)
 zonal_summary,,TRUE,class_label,,,,,Class name from the raster's labels (categorical rasters)
 zonal_summary,,TRUE,class_area_km2,,km2,,,Area of the class in the zone (categorical rasters)
 zonal_summary,,TRUE,class_percent,,%,,,Percent of the zone's cells with data that are in the class (categorical rasters)
+rusle_r,,TRUE,rusle_r,,MJ mm/ha/h/yr,,,"RUSLE rainfall erosivity R (a value given for the whole watershed, or a raster such as one from rusle_r_from_precip())"
+rusle_k,soil_kw,TRUE,rusle_k,,t ha h/(ha MJ mm),,,RUSLE soil erodibility K in metric units (SSURGO whole-soil K times 0.1317); NA where the soil has no K (rock outcrop or water)
+rusle_ls,dem_filled,TRUE,rusle_ls,,,,,"RUSLE slope length and steepness factor (Moore and Burch 1986): (As / 22.13)^0.4 x (sin slope / 0.0896)^1.3, As the specific catchment area capped at the maximum slope length"
+rusle_c,,TRUE,rusle_c,,,,,"RUSLE cover-management factor C (from land cover classes and a C table, a C raster, or one value)"
+rusle_p,,TRUE,rusle_p,,,,,RUSLE support practice factor P (1 = no practices)
+rusle_a,,TRUE,rusle_a,,t/ha/yr,,,"RUSLE average annual soil loss from sheet and rill erosion, A = R x K x LS x C x P; a relative index of hillslope erosion, not sediment delivered to streams"

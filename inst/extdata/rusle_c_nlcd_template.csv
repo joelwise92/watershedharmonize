@@ -1,0 +1,17 @@
+code,class,c,typical_range,note
+11,Open Water,0,0,No soil loss from water
+12,Perennial Ice/Snow,0,0,No soil loss from ice
+21,"Developed, Open Space",0.005,0.003-0.01,Mostly lawn and parks
+22,"Developed, Low Intensity",0.003,0.001-0.01,Partly impervious
+23,"Developed, Medium Intensity",0.001,0-0.005,Mostly impervious
+24,"Developed, High Intensity",0,0-0.001,Impervious: little exposed soil
+31,Barren Land,0.5,0.1-1,"Rock, talus, and bare soil vary widely; rock gives little sediment"
+41,Deciduous Forest,0.003,0.001-0.005,Undisturbed forest with litter
+42,Evergreen Forest,0.003,0.001-0.005,Undisturbed forest with litter; much higher after fire or logging
+43,Mixed Forest,0.003,0.001-0.005,Undisturbed forest with litter
+52,Shrub/Scrub,0.04,0.01-0.1,Depends on ground cover between shrubs
+71,Grassland/Herbaceous,0.03,0.01-0.1,Depends on ground cover and grazing
+81,Pasture/Hay,0.02,0.005-0.05,Depends on management
+82,Cultivated Crops,0.24,0.1-0.5,Depends on crop and tillage
+90,Woody Wetlands,0.003,0.001-0.005,Mostly depositional
+95,Emergent Herbaceous Wetlands,0.003,0.001-0.01,Mostly depositional

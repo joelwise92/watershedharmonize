@@ -131,6 +131,7 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `zonal_summary()` | Summarize any rasters by watershed, stream buffer, or zone (land manager, geology, fire, your own polygons) |
 | `compare_watersheds()` | One row per watershed: morphometrics, road density and crossings, raster means, class and land manager percents |
 | `watershed_metrics()` | Area, relief, hypsometric integral, slope, shape ratios, and drainage density |
+| `rusle()` | RUSLE soil loss (R x K x LS x C x P) on the common grid, with each factor as its own raster |
 | `connectivity_index()` | Index of sediment connectivity (Cavalli et al. 2013) to the stream network |
 | `cover_weight()`, `disturbance_weight()` | Weighting factors for the connectivity index, from canopy cover or from disturbance history with your own C-factor table |
 | `build_layer_catalog()` | One row per layer: source, version, retrieval date, checksum, processing |

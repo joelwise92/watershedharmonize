@@ -19,6 +19,8 @@ plot_watershed(
   dams_file = NULL,
   snotel_file = NULL,
   palette = NULL,
+  rev_palette = FALSE,
+  zlim = NULL,
   colors = NULL,
   fire_labels = c("map", "legend", "none"),
   scale_bar = TRUE,
@@ -83,6 +85,17 @@ palette (such as \code{"YlOrRd"}, \code{"Blues"}, \code{"Viridis"}; see
 class name or code (such as \code{c("High" = "black")}) changes just those
 classes; an unnamed vector or a palette name recolors all of them in
 order. \code{NULL} (the default) keeps the standard colors.}
+
+\item{rev_palette}{If \code{TRUE}, run the colors of a continuous raster the
+other way. Most \code{\link[grDevices:palettes]{grDevices::hcl.colors()}} palettes run dark to light, so
+for \code{"YlOrRd"} with low values yellow and high values red, use
+\code{rev_palette = TRUE}.}
+
+\item{zlim}{Optional \code{c(low, high)} limits for the colors of a continuous
+raster. Values outside are drawn in the end colors, and the legend title
+says so. Useful for skewed values such as soil loss, where a few cells
+would otherwise stretch the scale: for example the 95th percentile,
+\code{zlim = c(0, quantile(terra::values(terra::rast(f)), 0.95, na.rm = TRUE))}.}
 
 \item{colors}{Optional named list of colors for the other layers; any
 layer not named keeps its default: \code{boundary}, \code{streams}, \code{roads},

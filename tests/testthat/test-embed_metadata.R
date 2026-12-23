@@ -9,7 +9,7 @@ test_that("rasters get a description, units, source, and stay COGs with their va
   r <- terra::rast(xmin = 0, xmax = 100, ymin = 0, ymax = 100, resolution = 10, crs = "EPSG:5070")
   terra::values(r) <- c(NA, 2:100)
   f <- file.path(dir, "slope_999999999999_10m.tif")
-  terra::writeRaster(r, f, filetype = "COG", NAflag = -9999)
+  terra::writeRaster(r, f, filetype = "COG", datatype = "FLT4S", NAflag = -9999)
   cat_file <- file.path(dir, "cat.csv")
   utils::write.csv(data.frame(layer = "terrain", source = "Derived", source_url = NA,
                               version = NA, retrieved = "2026-12-01",

@@ -260,22 +260,29 @@ eml_unit_map <- c(
   "W/m2"                    = "wattPerMeterSquared",
   "m/s"                     = "metersPerSecond",
   "kPa"                     = "kilopascal",
-  "K-factor (US customary)" = "kFactorUSCustomary"
+  "K-factor (US customary)" = "kFactorUSCustomary",
+  "MJ mm/ha/h/yr"           = "rusleErosivitySI",
+  "t ha h/(ha MJ mm)"       = "rusleErodibilitySI",
+  "t/ha/yr"                 = "tonnePerHectarePerYear"
 )
 
 eml_custom_units <- data.frame(
   id             = c("squareKilometer", "meterPerMeter", "millimeterPerHour",
                      "percent", "kFactorUSCustomary", "cubicMetersPerSecond",
                      "millimeterPerYear", "kilogramPerKilogram", "wattPerMeterSquared",
-                     "kilometerPerSquareKilometer", "reciprocalMeter"),
+                     "kilometerPerSquareKilometer", "reciprocalMeter", "rusleErosivitySI",
+                     "rusleErodibilitySI", "tonnePerHectarePerYear"),
   unitType       = c("area", "dimensionless", "speed", "dimensionless", "dimensionless",
                      "volumetricRate", "speed", "dimensionless", "irradiance",
-                     "lengthPerArea", "lengthReciprocal"),
+                     "lengthPerArea", "lengthReciprocal", "dimensionless", "dimensionless",
+                     "arealMassDensityRate"),
   parentSI       = c("squareMeter", "dimensionless", "metersPerSecond", "dimensionless",
                      "dimensionless", "cubicMetersPerSecond", "metersPerSecond",
-                     "dimensionless", "wattPerMeterSquared", "perMeter", "perMeter"),
+                     "dimensionless", "wattPerMeterSquared", "perMeter", "perMeter",
+                     "dimensionless", "dimensionless", "kilogramsPerSquareMeterPerSecond"),
   multiplierToSI = c("1000000", "1", "0.0000002777778", "0.01", "1", "1",
-                     "0.00000000003168809", "1", "1", "0.001", "1"),
+                     "0.00000000003168809", "1", "1", "0.001", "1", "1", "1",
+                     "0.000003168809"),
   description    = c("square kilometer",
                      "meters of elevation change per meter of distance",
                      "millimeters per hour",
@@ -288,7 +295,14 @@ eml_custom_units <- data.frame(
                      "kilograms of water vapor per kilogram of moist air",
                      "watts per square meter",
                      "kilometers of stream per square kilometer of watershed",
-                     "per meter (surface curvature)"),
+                     "per meter (surface curvature)",
+                     paste("RUSLE rainfall erosivity in metric units (megajoule millimeter",
+                           "per hectare per hour per year); listed as dimensionless only",
+                           "for EML unit typing"),
+                     paste("RUSLE soil erodibility in metric units (tonne hectare hour per",
+                           "hectare megajoule millimeter); listed as dimensionless only for",
+                           "EML unit typing"),
+                     "metric tonnes of soil per hectare per year"),
   stringsAsFactors = FALSE
 )
 

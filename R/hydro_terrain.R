@@ -70,6 +70,15 @@ wetness_index <- function(dem_file, routing = c("dinf", "d8"), eps = 0.001,
                           out_dir = "4_product/data") {
   routing <- match.arg(routing)
   dem <- square_dem(dem_file, "wetness_index()")
+  fa <- area_and_slope(dem, routing, eps)
+  tanb <- max(tan(fa$slope), 0.001)
+  twi <- terra::mask(log(fa$sca / tanb), dem)
+  write_terrain(list(twi = twi), dem_file, out_dir)[["twi"]]
+}
+
+# Specific catchment area (upslope area per unit contour width, m) and slope
+# (radians) from the depression-filled DEM, by D-infinity or D8 routing.
+area_and_slope <- function(dem, routing, eps) {
   L <- terra::res(dem)[1]
   filled <- fill_depressions(terra::as.matrix(dem, wide = TRUE), eps)
   d8 <- d8_routing(filled, L)
@@ -80,10 +89,8 @@ wetness_index <- function(dem_file, routing = c("dinf", "d8"), eps = 0.001,
     cells_to_matrix(r, dinf_accumulate(r)[, 1])
   }
   fr <- matrix_to_raster(filled, dem)
-  tanb <- max(tan(terra::terrain(fr, "slope", unit = "radians")), 0.001)
-  sca <- matrix_to_raster(cells, dem) * L        # upslope area / contour width = cells * L^2 / L
-  twi <- terra::mask(log(sca / tanb), dem)
-  write_terrain(list(twi = twi), dem_file, out_dir)[["twi"]]
+  list(sca = matrix_to_raster(cells, dem) * L,     # cells * L^2 / L
+       slope = terra::terrain(fr, "slope", unit = "radians"))
 }
 
 #' Height above nearest drainage and flow distance to stream

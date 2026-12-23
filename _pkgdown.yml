@@ -82,6 +82,11 @@ reference:
   contents:
   - zonal_summary
   - compare_watersheds
+- title: Models
+  contents:
+  - rusle
+  - rusle_r_from_precip
+  - rusle_c_template
 - title: Sediment connectivity
   contents:
   - connectivity_index

@@ -59,7 +59,7 @@ describe_layer <- function(file) {
 #'   `fire`, `snotel`, `waterbodies`, `wetlands`,
 #'   `dams`, `geology`, `water_quality`, `climate_gridmet`, `climate_terraclimate`, `terrain`,
 #'   `connectivity`, `surface`, `wetness`, `stream_distance`, `catchments`,
-#'   `road_crossings`, `road_density`, `zonal_summary`.
+#'   `road_crossings`, `road_density`, `zonal_summary`, `rusle`.
 #'
 #' @export
 #' @examples
@@ -221,6 +221,14 @@ processing_notes <- function() {
                           "or polygons such as land managers, clipped to the watershed);",
                           "mean, standard deviation, and quartiles for continuous rasters;",
                           "area and percent of each class for labeled rasters."),
+    rusle = paste("RUSLE soil loss by rusle(): A = R x K x LS x C x P (Renard et al. 1997)",
+                  "on the common grid in metric units; K from SSURGO whole-soil K times",
+                  "0.1317; LS by the unit contributing area method (Moore and Burch",
+                  "1986) from D-infinity or D8 flow on the filled DEM, with the",
+                  "contributing width capped at the maximum slope length; C from land",
+                  "cover and a C table (rough, uncalibrated defaults unless replaced);",
+                  "R from annual precipitation (Renard and Freimund 1994) or a given",
+                  "value. A relative index of hillslope sheet and rill erosion."),
     connectivity = paste("Index of sediment connectivity (Cavalli et al. 2013) from the",
                          "harmonized DEM, filled for routing: upslope component from D-infinity",
                          "contributing area and mean weight and slope (Tarboton 1997);",

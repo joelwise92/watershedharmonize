@@ -149,7 +149,7 @@ test_that("legend titles are made from product file names", {
   expect_equal(lt("x/land_cover_2024_100301030705_10m.tif", "land_cover"), "Land cover 2024")
   expect_equal(lt("fire_severity_2021_100301030705_10m.tif", "fire_severity_2021"), "Burn severity 2021")
   expect_equal(lt("ic_100301030705_10m.tif", "ic"), "Connectivity index (IC)")
-  expect_equal(lt("gridmet_precip_1991_2020_100301030705_10m.tif", "x"), "Gridmet precip 1991 2020")
+  expect_equal(lt("gridmet_precip_1991_2020_100301030705_10m.tif", "x"), "Precipitation (mm/yr) 1991-2020")
   expect_equal(lt("my_raster.tif", "band1"), "band1")
 })
 
@@ -211,4 +211,27 @@ test_that("the scale bar, north arrow, title, and legend can each be left off", 
                         legend_pos = "none", out_file = file.path(dir, "bare.png"),
                         width = 5, height = 5, res = 72)
   expect_true(file.exists(out))
+})
+
+test_that("zlim caps a skewed raster's colors and says so, and rev_palette flips them", {
+  dir <- withr::local_tempdir()
+  sq <- sf::st_polygon(list(rbind(c(0, 0), c(1000, 0), c(1000, 1000), c(0, 1000), c(0, 0))))
+  ws <- file.path(dir, "watershed_999999999999.gpkg")
+  sf::st_write(sf::st_sf(huc12 = "999999999999", geometry = sf::st_sfc(sq, crs = 5070)), ws, quiet = TRUE)
+  r <- terra::rast(xmin = 0, xmax = 1000, ymin = 0, ymax = 1000, resolution = 10, crs = "EPSG:5070")
+  terra::values(r) <- c(rep(1, 9999), 80)
+  f <- file.path(dir, "rusle_a_999999999999_10m.tif"); terra::writeRaster(r, f)
+  lim <- limit_colors(terra::rast(f), c(0, 10), "Soil loss (t/ha/yr)", function(x) range(x))
+  expect_equal(as.numeric(terra::minmax(lim$r))[2], 10)
+  expect_equal(lim$range, c(0, 10))
+  expect_equal(lim$title, "Soil loss (t/ha/yr)\n(> 10 at top)")
+  expect_error(limit_colors(terra::rast(f), c(10, 0), "x", range), "low then high")
+  expect_equal(layer_title(f, "rusle_a"), "Soil loss (t/ha/yr)")
+  expect_equal(layer_title(file.path(dir, "gridmet_precip_1991_2020_999999999999_10m.tif"), "x"),
+               "Precipitation (mm/yr) 1991-2020")
+  expect_equal(ramp("YlOrRd", NULL, n = 5, rev = TRUE), rev(ramp("YlOrRd", NULL, n = 5)))
+  expect_equal(ramp(c("white", "red"), NULL, n = 2, rev = TRUE), ramp(c("red", "white"), NULL, n = 2))
+  png(file.path(dir, "m.png")); withr::defer(dev.off())
+  expect_silent(plot_watershed(ws, background = f, palette = "YlOrRd", rev_palette = TRUE,
+                               zlim = c(0, 10)))
 })

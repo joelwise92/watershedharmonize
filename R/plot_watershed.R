@@ -50,6 +50,15 @@
 #'   class name or code (such as `c("High" = "black")`) changes just those
 #'   classes; an unnamed vector or a palette name recolors all of them in
 #'   order. `NULL` (the default) keeps the standard colors.
+#' @param rev_palette If `TRUE`, run the colors of a continuous raster the
+#'   other way. Most [grDevices::hcl.colors()] palettes run dark to light, so
+#'   for `"YlOrRd"` with low values yellow and high values red, use
+#'   `rev_palette = TRUE`.
+#' @param zlim Optional `c(low, high)` limits for the colors of a continuous
+#'   raster. Values outside are drawn in the end colors, and the legend title
+#'   says so. Useful for skewed values such as soil loss, where a few cells
+#'   would otherwise stretch the scale: for example the 95th percentile,
+#'   `zlim = c(0, quantile(terra::values(terra::rast(f)), 0.95, na.rm = TRUE))`.
 #' @param colors Optional named list of colors for the other layers; any
 #'   layer not named keeps its default: `boundary`, `streams`, `roads`,
 #'   `fires`, `wetlands`, `waterbodies`, `gauges`, `dams`, `snotel`, and
@@ -101,7 +110,7 @@ plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
                            background_title = NULL, geology_file = NULL,
                            wetlands_file = NULL, waterbodies_file = NULL, fires_file = NULL,
                            dams_file = NULL, snotel_file = NULL,
-                           palette = NULL, colors = NULL,
+                           palette = NULL, rev_palette = FALSE, zlim = NULL, colors = NULL,
                            fire_labels = c("map", "legend", "none"),
                            scale_bar = TRUE, north_arrow = TRUE, raster_legend = TRUE,
                            legend_pos = c("right", "below", "auto", "bottomleft",
@@ -223,14 +232,16 @@ plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
       terra::plot(bg, main = "", ext = e, axes = FALSE, mar = c(mar_b, 1, 4.2, mar_r),
                   legend = isTRUE(raster_legend), plg = list(title = title, cex = 0.8))
     } else {
-      terra::plot(bg, col = ramp(palette, "viridis"), main = "", ext = e,
-                  axes = FALSE, mar = c(mar_b, 1, 4.2, mar_r), range = spread(bg),
-                  legend = isTRUE(raster_legend), plg = list(title = title))
+      lim <- limit_colors(bg, zlim, title, spread)
+      terra::plot(lim$r, col = ramp(palette, "viridis", rev = rev_palette), main = "", ext = e,
+                  axes = FALSE, mar = c(mar_b, 1, 4.2, mar_r), range = lim$range,
+                  legend = isTRUE(raster_legend), plg = list(title = lim$title))
     }
   } else if (!is.null(dem)) {
-    terra::plot(dem, col = ramp(if (is.null(bg)) palette, "Terrain 2"), main = "", ext = e,
-                axes = FALSE, mar = c(mar_b, 1, 4.2, mar_r), range = spread(dem),
-                legend = isTRUE(raster_legend), plg = list(title = "Elevation (m)"))
+    lim <- limit_colors(dem, zlim, "Elevation (m)", spread)
+    terra::plot(lim$r, col = ramp(palette, "Terrain 2", rev = rev_palette), main = "", ext = e,
+                axes = FALSE, mar = c(mar_b, 1, 4.2, mar_r), range = lim$range,
+                legend = isTRUE(raster_legend), plg = list(title = lim$title))
   } else {
     terra::plot(ws_v, col = "grey97", border = NA, main = "", axes = FALSE, ext = e,
                 mar = c(mar_b, 1, 4.2, mar_r))
@@ -511,16 +522,31 @@ with_class_colors <- function(r, palette = NULL) {
 
 # n colors from a palette name or a vector of colors (interpolated for a
 # number raster, repeated in order for classes); the default name if NULL.
-ramp <- function(palette, default, n = 100, classes = FALSE) {
+ramp <- function(palette, default, n = 100, classes = FALSE, rev = FALSE) {
   if (is.null(palette)) palette <- default
-  if (is_hcl_name(palette)) return(grDevices::hcl.colors(n, palette))
+  if (is_hcl_name(palette)) return(grDevices::hcl.colors(n, palette, rev = rev))
   ok <- vapply(palette, function(p) !inherits(try(grDevices::col2rgb(p), silent = TRUE), "try-error"),
                logical(1))
   if (!all(ok)) {
     stop("`palette` must be an hcl.colors() palette name (see grDevices::hcl.pals()) or colors; ",
          "not ", paste(palette[!ok], collapse = ", "), ".", call. = FALSE)
   }
+  if (rev) palette <- rev(palette)
   if (classes) rep_len(palette, n) else grDevices::colorRampPalette(palette, alpha = TRUE)(n)
+}
+
+# Clamp a continuous raster to zlim for drawing, and say so in the title.
+limit_colors <- function(r, zlim, title, spread) {
+  if (is.null(zlim)) return(list(r = r, range = spread(r), title = title))
+  if (!is.numeric(zlim) || length(zlim) != 2 || anyNA(zlim) || zlim[1] >= zlim[2]) {
+    stop("`zlim` must be two numbers, low then high, such as c(0, 10).", call. = FALSE)
+  }
+  zlim <- as.numeric(zlim)
+  mm <- as.numeric(terra::minmax(r, compute = TRUE))
+  note <- c(if (mm[1] < zlim[1]) paste0("< ", format(signif(zlim[1], 3)), " at bottom"),
+            if (mm[2] > zlim[2]) paste0("> ", format(signif(zlim[2], 3)), " at top"))
+  list(r = terra::clamp(r, zlim[1], zlim[2], values = TRUE), range = zlim,
+       title = if (length(note)) paste0(title, "\n(", paste(note, collapse = ", "), ")") else title)
 }
 
 # "Ellis (2021)" for each fire (or "ELLIS 2021" with upper = TRUE, as on the map).
@@ -582,7 +608,17 @@ layer_title <- function(file, layer_name) {
              dist_last_fire_year = "Last fire year", dist_last_harvest_year = "Last harvest year",
              dist_last_insect_year = "Last insect year", dist_last_severity = "Last disturbance severity",
              flow_acc = "Flow accumulation (km\u00b2)", flow_acc_dinf = "Flow accumulation (km\u00b2)",
-             slope = "Slope (m/m)", dem = "Elevation (m)", dem_filled = "Elevation (m)")
+             slope = "Slope (m/m)", dem = "Elevation (m)", dem_filled = "Elevation (m)",
+             rusle_a = "Soil loss (t/ha/yr)", rusle_r = "Rainfall erosivity R",
+             rusle_r_source = "Rainfall erosivity R", rusle_k = "Soil erodibility K",
+             rusle_ls = "Slope length-steepness LS", rusle_c = "Cover factor C",
+             rusle_p = "Support practice P", twi = "Wetness index (TWI)",
+             hand = "Height above drainage (m)", stream_distance = "Flow distance to stream (m)",
+             aspect = "Aspect (degrees)", curvature = "Curvature (1/m)",
+             profile_curvature = "Profile curvature (1/m)", plan_curvature = "Plan curvature (1/m)",
+             gridmet_precip = "Precipitation (mm/yr)", gridmet_tmax = "Max temperature (\u00b0C)",
+             gridmet_tmin = "Min temperature (\u00b0C)", gridmet_vpd = "Vapor pressure deficit (kPa)",
+             gridmet_srad = "Solar radiation (W/m\u00b2)", gridmet_pet_grass = "Reference ET (mm/yr)")
   if (!stem %in% names(known)) {
     if (identical(base, basename(file)) || grepl("\\.", base)) return(layer_name)
     return(paste0(toupper(substr(base, 1, 1)), gsub("_", " ", substr(base, 2, nchar(base)))))
