@@ -151,6 +151,15 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
 - [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md)
   : Compare watersheds side by side
 
+## Models
+
+- [`rusle()`](https://joelwise92.github.io/watershedharmonize/reference/rusle.md)
+  : Soil loss with the Revised Universal Soil Loss Equation (RUSLE)
+- [`rusle_r_from_precip()`](https://joelwise92.github.io/watershedharmonize/reference/rusle_r_from_precip.md)
+  : Rainfall erosivity (R-factor) from annual precipitation
+- [`rusle_c_template()`](https://joelwise92.github.io/watershedharmonize/reference/rusle_c_template.md)
+  : Starting C-factor values for NLCD land cover classes
+
 ## Sediment connectivity
 
 - [`connectivity_index()`](https://joelwise92.github.io/watershedharmonize/reference/connectivity_index.md)

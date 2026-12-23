@@ -153,6 +153,7 @@ and MD5 checksum.
 | [`zonal_summary()`](https://joelwise92.github.io/watershedharmonize/reference/zonal_summary.md) | Summarize any rasters by watershed, stream buffer, or zone (land manager, geology, fire, your own polygons) |
 | [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md) | One row per watershed: morphometrics, road density and crossings, raster means, class and land manager percents |
 | [`watershed_metrics()`](https://joelwise92.github.io/watershedharmonize/reference/watershed_metrics.md) | Area, relief, hypsometric integral, slope, shape ratios, and drainage density |
+| [`rusle()`](https://joelwise92.github.io/watershedharmonize/reference/rusle.md) | RUSLE soil loss (R x K x LS x C x P) on the common grid, with each factor as its own raster |
 | [`connectivity_index()`](https://joelwise92.github.io/watershedharmonize/reference/connectivity_index.md) | Index of sediment connectivity (Cavalli et al. 2013) to the stream network |
 | [`cover_weight()`](https://joelwise92.github.io/watershedharmonize/reference/cover_weight.md), [`disturbance_weight()`](https://joelwise92.github.io/watershedharmonize/reference/disturbance_weight.md) | Weighting factors for the connectivity index, from canopy cover or from disturbance history with your own C-factor table |
 | [`build_layer_catalog()`](https://joelwise92.github.io/watershedharmonize/reference/build_layer_catalog.md) | One row per layer: source, version, retrieval date, checksum, processing |

@@ -26,6 +26,8 @@ plot_watershed(
   dams_file = NULL,
   snotel_file = NULL,
   palette = NULL,
+  rev_palette = FALSE,
+  zlim = NULL,
   colors = NULL,
   fire_labels = c("map", "legend", "none"),
   scale_bar = TRUE,
@@ -126,6 +128,21 @@ plot_watershed(
   `c("High" = "black")`) changes just those classes; an unnamed vector
   or a palette name recolors all of them in order. `NULL` (the default)
   keeps the standard colors.
+
+- rev_palette:
+
+  If `TRUE`, run the colors of a continuous raster the other way. Most
+  [`grDevices::hcl.colors()`](https://rdrr.io/r/grDevices/palettes.html)
+  palettes run dark to light, so for `"YlOrRd"` with low values yellow
+  and high values red, use `rev_palette = TRUE`.
+
+- zlim:
+
+  Optional `c(low, high)` limits for the colors of a continuous raster.
+  Values outside are drawn in the end colors, and the legend title says
+  so. Useful for skewed values such as soil loss, where a few cells
+  would otherwise stretch the scale: for example the 95th percentile,
+  `zlim = c(0, quantile(terra::values(terra::rast(f)), 0.95, na.rm = TRUE))`.
 
 - colors:
 

@@ -3,6 +3,19 @@
 ## watershedharmonize (development version)
 
 - New
+  [`rusle()`](https://joelwise92.github.io/watershedharmonize/reference/rusle.md)
+  estimates average annual soil loss with the Revised Universal Soil
+  Loss Equation on the common grid, writing R, K, LS, C, P, and soil
+  loss as separate rasters. K comes from SSURGO, LS from the DEM by the
+  unit contributing area method, and C from land cover with a starting
+  table
+  ([`rusle_c_template()`](https://joelwise92.github.io/watershedharmonize/reference/rusle_c_template.md))
+  or from any C raster, such as one from
+  [`disturbance_weight()`](https://joelwise92.github.io/watershedharmonize/reference/disturbance_weight.md).
+  [`rusle_r_from_precip()`](https://joelwise92.github.io/watershedharmonize/reference/rusle_r_from_precip.md)
+  estimates R from annual precipitation, such as the gridMET normals.
+
+- New
   [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md)
   gathers each watershed’s
   [`watershed_metrics()`](https://joelwise92.github.io/watershedharmonize/reference/watershed_metrics.md),

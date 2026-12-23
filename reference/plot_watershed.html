@@ -73,6 +73,8 @@ and as a figure for a talk or report.</p>
 <span>  dams_file <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  snotel_file <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  rev_palette <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  zlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colors <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  fire_labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"map"</span>, <span class="st">"legend"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
 <span>  scale_bar <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -162,6 +164,21 @@ palette (such as <code>"YlOrRd"</code>, <code>"Blues"</code>, <code>"Viridis"</c
 class name or code (such as <code>c("High" = "black")</code>) changes just those
 classes; an unnamed vector or a palette name recolors all of them in
 order. <code>NULL</code> (the default) keeps the standard colors.</p></dd>
+
+
+<dt id="arg-rev-palette">rev_palette<a class="anchor" aria-label="anchor" href="#arg-rev-palette"></a></dt>
+<dd><p>If <code>TRUE</code>, run the colors of a continuous raster the
+other way. Most <code><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">grDevices::hcl.colors()</a></code> palettes run dark to light, so
+for <code>"YlOrRd"</code> with low values yellow and high values red, use
+<code>rev_palette = TRUE</code>.</p></dd>
+
+
+<dt id="arg-zlim">zlim<a class="anchor" aria-label="anchor" href="#arg-zlim"></a></dt>
+<dd><p>Optional <code>c(low, high)</code> limits for the colors of a continuous
+raster. Values outside are drawn in the end colors, and the legend title
+says so. Useful for skewed values such as soil loss, where a few cells
+would otherwise stretch the scale: for example the 95th percentile,
+<code>zlim = c(0, quantile(terra::values(terra::rast(f)), 0.95, na.rm = TRUE))</code>.</p></dd>
 
 
 <dt id="arg-colors">colors<a class="anchor" aria-label="anchor" href="#arg-colors"></a></dt>
