@@ -70,7 +70,9 @@ road_stream_crossings <- function(roads_file, streams_file,
 #'   and crossings.
 #' @param buffers_m Distances from streams, in meters, for the near-stream
 #'   rows.
-#' @param out_file Path of the CSV to write.
+#' @param out_file Path of the CSV to write. By default
+#'   `4_product/data/road_density_<HUC>.csv`, which [compare_watersheds()]
+#'   finds.
 #'
 #' @return The path of `out_file`: one row per road source and zone, with
 #'   `huc12`, `road_source`, `zone` (`"watershed"` or `"stream buffer"`),
@@ -86,8 +88,7 @@ road_stream_crossings <- function(roads_file, streams_file,
 #'              out_file = "4_product/data/road_density_100301030801.csv")
 #' }
 road_density <- function(roads_file, watershed_file, streams_file = NULL,
-                         buffers_m = c(30, 100),
-                         out_file = "4_product/data/road_density.csv") {
+                         buffers_m = c(30, 100), out_file = NULL) {
   ws <- sf::st_read(watershed_file, quiet = TRUE)
   if (isTRUE(sf::st_is_longlat(ws))) {
     stop("road_density() needs a projected watershed in meters; use the harmonized one.",
@@ -138,9 +139,15 @@ road_density <- function(roads_file, watershed_file, streams_file = NULL,
     }
   }
   out <- do.call(rbind, rows)
+  if (is.null(out_file)) out_file <- default_table_path("road_density", huc)
   dir.create(dirname(out_file), recursive = TRUE, showWarnings = FALSE)
   utils::write.csv(out, out_file, row.names = FALSE, na = "")
   out_file
+}
+
+# 4_product/data/<name>_<HUC>.csv, or <name>.csv without a code.
+default_table_path <- function(name, huc) {
+  file.path("4_product/data", paste0(name, if (!is.na(huc)) paste0("_", huc), ".csv"))
 }
 
 # Road lines from one or more files, with road_source, road_id, and road_name.
@@ -166,7 +173,10 @@ read_roads <- function(roads_file, crs) {
                     stringsAsFactors = FALSE)
     sf::st_sf(d, geometry = sf::st_geometry(r))
   })
-  out <- do.call(rbind, parts)
+  # rbind() on an empty layer warns about its empty bounding box, so leave
+  # empty layers out (they stay in the list of sources)
+  full <- parts[vapply(parts, nrow, integer(1)) > 0]
+  out <- if (length(full) == 0) parts[[1]] else do.call(rbind, full)
   out <- out[sf::st_geometry_type(out) %in% c("LINESTRING", "MULTILINESTRING"), ]
   attr(out, "sources") <- unique(src)   # every layer, including empty ones
   out

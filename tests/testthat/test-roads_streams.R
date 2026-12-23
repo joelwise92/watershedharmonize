@@ -102,8 +102,10 @@ test_that("a road layer with no roads still gets rows and a crossing count of 0"
   none <- file.path(dir, "roads_blm_999999999999.gpkg")
   sf::st_write(sf::st_sf(route_id = character(0), geometry = sf::st_sfc(crs = 5070)) |>
                  sf::st_cast("LINESTRING"), none, quiet = TRUE)
-  expect_message(road_stream_crossings(c(f$tg, none), f$st, out_file = file.path(dir, "x.gpkg")),
-                 "roads_tiger: 1, roads_blm: 0")
+  expect_no_warning(expect_message(
+    road_stream_crossings(c(f$tg, none), f$st, out_file = file.path(dir, "x.gpkg")),
+    "roads_tiger: 1, roads_blm: 0"))
+  expect_no_warning(road_density(none, f$ws, f$st, out_file = file.path(dir, "e.csv")))
   d <- utils::read.csv(road_density(c(f$tg, none), f$ws, f$st, buffers_m = 30,
                                     out_file = file.path(dir, "d.csv")),
                        colClasses = c(huc12 = "character"))

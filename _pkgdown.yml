@@ -78,6 +78,10 @@ reference:
   - stream_distance_layers
   - delineate_catchments
   - watershed_metrics
+- title: Summaries
+  contents:
+  - zonal_summary
+  - compare_watersheds
 - title: Sediment connectivity
   contents:
   - connectivity_index

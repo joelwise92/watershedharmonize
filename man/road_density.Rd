@@ -9,7 +9,7 @@ road_density(
   watershed_file,
   streams_file = NULL,
   buffers_m = c(30, 100),
-  out_file = "4_product/data/road_density.csv"
+  out_file = NULL
 )
 }
 \arguments{
@@ -24,7 +24,9 @@ and crossings.}
 \item{buffers_m}{Distances from streams, in meters, for the near-stream
 rows.}
 
-\item{out_file}{Path of the CSV to write.}
+\item{out_file}{Path of the CSV to write. By default
+\verb{4_product/data/road_density_<HUC>.csv}, which \code{\link[=compare_watersheds]{compare_watersheds()}}
+finds.}
 }
 \value{
 The path of \code{out_file}: one row per road source and zone, with

@@ -59,7 +59,7 @@ describe_layer <- function(file) {
 #'   `fire`, `snotel`, `waterbodies`, `wetlands`,
 #'   `dams`, `geology`, `water_quality`, `climate_gridmet`, `climate_terraclimate`, `terrain`,
 #'   `connectivity`, `surface`, `wetness`, `stream_distance`, `catchments`,
-#'   `road_crossings`, `road_density`.
+#'   `road_crossings`, `road_density`, `zonal_summary`.
 #'
 #' @export
 #' @examples
@@ -216,6 +216,11 @@ processing_notes <- function() {
                          "divided by each zone's area; one row per road layer (layers can",
                          "overlap, so they are not added); crossings counted as in",
                          "road_stream_crossings()."),
+    zonal_summary = paste("Raster summaries by zonal_summary(): cells whose center is inside",
+                          "each zone (the watershed, bands within set distances of the streams,",
+                          "or polygons such as land managers, clipped to the watershed);",
+                          "mean, standard deviation, and quartiles for continuous rasters;",
+                          "area and percent of each class for labeled rasters."),
     connectivity = paste("Index of sediment connectivity (Cavalli et al. 2013) from the",
                          "harmonized DEM, filled for routing: upslope component from D-infinity",
                          "contributing area and mean weight and slope (Tarboton 1997);",

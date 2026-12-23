@@ -511,3 +511,21 @@ road_density,,TRUE,road_density_km_km2,,km/km2,,,Road length per area of the zon
 road_density,,TRUE,stream_length_km,,km,,,Length of stream inside the watershed (watershed rows only)
 road_density,,TRUE,n_crossings,,,,,Number of road-stream crossings inside the watershed (watershed rows only)
 road_density,,TRUE,crossings_per_stream_km,,,,,Road-stream crossings per km of stream (watershed rows only)
+zonal_summary,,TRUE,huc12,,,,,Hydrologic unit code of the watershed
+zonal_summary,,TRUE,variable,,,,,Raster band summarized (its name in the file)
+zonal_summary,,TRUE,zone_type,,,,,"watershed, stream buffer, or the polygon column the zones come from (such as manager_type)"
+zonal_summary,,TRUE,zone,,,,,"Zone summarized: the watershed, a stream buffer, or a value of the zone column"
+zonal_summary,,TRUE,buffer_m,,m,,,Distance from streams that defines a stream buffer zone (empty otherwise)
+zonal_summary,,TRUE,zone_area_km2,,km2,,,Area of the zone inside the watershed (cells whose center is inside)
+zonal_summary,,TRUE,pct_with_data,,%,,,Percent of the zone's cells with a raster value
+zonal_summary,,TRUE,mean,,,,,Mean of the raster over the zone (continuous rasters; units of the variable)
+zonal_summary,,TRUE,sd,,,,,Standard deviation over the zone (continuous rasters)
+zonal_summary,,TRUE,min,,,,,Minimum over the zone (continuous rasters)
+zonal_summary,,TRUE,p25,,,,,25th percentile over the zone (continuous rasters)
+zonal_summary,,TRUE,median,,,,,Median over the zone (continuous rasters)
+zonal_summary,,TRUE,p75,,,,,75th percentile over the zone (continuous rasters)
+zonal_summary,,TRUE,max,,,,,Maximum over the zone (continuous rasters)
+zonal_summary,,TRUE,class,,,,,Class code (categorical rasters)
+zonal_summary,,TRUE,class_label,,,,,Class name from the raster's labels (categorical rasters)
+zonal_summary,,TRUE,class_area_km2,,km2,,,Area of the class in the zone (categorical rasters)
+zonal_summary,,TRUE,class_percent,,%,,,Percent of the zone's cells with data that are in the class (categorical rasters)
