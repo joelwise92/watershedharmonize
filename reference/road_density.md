@@ -15,7 +15,7 @@ road_density(
   watershed_file,
   streams_file = NULL,
   buffers_m = c(30, 100),
-  out_file = "4_product/data/road_density.csv"
+  out_file = NULL
 )
 ```
 
@@ -40,7 +40,10 @@ road_density(
 
 - out_file:
 
-  Path of the CSV to write.
+  Path of the CSV to write. By default
+  `4_product/data/road_density_<HUC>.csv`, which
+  [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md)
+  finds.
 
 ## Value
 

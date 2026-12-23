@@ -150,6 +150,8 @@ and MD5 checksum.
 | [`delineate_catchments()`](https://joelwise92.github.io/watershedharmonize/reference/delineate_catchments.md) | The catchment draining to any point (a gauge, a culvert, a sample site) |
 | [`road_stream_crossings()`](https://joelwise92.github.io/watershedharmonize/reference/road_stream_crossings.md) | Points where roads cross streams, with road and stream attributes (flow class, order, drainage area) |
 | [`road_density()`](https://joelwise92.github.io/watershedharmonize/reference/road_density.md) | Road density for the watershed and within set distances of streams, with crossings per km of stream |
+| [`zonal_summary()`](https://joelwise92.github.io/watershedharmonize/reference/zonal_summary.md) | Summarize any rasters by watershed, stream buffer, or zone (land manager, geology, fire, your own polygons) |
+| [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md) | One row per watershed: morphometrics, road density and crossings, raster means, class and land manager percents |
 | [`watershed_metrics()`](https://joelwise92.github.io/watershedharmonize/reference/watershed_metrics.md) | Area, relief, hypsometric integral, slope, shape ratios, and drainage density |
 | [`connectivity_index()`](https://joelwise92.github.io/watershedharmonize/reference/connectivity_index.md) | Index of sediment connectivity (Cavalli et al. 2013) to the stream network |
 | [`cover_weight()`](https://joelwise92.github.io/watershedharmonize/reference/cover_weight.md), [`disturbance_weight()`](https://joelwise92.github.io/watershedharmonize/reference/disturbance_weight.md) | Weighting factors for the connectivity index, from canopy cover or from disturbance history with your own C-factor table |
@@ -304,6 +306,13 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
   : Delineate the catchment upstream of any point
 - [`watershed_metrics()`](https://joelwise92.github.io/watershedharmonize/reference/watershed_metrics.md)
   : Watershed morphometrics
+
+## Summaries
+
+- [`zonal_summary()`](https://joelwise92.github.io/watershedharmonize/reference/zonal_summary.md)
+  : Summarize rasters by watershed, stream buffer, or zone
+- [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md)
+  : Compare watersheds side by side
 
 ## Sediment connectivity
 

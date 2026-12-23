@@ -3,6 +3,34 @@
 ## watershedharmonize (development version)
 
 - New
+  [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md)
+  gathers each watershed’s
+  [`watershed_metrics()`](https://joelwise92.github.io/watershedharmonize/reference/watershed_metrics.md),
+  [`road_density()`](https://joelwise92.github.io/watershedharmonize/reference/road_density.md),
+  and
+  [`zonal_summary()`](https://joelwise92.github.io/watershedharmonize/reference/zonal_summary.md)
+  tables into one table with a row per watershed: shape and relief, road
+  density and crossings for each road layer, raster means, the percent
+  of each land cover or severity class, and the percent of each land
+  manager type.
+  [`road_density()`](https://joelwise92.github.io/watershedharmonize/reference/road_density.md)
+  and
+  [`zonal_summary()`](https://joelwise92.github.io/watershedharmonize/reference/zonal_summary.md)
+  now name their tables after the HUC by default
+  (`road_density_<HUC>.csv`, `zonal_summary_<HUC>.csv`), so
+  [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md)
+  finds them.
+
+- New
+  [`zonal_summary()`](https://joelwise92.github.io/watershedharmonize/reference/zonal_summary.md)
+  summarizes any rasters over the watershed, over bands within set
+  distances of the streams (riparian buffers), and over the zones of any
+  polygon layer, such as land manager or owner from PAD-US: mean,
+  standard deviation, and quartiles for continuous rasters, and the area
+  and percent of each class for labeled ones (land cover, burn
+  severity).
+
+- New
   [`road_stream_crossings()`](https://joelwise92.github.io/watershedharmonize/reference/road_stream_crossings.md)
   finds every point where a road crosses a stream, with the road’s name
   and ID and the stream’s name, order, flow class (perennial,

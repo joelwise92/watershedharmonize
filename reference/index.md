@@ -144,6 +144,13 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
 - [`watershed_metrics()`](https://joelwise92.github.io/watershedharmonize/reference/watershed_metrics.md)
   : Watershed morphometrics
 
+## Summaries
+
+- [`zonal_summary()`](https://joelwise92.github.io/watershedharmonize/reference/zonal_summary.md)
+  : Summarize rasters by watershed, stream buffer, or zone
+- [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md)
+  : Compare watersheds side by side
+
 ## Sediment connectivity
 
 - [`connectivity_index()`](https://joelwise92.github.io/watershedharmonize/reference/connectivity_index.md)
