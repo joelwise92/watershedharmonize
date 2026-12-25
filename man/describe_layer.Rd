@@ -7,12 +7,13 @@
 describe_layer(file)
 }
 \arguments{
-\item{file}{Path to a GeoTIFF, ASCII grid, zip holding one of those, or a
-vector file that sf can read.}
+\item{file}{Path to a GeoTIFF, ASCII grid, NetCDF file, zip holding a
+GeoTIFF or ASCII grid, CSV table, or a vector file that sf can read.
+Anything else is reported as a file with its size on disk.}
 }
 \value{
-A list with \code{type}, \code{crs}, \code{resolution} (\code{NA} for vectors), and
-\code{size}.
+A list with \code{type}, \code{crs}, \code{resolution} (\code{NA} for vectors and
+tables), and \code{size}.
 }
 \description{
 Reports a layer's type, coordinate system, resolution, and size. Grids

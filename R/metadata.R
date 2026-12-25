@@ -5,11 +5,12 @@
 #' place. A raster with no coordinate system is reported as "not defined in
 #' source file".
 #'
-#' @param file Path to a GeoTIFF, ASCII grid, zip holding one of those, or a
-#'   vector file that sf can read.
+#' @param file Path to a GeoTIFF, ASCII grid, NetCDF file, zip holding a
+#'   GeoTIFF or ASCII grid, CSV table, or a vector file that sf can read.
+#'   Anything else is reported as a file with its size on disk.
 #'
-#' @return A list with `type`, `crs`, `resolution` (`NA` for vectors), and
-#'   `size`.
+#' @return A list with `type`, `crs`, `resolution` (`NA` for vectors and
+#'   tables), and `size`.
 #'
 #' @export
 #' @examples
@@ -22,18 +23,27 @@ describe_layer <- function(file) {
     if (is.na(inner)) stop("No .asc or .tif grid inside ", file, call. = FALSE)
     file <- paste0("/vsizip/", normalizePath(file, winslash = "/"), "/", inner)
   }
-  if (grepl("\\.(tif|asc)$", file)) {
-    r   <- terra::rast(file)
+  if (grepl("\\.csv$", file, ignore.case = TRUE)) {
+    d <- utils::read.csv(file, nrows = -1, stringsAsFactors = FALSE)
+    return(list(type = "table", crs = NA_character_, resolution = NA_character_,
+                size = paste(nrow(d), "rows x", ncol(d), "columns")))
+  }
+  if (grepl("\\.(tif|asc|nc)$", file, ignore.case = TRUE)) {
+    r <- tryCatch(suppressWarnings(terra::rast(file)), error = function(e) NULL)
+    if (is.null(r)) return(file_only(file))
     crs <- terra::crs(r, describe = TRUE)
     list(
       type       = "raster",
       crs        = if (terra::crs(r) == "") "not defined in source file"
+                   else if (is.na(crs$code)) crs$name
                    else paste0(crs$authority, ":", crs$code, " (", crs$name, ")"),
       resolution = paste(signif(terra::res(r), 6), collapse = " x "),
-      size       = paste(terra::nrow(r), "rows x", terra::ncol(r), "cols")
+      size       = paste(terra::nrow(r), "rows x", terra::ncol(r), "cols",
+                         if (terra::nlyr(r) > 1) paste("x", terra::nlyr(r), "layers"))
     )
   } else {
-    v   <- sf::st_read(file, quiet = TRUE)
+    v <- tryCatch(suppressWarnings(sf::st_read(file, quiet = TRUE)), error = function(e) NULL)
+    if (is.null(v)) return(file_only(file))
     crs <- sf::st_crs(v)
     list(
       type       = paste("vector", as.character(sf::st_geometry_type(v, by_geometry = FALSE))),
@@ -42,6 +52,12 @@ describe_layer <- function(file) {
       size       = paste(nrow(v), "features")
     )
   }
+}
+
+# A file the package cannot open as a raster, vector, or table.
+file_only <- function(file) {
+  list(type = "file", crs = NA_character_, resolution = NA_character_,
+       size = paste(format(file.size(file), big.mark = ","), "bytes"))
 }
 
 #' How each layer is processed

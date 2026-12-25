@@ -141,3 +141,23 @@ test_that("build_eml writes valid EML", {
   expect_match(xml, "elevation_m")
   expect_match(xml, "-9999")
 })
+
+test_that("describe_layer handles NetCDF, CSV tables, and files it cannot open", {
+  dir <- withr::local_tempdir()
+  r <- terra::rast(nrows = 3, ncols = 4, nlyrs = 2, xmin = -111, xmax = -110, ymin = 46, ymax = 47,
+                   crs = "EPSG:4326", vals = 1:24)
+  nc <- file.path(dir, "gridmet_pr_19910101_20201231.nc")
+  if ("netCDF" %in% terra::gdal(drivers = TRUE)$name) {
+    suppressWarnings(terra::writeRaster(r, nc, filetype = "netCDF"))
+    d <- describe_layer(nc)
+    expect_equal(d$type, "raster")
+    expect_match(d$size, "3 rows x 4 cols x 2 layers")
+  }
+  csv <- file.path(dir, "t.csv"); utils::write.csv(data.frame(a = 1:5, b = 2), csv, row.names = FALSE)
+  expect_equal(describe_layer(csv)$size, "5 rows x 2 columns")
+  expect_equal(describe_layer(csv)$type, "table")
+  junk <- file.path(dir, "broken.nc"); writeLines("<html>not a grid</html>", junk)
+  expect_equal(describe_layer(junk)$type, "file")
+  junk2 <- file.path(dir, "notes.json"); writeLines("{}", junk2)
+  expect_equal(describe_layer(junk2)$type, "file")
+})

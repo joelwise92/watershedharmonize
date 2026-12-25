@@ -361,11 +361,11 @@ plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
   has_fill <- !is.na(key$fill)
   # Height of one text line in map units
   line_h <- diff(graphics::grconvertY(c(0, graphics::par("csi")), "inches", "user"))
-  draw_legend <- function(x, y, xj, yj, plot = TRUE, ncol = 1) {
+  draw_legend <- function(x, y, xj, yj, plot = TRUE, ncol = 1, cex = 0.85) {
     args <- list(x, y, xjust = xj, yjust = yj, legend = key$label, col = key$col, ncol = ncol,
                  lwd = key$lwd, lty = key$lty, pch = key$pch, pt.bg = key$pt.bg, pt.cex = 1.2,
                  bg = grDevices::adjustcolor("white", 0.8),
-                 box.col = NA, cex = 0.85, seg.len = 2.5, xpd = NA, plot = plot)
+                 box.col = NA, cex = cex, seg.len = 2.5, xpd = NA, plot = plot)
     # Boxes only when some entry is a filled area (passing fill at all draws them)
     if (any(has_fill)) {
       args$fill <- key$fill
@@ -388,7 +388,17 @@ plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
     draw_legend(lx, ly, 0, 1)
   } else if (legend_pos == "below" && length(key$label) > 0) {
     used <- "below"
-    draw_legend(x0, y0 - 2.6 * line_h, 0, 1, ncol = key_cols)
+    # Fit the legend across the page: start at the map's left edge, move left
+    # if it would run off the right, then shrink the text, then use one column
+    page_w <- diff(dev_x) - 2 * pad
+    fit <- NULL
+    for (try_cols in unique(c(key_cols, 1))) for (try_cex in c(0.85, 0.75, 0.65)) {
+      w <- draw_legend(x0, 0, 0, 1, plot = FALSE, ncol = try_cols, cex = try_cex)$rect$w
+      if (is.null(fit) && w <= page_w) fit <- list(cols = try_cols, cex = try_cex, w = w)
+    }
+    if (is.null(fit)) fit <- list(cols = 1, cex = 0.65, w = page_w)
+    lx <- max(dev_x[1] + pad, min(x0, dev_x[2] - pad - fit$w))
+    draw_legend(lx, y0 - 2.6 * line_h, 0, 1, ncol = fit$cols, cex = fit$cex)
   } else if (legend_pos != "none" && length(key$label) > 0) {
     size <- draw_legend(x0, y0, 0, 0, plot = FALSE)$rect
     used <- if (legend_pos == "auto") {
