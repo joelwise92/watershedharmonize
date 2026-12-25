@@ -15,12 +15,14 @@ describe_layer(file)
 
 - file:
 
-  Path to a GeoTIFF, ASCII grid, zip holding one of those, or a vector
-  file that sf can read.
+  Path to a GeoTIFF, ASCII grid, NetCDF file, zip holding a GeoTIFF or
+  ASCII grid, CSV table, or a vector file that sf can read. Anything
+  else is reported as a file with its size on disk.
 
 ## Value
 
-A list with `type`, `crs`, `resolution` (`NA` for vectors), and `size`.
+A list with `type`, `crs`, `resolution` (`NA` for vectors and tables),
+and `size`.
 
 ## Examples
 
@@ -38,6 +40,6 @@ describe_layer(f)
 #> [1] "120 x 90"
 #> 
 #> $size
-#> [1] "2 rows x 3 cols"
+#> [1] "2 rows x 3 cols "
 #> 
 ```

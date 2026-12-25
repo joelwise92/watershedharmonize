@@ -57,14 +57,15 @@ source file".</p>
 
 
 <dl><dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a></dt>
-<dd><p>Path to a GeoTIFF, ASCII grid, zip holding one of those, or a
-vector file that sf can read.</p></dd>
+<dd><p>Path to a GeoTIFF, ASCII grid, NetCDF file, zip holding a
+GeoTIFF or ASCII grid, CSV table, or a vector file that sf can read.
+Anything else is reported as a file with its size on disk.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list with <code>type</code>, <code>crs</code>, <code>resolution</code> (<code>NA</code> for vectors), and
-<code>size</code>.</p>
+    <p>A list with <code>type</code>, <code>crs</code>, <code>resolution</code> (<code>NA</code> for vectors and
+tables), and <code>size</code>.</p>
     </div>
 
     <div class="section level2">
@@ -82,7 +83,7 @@ vector file that sf can read.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "120 x 90"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $size</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2 rows x 3 cols"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2 rows x 3 cols "</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>
