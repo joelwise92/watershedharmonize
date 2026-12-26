@@ -24,7 +24,7 @@ A named character vector, named by layer: `watershed_boundary`, `dem`,
 `geology`, `water_quality`, `climate_gridmet`, `climate_terraclimate`,
 `terrain`, `connectivity`, `surface`, `wetness`, `stream_distance`,
 `catchments`, `road_crossings`, `road_density`, `zonal_summary`,
-`rusle`.
+`rusle`, `debris_flow`.
 
 ## Examples
 

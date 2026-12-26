@@ -64,7 +64,8 @@ printed as it goes, and a summary table is saved to
 <span>  email <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"LANDFIRE_EMAIL"</span><span class="op">)</span>,</span>
 <span>  eml_settings <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  code_version <span class="op">=</span> <span class="cn">NA_character_</span>,</span>
-<span>  map <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  map <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  workers <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -146,6 +147,17 @@ git commit.</p></dd>
 
 <dt id="arg-map">map<a class="anchor" aria-label="anchor" href="#arg-map"></a></dt>
 <dd><p>Save a map of the watershed with <code><a href="plot_watershed.html">plot_watershed()</a></code>.</p></dd>
+
+
+<dt id="arg-workers">workers<a class="anchor" aria-label="anchor" href="#arg-workers"></a></dt>
+<dd><p>Number of watersheds to build at once, each in its own R
+process. Downloads are mostly waiting on servers, so 2 to 4 workers often
+finish a batch several times faster; more can overload a service (several
+allow only a few requests at once) or run out of memory, since each worker
+holds its own rasters (about 1 GB for a HUC12 at 10 m, more for a HUC10).
+With more than one worker, each watershed's progress messages go to
+<code>1_input/logs/build_&lt;code&gt;.txt</code> instead of the console. Needs the package
+installed (not just loaded with <code>devtools::load_all()</code>).</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -336,9 +336,17 @@
 <td>Every step for one watershed (HUC12, HUC10, or HUC8): all layers, metadata, and a map</td>
 </tr>
 <tr>
+<td><code><a href="reference/check_services.html">check_services()</a></code></td>
+<td>Check that every data service is answering before a long build</td>
+</tr>
+<tr>
+<td><code><a href="reference/cite_data.html">cite_data()</a></code></td>
+<td>Citations (text, Markdown, or BibTeX) for every dataset in a build</td>
+</tr>
+<tr>
 <td><code><a href="reference/build_watersheds.html">build_watersheds()</a></code></td>
 <td>
-<code><a href="reference/build_watershed.html">build_watershed()</a></code> for many watersheds, with a summary of what worked</td>
+<code><a href="reference/build_watershed.html">build_watershed()</a></code> for many watersheds, in parallel if you like (<code>workers</code>), with a summary of what worked</td>
 </tr>
 <tr>
 <td><code><a href="reference/plot_watershed.html">plot_watershed()</a></code></td>
@@ -387,6 +395,10 @@
 <tr>
 <td><code><a href="reference/rusle.html">rusle()</a></code></td>
 <td>RUSLE soil loss (R x K x LS x C x P) on the common grid, with each factor as its own raster</td>
+</tr>
+<tr>
+<td><code><a href="reference/debris_flow_likelihood.html">debris_flow_likelihood()</a></code></td>
+<td>Post-fire debris-flow likelihood for each stream segment (USGS M1 model), with the rainfall for a 50 % likelihood</td>
 </tr>
 <tr>
 <td><code><a href="reference/connectivity_index.html">connectivity_index()</a></code></td>

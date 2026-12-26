@@ -70,7 +70,8 @@ file name, so many watersheds can share one project.</p>
 <span>  email <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"LANDFIRE_EMAIL"</span><span class="op">)</span>,</span>
 <span>  eml_settings <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  code_version <span class="op">=</span> <span class="cn">NA_character_</span>,</span>
-<span>  map <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  map <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  log_path <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -155,6 +156,12 @@ git commit.</p></dd>
 
 <dt id="arg-map">map<a class="anchor" aria-label="anchor" href="#arg-map"></a></dt>
 <dd><p>Save a map of the watershed with <code><a href="plot_watershed.html">plot_watershed()</a></code>.</p></dd>
+
+
+<dt id="arg-log-path">log_path<a class="anchor" aria-label="anchor" href="#arg-log-path"></a></dt>
+<dd><p>Retrieval log to record downloads in; by default
+<code>1_input/retrieval_log.csv</code> in the project. <code><a href="build_watersheds.html">build_watersheds()</a></code> with
+<code>workers &gt; 1</code> gives each watershed its own copy and merges them after.</p></dd>
 
 </dl></div>
     <div class="section level2">

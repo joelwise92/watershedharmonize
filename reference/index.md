@@ -159,6 +159,8 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
   : Rainfall erosivity (R-factor) from annual precipitation
 - [`rusle_c_template()`](https://joelwise92.github.io/watershedharmonize/reference/rusle_c_template.md)
   : Starting C-factor values for NLCD land cover classes
+- [`debris_flow_likelihood()`](https://joelwise92.github.io/watershedharmonize/reference/debris_flow_likelihood.md)
+  : Post-fire debris-flow likelihood (USGS M1 model)
 
 ## Sediment connectivity
 
@@ -192,6 +194,13 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
 - [`eml_settings_template()`](https://joelwise92.github.io/watershedharmonize/reference/eml_settings_template.md)
   : Path to the EML settings template
 
+## Utilities
+
+- [`check_services()`](https://joelwise92.github.io/watershedharmonize/reference/check_services.md)
+  : Check that the data services are up
+- [`cite_data()`](https://joelwise92.github.io/watershedharmonize/reference/cite_data.md)
+  : Citations for the data in a build
+
 ## Lookup tables shipped with the package
 
 - [`atlas14_volumes_path()`](https://joelwise92.github.io/watershedharmonize/reference/atlas14_volumes_path.md)
@@ -200,6 +209,8 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
   : Path to the climate variable table
 - [`crosswalk_path()`](https://joelwise92.github.io/watershedharmonize/reference/crosswalk_path.md)
   : Path to the package's default attribute crosswalk
+- [`data_citations_path()`](https://joelwise92.github.io/watershedharmonize/reference/data_citations_path.md)
+  : Path to the table of data citations
 - [`landfire_dist_products_path()`](https://joelwise92.github.io/watershedharmonize/reference/landfire_dist_products_path.md)
   [`dist_type_groups_path()`](https://joelwise92.github.io/watershedharmonize/reference/landfire_dist_products_path.md)
   : Paths to the disturbance lookup tables

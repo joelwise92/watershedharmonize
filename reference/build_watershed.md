@@ -27,7 +27,8 @@ build_watershed(
   email = Sys.getenv("LANDFIRE_EMAIL"),
   eml_settings = NULL,
   code_version = NA_character_,
-  map = TRUE
+  map = TRUE,
+  log_path = NULL
 )
 ```
 
@@ -114,6 +115,14 @@ build_watershed(
 
   Save a map of the watershed with
   [`plot_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/plot_watershed.md).
+
+- log_path:
+
+  Retrieval log to record downloads in; by default
+  `1_input/retrieval_log.csv` in the project.
+  [`build_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/build_watersheds.md)
+  with `workers > 1` gives each watershed its own copy and merges them
+  after.
 
 ## Value
 

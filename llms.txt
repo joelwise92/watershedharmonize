@@ -141,7 +141,9 @@ and MD5 checksum.
 | [`harmonize_dem()`](https://joelwise92.github.io/watershedharmonize/reference/harmonize_dem.md) | Put the DEM on the common grid, masked to the watershed |
 | [`huc12s_in()`](https://joelwise92.github.io/watershedharmonize/reference/huc12s_in.md) | Every HUC12 inside a HUC8 or HUC10 |
 | [`build_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/build_watershed.md) | Every step for one watershed (HUC12, HUC10, or HUC8): all layers, metadata, and a map |
-| [`build_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/build_watersheds.md) | [`build_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/build_watershed.md) for many watersheds, with a summary of what worked |
+| [`check_services()`](https://joelwise92.github.io/watershedharmonize/reference/check_services.md) | Check that every data service is answering before a long build |
+| [`cite_data()`](https://joelwise92.github.io/watershedharmonize/reference/cite_data.md) | Citations (text, Markdown, or BibTeX) for every dataset in a build |
+| [`build_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/build_watersheds.md) | [`build_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/build_watershed.md) for many watersheds, in parallel if you like (`workers`), with a summary of what worked |
 | [`plot_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/plot_watershed.md) | Map the watershed: elevation, hillshade, boundary, streams, and roads |
 | [`terrain_layers()`](https://joelwise92.github.io/watershedharmonize/reference/terrain_layers.md) | Filled DEM, slope, D8 flow direction, and contributing area from the DEM |
 | [`surface_layers()`](https://joelwise92.github.io/watershedharmonize/reference/surface_layers.md) | Aspect, and total, profile, and plan curvature |
@@ -154,6 +156,7 @@ and MD5 checksum.
 | [`compare_watersheds()`](https://joelwise92.github.io/watershedharmonize/reference/compare_watersheds.md) | One row per watershed: morphometrics, road density and crossings, raster means, class and land manager percents |
 | [`watershed_metrics()`](https://joelwise92.github.io/watershedharmonize/reference/watershed_metrics.md) | Area, relief, hypsometric integral, slope, shape ratios, and drainage density |
 | [`rusle()`](https://joelwise92.github.io/watershedharmonize/reference/rusle.md) | RUSLE soil loss (R x K x LS x C x P) on the common grid, with each factor as its own raster |
+| [`debris_flow_likelihood()`](https://joelwise92.github.io/watershedharmonize/reference/debris_flow_likelihood.md) | Post-fire debris-flow likelihood for each stream segment (USGS M1 model), with the rainfall for a 50 % likelihood |
 | [`connectivity_index()`](https://joelwise92.github.io/watershedharmonize/reference/connectivity_index.md) | Index of sediment connectivity (Cavalli et al. 2013) to the stream network |
 | [`cover_weight()`](https://joelwise92.github.io/watershedharmonize/reference/cover_weight.md), [`disturbance_weight()`](https://joelwise92.github.io/watershedharmonize/reference/disturbance_weight.md) | Weighting factors for the connectivity index, from canopy cover or from disturbance history with your own C-factor table |
 | [`build_layer_catalog()`](https://joelwise92.github.io/watershedharmonize/reference/build_layer_catalog.md) | One row per layer: source, version, retrieval date, checksum, processing |
@@ -323,6 +326,8 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
   : Rainfall erosivity (R-factor) from annual precipitation
 - [`rusle_c_template()`](https://joelwise92.github.io/watershedharmonize/reference/rusle_c_template.md)
   : Starting C-factor values for NLCD land cover classes
+- [`debris_flow_likelihood()`](https://joelwise92.github.io/watershedharmonize/reference/debris_flow_likelihood.md)
+  : Post-fire debris-flow likelihood (USGS M1 model)
 
 ## Sediment connectivity
 
@@ -356,6 +361,13 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
 - [`eml_settings_template()`](https://joelwise92.github.io/watershedharmonize/reference/eml_settings_template.md)
   : Path to the EML settings template
 
+## Utilities
+
+- [`check_services()`](https://joelwise92.github.io/watershedharmonize/reference/check_services.md)
+  : Check that the data services are up
+- [`cite_data()`](https://joelwise92.github.io/watershedharmonize/reference/cite_data.md)
+  : Citations for the data in a build
+
 ## Lookup tables shipped with the package
 
 - [`atlas14_volumes_path()`](https://joelwise92.github.io/watershedharmonize/reference/atlas14_volumes_path.md)
@@ -364,6 +376,8 @@ One call per watershed (HUC12, HUC10, or HUC8), or many at once.
   : Path to the climate variable table
 - [`crosswalk_path()`](https://joelwise92.github.io/watershedharmonize/reference/crosswalk_path.md)
   : Path to the package's default attribute crosswalk
+- [`data_citations_path()`](https://joelwise92.github.io/watershedharmonize/reference/data_citations_path.md)
+  : Path to the table of data citations
 - [`landfire_dist_products_path()`](https://joelwise92.github.io/watershedharmonize/reference/landfire_dist_products_path.md)
   [`dist_type_groups_path()`](https://joelwise92.github.io/watershedharmonize/reference/landfire_dist_products_path.md)
   : Paths to the disturbance lookup tables
