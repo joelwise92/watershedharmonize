@@ -15,7 +15,7 @@ install.packages("remotes")   # once, if you don't have it
 remotes::install_github("joelwise92/watershedharmonize", build_vignettes = TRUE)
 ```
 
-To install this exact release, use `"joelwise92/watershedharmonize@v0.1.0"`. If R offers to update other packages during the install, choosing "None" is fine.
+To install this exact release, use `"joelwise92/watershedharmonize@v0.2.0"`. If R offers to update other packages during the install, choosing "None" is fine.
 
 On Windows, packages install as prebuilt binaries. On macOS and Linux, `sf` and `terra` may build from source, which needs a compiler and the GDAL, GEOS, and PROJ libraries.
 

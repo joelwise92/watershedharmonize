@@ -59,7 +59,7 @@ get_streams <- function(watershed_file, tiles = 2, attempts = 4, wait_s = 15,
   }, error = function(e) FALSE, warning = function(w) FALSE)
   if (!service_ok) {
     stop("The USGS NHDPlus HR web service is not responding (", service_url, "). ",
-         "This is a service outage, not a problem with HUC12 ", huc, ". ",
+         "This is a service outage, not a problem with ", huc_label(huc), " ", huc, ". ",
          "Wait and try again.", call. = FALSE)
   }
 
@@ -77,7 +77,7 @@ get_streams <- function(watershed_file, tiles = 2, attempts = 4, wait_s = 15,
   failed <- which(vapply(parts, is.null, logical(1)))
   if (length(failed) > 0) {
     stop("NHDPlus HR did not return flowlines for ", length(failed), " of ",
-         length(cells), " tiles of HUC12 ", huc, " after ", attempts, " attempts each. ",
+         length(cells), " tiles of ", huc_label(huc), " ", huc, " after ", attempts, " attempts each. ",
          "The service is most likely timing out (it reports timeouts the same way ",
          "as an area with no streams). Wait and try again.", call. = FALSE)
   }

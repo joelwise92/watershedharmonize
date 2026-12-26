@@ -15,7 +15,7 @@ watershed_boundary,huc12,TRUE,huc12,,,,,12-digit hydrologic unit code of the wat
 watershed_boundary,name,TRUE,watershed_name,,,,,Watershed name from the WBD
 watershed_boundary,hutype,FALSE,,,,,,
 watershed_boundary,humod,FALSE,,,,,,
-watershed_boundary,tohuc,TRUE,downstream_huc12,,,,,HUC12 code of the next watershed downstream
+watershed_boundary,tohuc,TRUE,downstream_huc12,,,,,HUC12 code of the next watershed downstream (empty for HUC10 and HUC8 watersheds; the WBD gives it only for HUC12s)
 watershed_boundary,noncontributingareaacres,FALSE,,,,,,
 watershed_boundary,noncontributingareasqkm,FALSE,,,,,,
 watershed_boundary,globalid,FALSE,,,,,,

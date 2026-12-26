@@ -1,0 +1,12 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "{watershedharmonize}: Download and Harmonize Public Geospatial Data for Watersheds",
+  author  = person("Joel", "Wise"),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://github.com/joelwise92/watershedharmonize",
+  textVersion = paste0(
+    "Wise, J. (2026). watershedharmonize: Download and Harmonize Public Geospatial ",
+    "Data for Watersheds. R package version ", meta$Version, ". ",
+    "https://github.com/joelwise92/watershedharmonize")
+)

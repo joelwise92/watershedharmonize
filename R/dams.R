@@ -54,7 +54,7 @@ get_dams <- function(watershed_file, buffer_m = 0, attempts = 3, out_dir = "1_in
   dams$inside_watershed <- dams$distance_km == 0
   sf::st_write(dams, out_file, delete_dsn = TRUE, quiet = TRUE)
   message(nrow(dams), " dam(s) ", if (buffer_m > 0) paste0("within ", buffer_m / 1000, " km of ")
-          else "in ", "HUC12 ", huc)
+          else "in ", "", huc_label(huc), " ", huc)
   log_retrieval(
     layer   = "dams",
     source  = "U.S. Army Corps of Engineers National Inventory of Dams public map service",

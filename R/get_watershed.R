@@ -87,7 +87,8 @@ get_watershed <- function(huc12, out_dir = "1_input/watershed",
 #'
 #' Reads a downloaded boundary (from [get_watershed()]) and writes it in the
 #' output coordinate system, ready for [harmonize_attributes()]. Attributes
-#' are unchanged at this step.
+#' are unchanged at this step, except that HUC10 and HUC8 boundaries, which
+#' the WBD gives no downstream code, get an empty `tohuc`.
 #'
 #' @param watershed_file Path to the boundary.
 #' @param crs EPSG code of the output coordinate system.
@@ -105,6 +106,9 @@ harmonize_watershed <- function(watershed_file, crs = 5070,
                                 out_dir = "3_incremental/clipped") {
   ws  <- sf::st_transform(sf::st_read(watershed_file, quiet = TRUE), crs)
   huc <- ws$huc12[1]
+  # Only the WBD's HUC12 layer has tohuc (the next unit downstream); give
+  # HUC10 and HUC8 boundaries an empty one so every boundary has the same columns
+  if (!"tohuc" %in% names(ws)) ws$tohuc <- NA_character_
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   out_file <- file.path(out_dir, paste0("watershed_", huc, ".gpkg"))
   sf::st_write(ws, out_file, delete_dsn = TRUE, quiet = TRUE)

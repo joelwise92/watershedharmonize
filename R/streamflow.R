@@ -82,7 +82,7 @@ get_gauges <- function(watershed_file, buffer_m = 0, parameter_code = "00060",
     gauges <- sf::st_transform(gauges, 4269)
   } else {
     gauges <- empty_gauges()
-    message("No USGS gauge with daily discharge within ", buffer_m, " m of HUC12 ", huc,
+    message("No USGS gauge with daily discharge within ", buffer_m, " m of ", huc_label(huc), " ", huc,
             ". Try a larger buffer_m.")
   }
 

@@ -1,6 +1,6 @@
 Package: watershedharmonize
 Title: Download and Harmonize Public Geospatial Data for Watersheds
-Version: 0.1.1.9000
+Version: 0.2.0
 Authors@R:
     person("Joel", "Wise", email = "joel.wise@student.montana.edu",
            role = c("aut", "cre"))

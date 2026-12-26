@@ -62,7 +62,7 @@ get_landcover <- function(watershed_file, years = NULL, product = c("land_cover"
     years <- as.integer(years)
     files <- nlcd_files(out_dir, product, years, huc)
     if (all(file.exists(files)) && !refresh) {
-      message("Using existing Annual NLCD downloads for HUC12 ", huc)
+      message("Using existing Annual NLCD downloads for ", huc_label(huc), " ", huc)
       return(files)
     }
   }

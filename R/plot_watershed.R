@@ -227,6 +227,7 @@ plot_watershed <- function(watershed_file, dem_file = NULL, streams_file = NULL,
   mar_b <- min(mar_b, 0.45 * page_lines[2])
   if (!is.null(bg)) {
     title <- background_title %||% layer_title(background, names(bg))
+    if (is.null(background_title)) title <- wrap_legend_title(title)
     if (terra::is.factor(bg)) {
       bg <- with_class_colors(bg, palette)
       terra::plot(bg, main = "", ext = e, axes = FALSE, mar = c(mar_b, 1, 4.2, mar_r),
@@ -543,6 +544,13 @@ ramp <- function(palette, default, n = 100, classes = FALSE, rev = FALSE) {
   }
   if (rev) palette <- rev(palette)
   if (classes) rep_len(palette, n) else grDevices::colorRampPalette(palette, alpha = TRUE)(n)
+}
+
+# A long color-bar title runs off the right edge of the page, so put the part
+# in parentheses (units or abbreviation) on its own line.
+wrap_legend_title <- function(title, max_chars = 20) {
+  if (nchar(title) <= max_chars || grepl("\n", title) || !grepl(" \\(", title)) return(title)
+  sub(" \\(", "\n(", title)
 }
 
 # Clamp a continuous raster to zlim for drawing, and say so in the title.

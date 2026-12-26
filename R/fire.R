@@ -56,7 +56,7 @@ get_fires <- function(watershed_file, start_year = NULL, end_year = NULL, severi
     years <- sort(unique(sf::st_read(perim_file, quiet = TRUE)$year))
     held  <- if (severity) years[file.exists(sev_file(years))] else integer(0)
     if (!severity || length(held) == length(years)) {
-      message("Using existing MTBS downloads for HUC12 ", huc)
+      message("Using existing MTBS downloads for ", huc_label(huc), " ", huc)
       return(fire_result(perim_file, held, sev_file))
     }
   }
@@ -72,7 +72,7 @@ get_fires <- function(watershed_file, start_year = NULL, end_year = NULL, severi
   if (!is.null(end_year))   fires <- fires[fires$year <= end_year, ]
   sf::st_write(fires, perim_file, delete_dsn = TRUE, quiet = TRUE)
   years <- sort(unique(fires$year))
-  message(nrow(fires), " MTBS fire(s) touch HUC12 ", huc,
+  message(nrow(fires), " MTBS fire(s) touch ", huc_label(huc), " ", huc,
           if (length(years) > 0) paste0(" (", paste(years, collapse = ", "), ")"))
 
   held <- integer(0)

@@ -49,7 +49,7 @@ get_water_quality <- function(watershed_file, buffer_m = 0, characteristics = NU
   sites_file   <- file.path(out_dir, paste0("wqp_sites_huc12_", huc, ".gpkg"))
   results_file <- file.path(out_dir, paste0("wqp_results_huc12_", huc, ".csv"))
   if (file.exists(sites_file) && !refresh) {
-    message("Using existing Water Quality Portal downloads for HUC12 ", huc)
+    message("Using existing Water Quality Portal downloads for ", huc_label(huc), " ", huc)
     return(wq_result(sites_file, results_file))
   }
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -99,7 +99,7 @@ get_water_quality <- function(watershed_file, buffer_m = 0, characteristics = NU
   n_res <- if (is.null(res)) 0 else nrow(res)
   message(nrow(sites), " Water Quality Portal site(s) ",
           if (buffer_m > 0) paste0("within ", buffer_m / 1000, " km of ") else "in ",
-          "HUC12 ", huc, ", ", n_res, " result(s)")
+          "", huc_label(huc), " ", huc, ", ", n_res, " result(s)")
 
   log_retrieval(
     layer   = "water_quality",

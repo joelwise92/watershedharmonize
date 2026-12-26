@@ -23,7 +23,8 @@ The path of the reprojected boundary, \verb{watershed_<HUC12>.gpkg}.
 \description{
 Reads a downloaded boundary (from \code{\link[=get_watershed]{get_watershed()}}) and writes it in the
 output coordinate system, ready for \code{\link[=harmonize_attributes]{harmonize_attributes()}}. Attributes
-are unchanged at this step.
+are unchanged at this step, except that HUC10 and HUC8 boundaries, which
+the WBD gives no downstream code, get an empty \code{tohuc}.
 }
 \examples{
 \dontrun{

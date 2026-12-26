@@ -62,7 +62,7 @@ get_roads_tiger <- function(watershed_file, year = 2024,
   counties_zip <- tiger_counties_file(year, out_dir, attempts)
   geoids <- tiger_county_geoids(ws, counties_zip)
   if (length(geoids) == 0) {
-    stop("No Census county intersects HUC12 ", huc, ".", call. = FALSE)
+    stop("No Census county intersects ", huc_label(huc), " ", huc, ".", call. = FALSE)
   }
 
   base <- sprintf("https://www2.census.gov/geo/tiger/TIGER%d/ROADS", year)
@@ -147,7 +147,7 @@ get_roads_blm <- function(watershed_file, layers = c(0, 1), attempts = 3, wait_s
   parts <- lapply(layers, function(i) {
     f <- arcgis_features(paste0(service, "/", i), boundary, blm_fields, page_size = page_size,
                          attempts = attempts, wait_s = wait_s, order_field = "OBJECTID",
-                         what = paste0("BLM roads (layer ", i, ") for HUC12 ", huc))
+                         what = paste0("BLM roads (layer ", i, ") for ", huc_label(huc), " ", huc))
     f$blm_layer <- rep(as.character(i), nrow(f))
     f
   })

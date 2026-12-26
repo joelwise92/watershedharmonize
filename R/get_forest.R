@@ -51,7 +51,7 @@ get_forest <- function(watershed_file, products = c("LF2024_CC", "LF2024_CH"),
 
   aoi  <- rlandfire::getAOI(sf::st_transform(ws, crs), extend = buffer_m)
   path <- landfire_request(products, aoi, email, crs,
-                           paste0(paste(products, collapse = ", "), " at HUC12 ", huc))
+                           paste0(paste(products, collapse = ", "), " at ", huc_label(huc), " ", huc))
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   file.copy(path, out_file, overwrite = TRUE)
 

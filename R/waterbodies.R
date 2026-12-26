@@ -45,7 +45,7 @@ get_waterbodies <- function(watershed_file, attempts = 4, wait_s = 15,
                         attempts = attempts, wait_s = wait_s, order_field = "OBJECTID",
                         what = "NHDPlus HR waterbodies")
   sf::st_write(wb, out_file, delete_dsn = TRUE, quiet = TRUE)
-  message(nrow(wb), " waterbod", if (nrow(wb) == 1) "y" else "ies", " touch HUC12 ", huc)
+  message(nrow(wb), " waterbod", if (nrow(wb) == 1) "y" else "ies", " touch ", huc_label(huc), " ", huc)
   log_retrieval(
     layer   = "waterbodies",
     source  = "USGS NHDPlus HR NHDWaterbody layer (map service layer 9), queried directly",

@@ -4,7 +4,7 @@
   "identifier": "watershedharmonize",
   "name": "watershedharmonize: Download and Harmonize Public Geospatial Data for Watersheds",
   "description": "Functions that download public geospatial layers for a watershed in the lower 48 United States (a 12-, 10-, or 8-digit hydrologic unit), record where each came from, and put them on a common grid. Covers watershed boundaries, elevation (3DEP), streams and waterbodies (NHDPlus HR), stream gauges and daily discharge, SNOTEL snow and climate stations, gridMET and TerraClimate climate, NOAA Atlas 14 rainfall intensity, SSURGO soil erodibility, state geologic maps, National Wetlands Inventory wetlands, National Inventory of Dams, Water Quality Portal samples, Annual NLCD land cover, LANDFIRE forest structure and disturbance, MTBS fire perimeters and burn severity, roads, and PAD-US land ownership. Derives terrain and stream metrics (slope, flow routing, curvature, wetness index, height above nearest drainage, catchments, morphometrics) and an index of sediment connectivity. Vector attributes are harmonized with a crosswalk, and each dataset gets a layer catalog, a data dictionary, and Ecological Metadata Language (EML) metadata.",
-  "version": "0.1.1.9000",
+  "version": "0.2.0",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/joelwise92/watershedharmonize",
   "url": "https://joelwise92.github.io/watershedharmonize/",
@@ -14,7 +14,7 @@
     "name": "R",
     "url": "https://r-project.org"
   },
-  "runtimePlatform": "R version 4.3.3 (2024-02-29)",
+  "runtimePlatform": "R >= 4.1",
   "author": [
     {
       "@type": "Person",
@@ -48,6 +48,16 @@
       "@type": "SoftwareApplication",
       "identifier": "nhdplusTools",
       "name": "nhdplusTools",
+      "provider": {
+        "@type": "Organization",
+        "name": "Comprehensive R Archive Network (CRAN)",
+        "url": "https://cran.r-project.org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "identifier": "parallel",
+      "name": "parallel",
       "provider": {
         "@type": "Organization",
         "name": "Comprehensive R Archive Network (CRAN)",
@@ -209,5 +219,5 @@
       }
     }
   ],
-  "dateModified": "2026-12-17"
+  "dateModified": "2026-12-25"
 }

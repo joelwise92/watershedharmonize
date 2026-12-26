@@ -51,7 +51,7 @@ get_snotel <- function(watershed_file, buffer_m = 30000,
   if (file.exists(stations_file) && !refresh) {
     trips <- sf::st_read(stations_file, quiet = TRUE)$stationTriplet
     if (all(file.exists(data_file(trips)))) {
-      message("Using existing SNOTEL downloads for HUC12 ", huc)
+      message("Using existing SNOTEL downloads for ", huc_label(huc), " ", huc)
       return(snotel_result(stations_file, trips, data_file))
     }
   }
@@ -73,7 +73,7 @@ get_snotel <- function(watershed_file, buffer_m = 30000,
   pts <- pts[order(pts$distance_km), ]
   pts$associatedHucs <- NULL   # a list column; huc holds the station's own HUC
   sf::st_write(pts, stations_file, delete_dsn = TRUE, quiet = TRUE)
-  message(nrow(pts), " SNOTEL station(s) within ", buffer_m / 1000, " km of HUC12 ", huc,
+  message(nrow(pts), " SNOTEL station(s) within ", buffer_m / 1000, " km of ", huc_label(huc), " ", huc,
           if (nrow(pts) > 0) paste0(": ", paste(pts$name, collapse = ", ")))
 
   end_date <- if (is.null(end)) Sys.Date() else as.Date(end)

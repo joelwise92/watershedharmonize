@@ -66,7 +66,7 @@ get_geology <- function(watershed_file, attempts = 3, out_dir = "1_input/geology
   download_metadata(stats::setNames(paste0(src[[used]]$url, "?f=pjson"),
                                     paste0("sgmc_", names(src)[used], "_layer.json")), meta_dir)
   sf::st_write(geo, out_file, delete_dsn = TRUE, quiet = TRUE)
-  message(nrow(geo), " SGMC polygon(s), ", length(unique(geo$unit_link)), " unit(s), touch HUC12 ", huc)
+  message(nrow(geo), " SGMC polygon(s), ", length(unique(geo$unit_link)), " unit(s), touch ", huc_label(huc), " ", huc)
   log_retrieval(
     layer   = "geology",
     source  = paste("USGS State Geologic Map Compilation (SGMC), ver. 1.1, from the",

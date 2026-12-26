@@ -75,7 +75,7 @@ get_climate <- function(watershed_file, source = c("gridmet", "terraclimate"),
   if (!is.null(start) && !is.null(end) && !refresh) {
     files <- climate_files(out_dir, source, vars$variable, start, end, huc, monthly)
     if (all(file.exists(files))) {
-      message("Using existing ", source, " downloads for HUC12 ", huc)
+      message("Using existing ", source, " downloads for ", huc_label(huc), " ", huc)
       return(structure(files, source = source, start = start, end = end))
     }
   }

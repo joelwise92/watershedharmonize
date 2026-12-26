@@ -56,7 +56,7 @@ get_soils <- function(watershed_file,
     soilDB::SDA_spatialQuery(ws, what = "mupolygon", geomIntersection = FALSE),
     error = function(e) e)
   if (is.null(polys) || (is.data.frame(polys) && nrow(polys) == 0)) {
-    stop("No SSURGO map units returned for HUC12 ", huc, ". Either SSURGO has no ",
+    stop("No SSURGO map units returned for ", huc_label(huc), " ", huc, ". Either SSURGO has no ",
          "coverage here or Soil Data Access returned nothing; if this watershed ",
          "worked before, wait and try again.", call. = FALSE)
   }
@@ -97,7 +97,7 @@ check_sda <- function(x, what, huc) {
   if (!is.data.frame(x)) {
     msg <- if (inherits(x, "error")) conditionMessage(x) else
       paste("returned", paste(class(x), collapse = "/"))
-    stop("NRCS Soil Data Access did not return ", what, " for HUC12 ", huc, " (", msg,
+    stop("NRCS Soil Data Access did not return ", what, " for ", huc_label(huc), " ", huc, " (", msg,
          "). This is most likely a service outage, not a problem with the watershed. ",
          "Wait and try again.", call. = FALSE)
   }

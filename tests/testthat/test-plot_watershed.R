@@ -258,3 +258,10 @@ test_that("a wide legend below a narrow map stays on the page", {
   expect_true(ok)
   expect_true(file.exists(out))
 })
+
+test_that("long color-bar titles wrap before their parentheses", {
+  expect_equal(wrap_legend_title("Connectivity index (IC)"), "Connectivity index\n(IC)")
+  expect_equal(wrap_legend_title("Elevation (m)"), "Elevation (m)")
+  expect_equal(wrap_legend_title("A long title with no units"), "A long title with no units")
+  expect_equal(wrap_legend_title("Already\n(two lines) and long"), "Already\n(two lines) and long")
+})

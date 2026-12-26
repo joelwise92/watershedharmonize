@@ -76,7 +76,7 @@ build_eml <- function(dictionary_file, catalog_file, watershed_file, files, sett
       entityName        = basename(file),
       entityDescription = paste0(if (is_raster) "Raster" else if (fmt == "CSV") "Table" else "Vector",
                                  " layer '", layer,
-                                 "' for HUC12 ", huc, "; EPSG:", crs,
+                                 "' for ", huc_label(huc), " ", huc, "; EPSG:", crs,
                                  if (is_raster) paste0("; ", resolution_m, " m grid") else ""),
       physical = list(
         objectName     = basename(file),
@@ -125,14 +125,14 @@ build_eml <- function(dictionary_file, catalog_file, watershed_file, files, sett
   )
 
   dataset <- list(
-    title              = paste0(trimws(settings$title), ": ", wname, " (HUC12 ", huc, ")"),
+    title              = paste0(trimws(settings$title), ": ", wname, " (", huc_label(huc), " ", huc, ")"),
     creator            = creator,
     pubDate            = format(Sys.Date()),
     abstract           = list(para = trimws(settings$abstract)),
     keywordSet         = list(list(keyword = as.list(unlist(settings$keywords)))),
     intellectualRights = list(para = trimws(settings$intellectual_rights)),
     coverage = list(geographicCoverage = list(
-      geographicDescription = paste0(wname, " watershed (HUC12 ", huc, ")",
+      geographicDescription = paste0(wname, " watershed (", huc_label(huc), " ", huc, ")",
                                      if (!is.na(states)) paste0(", ", states)),
       boundingCoordinates = list(
         westBoundingCoordinate  = as.character(round(bb[["xmin"]], 5)),

@@ -58,7 +58,7 @@ get_roads <- function(watershed_file, attempts = 3, wait_s = 15, page_size = 200
   }, error = function(e) FALSE, warning = function(w) FALSE)
   if (!service_ok) {
     stop("The USFS road map service is not responding (", layer_url, "). ",
-         "This is a service outage, not a problem with HUC12 ", huc, ". ",
+         "This is a service outage, not a problem with ", huc_label(huc), " ", huc, ". ",
          "Wait and try again.", call. = FALSE)
   }
 
@@ -78,7 +78,7 @@ get_roads <- function(watershed_file, attempts = 3, wait_s = 15, page_size = 200
       if (a < attempts) Sys.sleep(wait_s * a)
     }
     if (!ok) {
-      stop("The USFS road service did not return roads for HUC12 ", huc,
+      stop("The USFS road service did not return roads for ", huc_label(huc), " ", huc,
            " after ", attempts, " tries. This is most likely a service problem; ",
            "wait and try again.", call. = FALSE)
     }

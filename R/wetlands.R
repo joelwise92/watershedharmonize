@@ -42,7 +42,7 @@ get_wetlands <- function(watershed_file, attempts = 4, wait_s = 15,
   wet <- arcgis_features(nwi_url(), ws, nwi_fields, page_size = 500, attempts = attempts,
                          wait_s = wait_s, order_field = "OBJECTID", what = "NWI wetlands")
   sf::st_write(wet, out_file, delete_dsn = TRUE, quiet = TRUE)
-  message(nrow(wet), " NWI wetland polygon(s) touch HUC12 ", huc)
+  message(nrow(wet), " NWI wetland polygon(s) touch ", huc_label(huc), " ", huc)
   log_retrieval(
     layer   = "wetlands",
     source  = "U.S. Fish and Wildlife Service National Wetlands Inventory, Wetlands map service layer 0",

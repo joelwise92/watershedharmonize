@@ -75,7 +75,7 @@ get_precip <- function(watershed_file, ari_years = 2, durations = c("30m", "60m"
 
   version <- atlas14_version(pf)
   if (is.na(version)) {
-    stop("NOAA Atlas 14 has no coverage at HUC12 ", huc,
+    stop("NOAA Atlas 14 has no coverage at ", huc_label(huc), " ", huc,
          " (for example, Oregon and Washington are not covered).", call. = FALSE)
   }
   if (fetched) writeLines(pf, pf_file)
@@ -120,7 +120,7 @@ get_precip <- function(watershed_file, ari_years = 2, durations = c("30m", "60m"
       log_path = log_path
     )
   } else {
-    message("Using existing precipitation downloads for HUC12 ", huc)
+    message("Using existing precipitation downloads for ", huc_label(huc), " ", huc)
   }
   files
 }

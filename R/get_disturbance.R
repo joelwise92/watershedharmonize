@@ -106,7 +106,7 @@ get_disturbance <- function(watershed_file, start_year = 1999, end_year = 2025,
       b <- batches[[i]]
       path <- landfire_request(b$product, aoi, email, crs,
                                paste0("disturbance ", min(b$year), "-", max(b$year),
-                                      " at HUC12 ", huc))
+                                      " at ", huc_label(huc), " ", huc))
       file.copy(path, batch_files[i], overwrite = TRUE)
     }
   }
@@ -129,7 +129,7 @@ get_disturbance <- function(watershed_file, start_year = 1999, end_year = 2025,
       log_path = log_path
     )
   } else {
-    message("Using existing LANDFIRE disturbance downloads for HUC12 ", huc)
+    message("Using existing LANDFIRE disturbance downloads for ", huc_label(huc), " ", huc)
   }
   # Disturbance zips first, attribute tables last
   c(batch_files, tables_zip)
