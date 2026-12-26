@@ -4,7 +4,9 @@ Reads a downloaded boundary (from
 [`get_watershed()`](https://joelwise92.github.io/watershedharmonize/reference/get_watershed.md))
 and writes it in the output coordinate system, ready for
 [`harmonize_attributes()`](https://joelwise92.github.io/watershedharmonize/reference/harmonize_attributes.md).
-Attributes are unchanged at this step.
+Attributes are unchanged at this step, except that HUC10 and HUC8
+boundaries, which the WBD gives no downstream code, get an empty
+`tohuc`.
 
 ## Usage
 

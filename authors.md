@@ -7,16 +7,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/joelwise92/watershedharmonize/blob/main/DESCRIPTION)
+[`inst/CITATION`](https://github.com/joelwise92/watershedharmonize/blob/main/inst/CITATION)
 
-Wise J (2026). *watershedharmonize: Download and Harmonize Public
-Geospatial Data for Watersheds*. R package version 0.1.1.9000,
-<https://joelwise92.github.io/watershedharmonize/>.
+Wise, J. (2026). watershedharmonize: Download and Harmonize Public
+Geospatial Data for Watersheds. R package version 0.2.0.
+https://github.com/joelwise92/watershedharmonize
 
     @Manual{,
-      title = {watershedharmonize: Download and Harmonize Public Geospatial Data for Watersheds},
+      title = {{watershedharmonize}: Download and Harmonize Public Geospatial Data for Watersheds},
       author = {Joel Wise},
       year = {2026},
-      note = {R package version 0.1.1.9000},
-      url = {https://joelwise92.github.io/watershedharmonize/},
+      note = {R package version 0.2.0},
+      url = {https://github.com/joelwise92/watershedharmonize},
     }
