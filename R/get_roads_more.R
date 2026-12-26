@@ -247,7 +247,7 @@ fetch_file <- function(url, dest, attempts = 3, what = "file", wait_s = 10) {
   on.exit(options(old), add = TRUE)
   for (a in seq_len(attempts)) {
     ok <- tryCatch({
-      utils::download.file(url, dest, mode = "wb", quiet = TRUE)
+      download_atomic(url, dest)
       TRUE
     }, error = function(e) FALSE, warning = function(w) FALSE)
     if (ok) return(invisible(dest))
@@ -256,6 +256,19 @@ fetch_file <- function(url, dest, attempts = 3, what = "file", wait_s = 10) {
   }
   stop("Could not download ", what, " from ", url, " after ", attempts, " tries. ",
        "The server may be busy or down; wait and try again.", call. = FALSE)
+}
+
+# Download to a temporary file beside `dest`, then rename it into place, so
+# that another R process (a parallel build) never reads a half-written file.
+# If another process finished the same file first, its copy is kept.
+download_atomic <- function(url, dest) {
+  tmp <- paste0(dest, ".part", Sys.getpid())
+  on.exit(if (file.exists(tmp)) unlink(tmp), add = TRUE)
+  utils::download.file(url, tmp, mode = "wb", quiet = TRUE)
+  if (!file.rename(tmp, dest) && !file.exists(dest)) {
+    stop("Could not move the download into place: ", dest, call. = FALSE)
+  }
+  invisible(dest)
 }
 
 # The Census cartographic county boundaries for a year, or the closest

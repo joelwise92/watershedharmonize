@@ -119,7 +119,9 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `harmonize_dem()` | Put the DEM on the common grid, masked to the watershed |
 | `huc12s_in()` | Every HUC12 inside a HUC8 or HUC10 |
 | `build_watershed()` | Every step for one watershed (HUC12, HUC10, or HUC8): all layers, metadata, and a map |
-| `build_watersheds()` | `build_watershed()` for many watersheds, with a summary of what worked |
+| `check_services()` | Check that every data service is answering before a long build |
+| `cite_data()` | Citations (text, Markdown, or BibTeX) for every dataset in a build |
+| `build_watersheds()` | `build_watershed()` for many watersheds, in parallel if you like (`workers`), with a summary of what worked |
 | `plot_watershed()` | Map the watershed: elevation, hillshade, boundary, streams, and roads |
 | `terrain_layers()` | Filled DEM, slope, D8 flow direction, and contributing area from the DEM |
 | `surface_layers()` | Aspect, and total, profile, and plan curvature |
@@ -132,6 +134,7 @@ Every download is recorded in a retrieval log (`1_input/retrieval_log.csv` by de
 | `compare_watersheds()` | One row per watershed: morphometrics, road density and crossings, raster means, class and land manager percents |
 | `watershed_metrics()` | Area, relief, hypsometric integral, slope, shape ratios, and drainage density |
 | `rusle()` | RUSLE soil loss (R x K x LS x C x P) on the common grid, with each factor as its own raster |
+| `debris_flow_likelihood()` | Post-fire debris-flow likelihood for each stream segment (USGS M1 model), with the rainfall for a 50 % likelihood |
 | `connectivity_index()` | Index of sediment connectivity (Cavalli et al. 2013) to the stream network |
 | `cover_weight()`, `disturbance_weight()` | Weighting factors for the connectivity index, from canopy cover or from disturbance history with your own C-factor table |
 | `build_layer_catalog()` | One row per layer: source, version, retrieval date, checksum, processing |

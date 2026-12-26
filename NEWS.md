@@ -1,5 +1,23 @@
 # watershedharmonize (development version)
 
+* New `check_services()` sends one small request to each data service and
+  reports which are up, so an outage is known before a long build.
+* New `cite_data()` lists the citation for every dataset in a layer catalog
+  (with DOIs and retrieval dates) as text, Markdown, or BibTeX, plus the
+  package itself.
+* `build_watersheds()` gains `workers` to build several watersheds at once,
+  each in its own R process. Downloads now land whole (written to a
+  temporary file, then moved into place), and each worker logs to its own
+  copy of the retrieval log, merged into the project log afterwards.
+
+* New `debris_flow_likelihood()` applies the USGS M1 post-fire debris-flow
+  model (Staley et al. 2017) to each stream segment's catchment, using MTBS
+  burn severity, SSURGO KF-factor, and slope: likelihood and USGS class for
+  design storms, and the rainfall at which likelihood reaches 50 %. dNBR is
+  estimated from severity classes unless a dNBR raster is given. In the
+  layer catalog, NetCDF files are read as rasters and CSV files as tables,
+  and the legend below a map now stays on the page.
+
 * New `rusle()` estimates average annual soil loss with the Revised
   Universal Soil Loss Equation on the common grid, writing R, K, LS, C, P,
   and soil loss as separate rasters. K comes from SSURGO, LS from the DEM by

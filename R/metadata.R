@@ -75,7 +75,7 @@ file_only <- function(file) {
 #'   `fire`, `snotel`, `waterbodies`, `wetlands`,
 #'   `dams`, `geology`, `water_quality`, `climate_gridmet`, `climate_terraclimate`, `terrain`,
 #'   `connectivity`, `surface`, `wetness`, `stream_distance`, `catchments`,
-#'   `road_crossings`, `road_density`, `zonal_summary`, `rusle`.
+#'   `road_crossings`, `road_density`, `zonal_summary`, `rusle`, `debris_flow`.
 #'
 #' @export
 #' @examples
@@ -245,6 +245,13 @@ processing_notes <- function() {
                   "cover and a C table (rough, uncalibrated defaults unless replaced);",
                   "R from annual precipitation (Renard and Freimund 1994) or a given",
                   "value. A relative index of hillslope sheet and rill erosion."),
+    debris_flow = paste("Post-fire debris-flow likelihood by debris_flow_likelihood(): the M1",
+                        "logistic model of Staley et al. (2017) for each stream segment's",
+                        "catchment (D8 on the filled DEM), with T the share burned at",
+                        "moderate or high severity on slopes of 23 degrees or more, F mean",
+                        "dNBR / 1000 (estimated from MTBS severity classes unless a dNBR",
+                        "raster is given), S mean SSURGO KF-factor, and the published",
+                        "coefficients for the rainfall duration."),
     connectivity = paste("Index of sediment connectivity (Cavalli et al. 2013) from the",
                          "harmonized DEM, filled for routing: upslope component from D-infinity",
                          "contributing area and mean weight and slope (Tarboton 1997);",

@@ -93,7 +93,7 @@ get_precip <- function(watershed_file, ari_years = 2, durations = c("30m", "60m"
     dest <- file.path(out_dir, name)
     if (!file.exists(dest) || refresh) {
       ok <- tryCatch({
-        utils::download.file(paste0(base, "/", name), dest, mode = "wb", quiet = TRUE)
+        download_atomic(paste0(base, "/", name), dest)
         TRUE
       }, error = function(e) FALSE, warning = function(w) FALSE)
       if (!ok) {

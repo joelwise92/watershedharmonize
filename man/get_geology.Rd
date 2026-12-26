@@ -37,9 +37,10 @@ saves them unchanged. SGMC joins the 48 conterminous state geologic maps
 are not reconciled across state lines.
 }
 \details{
-The units come from the USGS energy program's SGMC feature service. If it
-fails, the ScienceBase copy is used, with its field names changed to the
-same lower-case names; the log records which.
+The units come from the ScienceBase copy of the SGMC feature service, with
+its field names changed to lower case. If it fails, the USGS energy
+program's copy is tried (in December 2026 that copy began refusing public
+requests); the log records which was used.
 }
 \examples{
 \dontrun{

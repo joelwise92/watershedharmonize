@@ -19,7 +19,8 @@ build_watersheds(
   email = Sys.getenv("LANDFIRE_EMAIL"),
   eml_settings = NULL,
   code_version = NA_character_,
-  map = TRUE
+  map = TRUE,
+  workers = 1
 )
 }
 \arguments{
@@ -72,6 +73,15 @@ EML is written.}
 git commit.}
 
 \item{map}{Save a map of the watershed with \code{\link[=plot_watershed]{plot_watershed()}}.}
+
+\item{workers}{Number of watersheds to build at once, each in its own R
+process. Downloads are mostly waiting on servers, so 2 to 4 workers often
+finish a batch several times faster; more can overload a service (several
+allow only a few requests at once) or run out of memory, since each worker
+holds its own rasters (about 1 GB for a HUC12 at 10 m, more for a HUC10).
+With more than one worker, each watershed's progress messages go to
+\verb{1_input/logs/build_<code>.txt} instead of the console. Needs the package
+installed (not just loaded with \code{devtools::load_all()}).}
 }
 \value{
 The summary table, invisibly: one row per HUC12 with \code{status}

@@ -103,7 +103,7 @@ test_that("every unit in the default crosswalk has an EML unit", {
   expect_true(all(units %in% names(watershedharmonize:::eml_unit_map)),
               info = paste(setdiff(units, names(watershedharmonize:::eml_unit_map)), collapse = ", "))
   custom <- setdiff(unname(watershedharmonize:::eml_unit_map), c("meter", "kilometer", "nominalYear", "millimeter",
-                                                                    "celsius", "kilopascal", "centimeter", "cubicMeter", "degree",
+                                                                    "celsius", "kilopascal", "centimeter", "cubicMeter", "degree", "minute",
                                                                     "metersPerSecond"))
   expect_true(all(custom %in% watershedharmonize:::eml_custom_units$id))
 })

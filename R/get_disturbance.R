@@ -72,7 +72,7 @@ get_disturbance <- function(watershed_file, start_year = 1999, end_year = 2025,
     old <- options(timeout = max(600, getOption("timeout")))
     on.exit(options(old), add = TRUE)
     ok <- tryCatch({
-      utils::download.file(tables_url, tables_zip, mode = "wb", quiet = TRUE)
+      download_atomic(tables_url, tables_zip)
       TRUE
     }, error = function(e) FALSE, warning = function(w) FALSE)
     if (!ok) {

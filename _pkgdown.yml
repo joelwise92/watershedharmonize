@@ -87,6 +87,7 @@ reference:
   - rusle
   - rusle_r_from_precip
   - rusle_c_template
+  - debris_flow_likelihood
 - title: Sediment connectivity
   contents:
   - connectivity_index
@@ -104,6 +105,10 @@ reference:
   - build_eml
   - embed_metadata
   - eml_settings_template
+- title: Utilities
+  contents:
+  - check_services
+  - cite_data
 - title: Lookup tables shipped with the package
   contents:
   - ends_with("_path")

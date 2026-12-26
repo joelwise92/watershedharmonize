@@ -6,9 +6,10 @@
 #' (1:50,000 to 1:1,000,000 scale) with standardized lithology and age; units
 #' are not reconciled across state lines.
 #'
-#' The units come from the USGS energy program's SGMC feature service. If it
-#' fails, the ScienceBase copy is used, with its field names changed to the
-#' same lower-case names; the log records which.
+#' The units come from the ScienceBase copy of the SGMC feature service, with
+#' its field names changed to lower case. If it fails, the USGS energy
+#' program's copy is tried (in December 2026 that copy began refusing public
+#' requests); the log records which was used.
 #'
 #' @param watershed_file Path to the watershed boundary with a `huc12` column.
 #' @param attempts Tries per page before giving up.
@@ -59,7 +60,9 @@ get_geology <- function(watershed_file, attempts = 3, out_dir = "1_input/geology
   names(geo)[names(geo) != attr(geo, "sf_column")] <-
     sgmc_rename(names(geo)[names(geo) != attr(geo, "sf_column")])
   # The ScienceBase copy lacks ref_id; every output has the same columns
-  for (a in setdiff(src[[1]]$fields$character, names(geo))) geo[[a]] <- NA_character_
+  # (the lower-case names, as sgmc_rename() gives for either copy)
+  lower_names <- src$`USGS energy program`$fields$character
+  for (a in setdiff(lower_names, names(geo))) geo[[a]] <- NA_character_
   download_metadata(stats::setNames(paste0(src[[used]]$url, "?f=pjson"),
                                     paste0("sgmc_", names(src)[used], "_layer.json")), meta_dir)
   sf::st_write(geo, out_file, delete_dsn = TRUE, quiet = TRUE)
@@ -131,13 +134,13 @@ sgmc_sources <- function() {
              "INCIDENTAL", "INDETERMINATE", "REFERENCE", "GENERALIZED_LITH", "DIGITAL_URL",
              "NGMDB1", "NGMDB2", "NGMDB3")
   list(
-    `USGS energy program` = list(
-      url = "https://energy.usgs.gov/arcgis/rest/services/Hosted/State_Geological_Map_Compilation/FeatureServer/1",
-      oid = "fid", fields = list(character = lower, numeric = character(0))),
     ScienceBase = list(
       url = paste0("https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/",
                    "SB_5888bf4fe4b05ccb964bab9d_USGS_SGMC_feature/FeatureServer/3"),
-      oid = "OBJECTID", fields = list(character = upper, numeric = character(0))))
+      oid = "OBJECTID", fields = list(character = upper, numeric = character(0))),
+    `USGS energy program` = list(
+      url = "https://energy.usgs.gov/arcgis/rest/services/Hosted/State_Geological_Map_Compilation/FeatureServer/1",
+      oid = "fid", fields = list(character = lower, numeric = character(0))))
 }
 
 # Field names of either service, as the energy program service names them.

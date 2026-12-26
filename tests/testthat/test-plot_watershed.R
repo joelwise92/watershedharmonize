@@ -252,11 +252,9 @@ test_that("a wide legend below a narrow map stays on the page", {
                          geometry = sf::st_sfc(lapply(c(0, 800, 1600, 2400, 3200), strip), crs = 5070)),
                geo, quiet = TRUE)
   out <- file.path(dir, "m.png")
-  png(out, width = 640, height = 540); withr::defer(dev.off())
-  plot_watershed(ws, geology_file = geo, legend_pos = "below")
-  usr_page <- graphics::grconvertX(c(0, 1), "ndc", "user")
-  # Measure where the legend went by redrawing its box invisibly is not possible
-  # after the fact, so check the layout logic: the widest two-column legend at
-  # the default size is wider than this page, and plotting did not error
+  png(out, width = 640, height = 540)
+  ok <- tryCatch({ plot_watershed(ws, geology_file = geo, legend_pos = "below"); TRUE },
+                 finally = dev.off())          # macOS writes the PNG only when it closes
+  expect_true(ok)
   expect_true(file.exists(out))
 })

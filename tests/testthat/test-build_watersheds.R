@@ -81,3 +81,37 @@ test_that("final files are named the way the data dictionary expects", {
     soils = c(soil_kw = "kw.tif", soil_kf = "kf.tif")))
   expect_named(f, c("watershed_boundary", "dem", "soil_kw", "soil_kf"))
 })
+
+test_that("per-watershed logs from a parallel build are merged into the project log", {
+  dir <- withr::local_tempdir()
+  main <- file.path(dir, "retrieval_log.csv")
+  old <- data.frame(layer = c("dem", "streams"), source = "s", url = "u", version = "v",
+                    file = c("a.tif", "b.gpkg"), retrieved = "2026-12-01 10:00:00 MST", md5 = "x")
+  utils::write.table(old, main, sep = ",", row.names = FALSE)
+  own <- file.path(dir, c("retrieval_log_1.csv", "retrieval_log_2.csv"))
+  for (k in 1:2) {
+    file.copy(main, own[k])
+    add <- old[1, ]; add$file <- paste0("new_", k, ".tif")
+    utils::write.table(add, own[k], sep = ",", row.names = FALSE, col.names = FALSE, append = TRUE)
+  }
+  expect_equal(merge_logs(main, own, n_before = 2), 2L)
+  d <- utils::read.csv(main)
+  expect_equal(d$file, c("a.tif", "b.gpkg", "new_1.tif", "new_2.tif"))
+  expect_false(any(file.exists(own)))
+  # Nothing new: the project log is unchanged
+  file.copy(main, own[1])
+  expect_equal(merge_logs(main, own[1], n_before = 4), 0L)
+  expect_equal(nrow(utils::read.csv(main)), 4)
+})
+
+test_that("downloads land whole or not at all", {
+  dir <- withr::local_tempdir()
+  src <- file.path(dir, "src.txt"); writeLines(c("one", "two"), src)
+  dest <- file.path(dir, "out", "copy.txt"); dir.create(dirname(dest))
+  download_atomic(paste0("file://", src), dest)
+  expect_equal(readLines(dest), c("one", "two"))
+  expect_length(list.files(dirname(dest), "\\.part"), 0)
+  expect_error(suppressWarnings(download_atomic(paste0("file://", file.path(dir, "none.txt")), dest)))
+  expect_equal(readLines(dest), c("one", "two"))             # the good copy survives a failed retry
+  expect_length(list.files(dirname(dest), "\\.part"), 0)
+})

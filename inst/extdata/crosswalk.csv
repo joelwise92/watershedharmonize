@@ -535,3 +535,12 @@ rusle_ls,dem_filled,TRUE,rusle_ls,,,,,"RUSLE slope length and steepness factor (
 rusle_c,,TRUE,rusle_c,,,,,"RUSLE cover-management factor C (from land cover classes and a C table, a C raster, or one value)"
 rusle_p,,TRUE,rusle_p,,,,,RUSLE support practice factor P (1 = no practices)
 rusle_a,,TRUE,rusle_a,,t/ha/yr,,,"RUSLE average annual soil loss from sheet and rill erosion, A = R x K x LS x C x P; a relative index of hillslope erosion, not sediment delivered to streams"
+debris_flow,,TRUE,area_km2,,km2,,,Area of the catchment draining to the segment outlet (D8 on the filled DEM)
+debris_flow,,TRUE,pct_mod_high,,%,,,Percent of the catchment burned at moderate or high severity (MTBS classes 3 and 4)
+debris_flow,,TRUE,T,,,,,M1 terrain variable: proportion of the catchment with moderate or high burn severity and slope of at least 23 degrees
+debris_flow,,TRUE,F,,,,,M1 fire variable: mean catchment dNBR divided by 1000
+debris_flow,,TRUE,S,,,,,M1 soil variable: mean catchment KF-factor (fine-earth soil erodibility)
+debris_flow,,TRUE,dnbr_source,,,,,"Where dNBR came from: a dNBR raster file, or estimated from severity class"
+debris_flow,,TRUE,edge_catchment,,,,,TRUE where the routed catchment is under 90 % of NHD's drainage area (catchment extends beyond the DEM)
+debris_flow,,TRUE,r50_mm,,mm,,,Peak rainfall accumulation over the duration at which the M1 likelihood reaches 50 %
+debris_flow,,TRUE,duration_min,,minute,,,Rainfall duration the M1 coefficients and rainfall amounts refer to

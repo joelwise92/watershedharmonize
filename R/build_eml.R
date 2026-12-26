@@ -251,6 +251,7 @@ eml_unit_map <- c(
   "m3/s"                    = "cubicMetersPerSecond",
   "m3"                      = "cubicMeter",
   "%"                       = "percent",
+  "minute"                  = "minute",
   "year"                    = "nominalYear",
   "mm"                      = "millimeter",
   "cm"                      = "centimeter",

@@ -101,6 +101,9 @@ huc12s_in <- function(huc) {
 #'   git commit.
 #' @param map Save a map of the watershed with [plot_watershed()].
 #'
+#' @param log_path Retrieval log to record downloads in; by default
+#'   `1_input/retrieval_log.csv` in the project. [build_watersheds()] with
+#'   `workers > 1` gives each watershed its own copy and merges them after.
 #' @return A list with `huc12`, `files` (the final files, named as in the data
 #'   dictionary), `metadata` (paths of the catalog, dictionary, EML, and map
 #'   that were written), and `failed` (an error message for each layer that
@@ -121,7 +124,8 @@ build_watershed <- function(huc12, project_dir = ".",
                             landcover_years = NULL, climate_start = NULL,
                             climate_end = NULL, climate_period = NULL,
                             email = Sys.getenv("LANDFIRE_EMAIL"),
-                            eml_settings = NULL, code_version = NA_character_, map = TRUE) {
+                            eml_settings = NULL, code_version = NA_character_, map = TRUE,
+                            log_path = NULL) {
   all_layers <- c("dem", "streams", "roads", "roads_tiger", "roads_blm", "ownership",
                   "landcover", "soils", "precip", "forest", "disturbance", "gauges",
                   "fire", "snotel", "waterbodies", "wetlands", "dams", "geology",
@@ -134,6 +138,7 @@ build_watershed <- function(huc12, project_dir = ".",
          paste(all_layers, collapse = ", "), ".", call. = FALSE)
   }
   p <- project_paths(project_dir)
+  if (!is.null(log_path)) p$log <- log_path
   meta <- function(layer) file.path(p$input, "source_metadata", layer)
 
   # The boundary is needed by everything else, so a failure here stops
@@ -340,6 +345,14 @@ build_watershed <- function(huc12, project_dir = ".",
 #' @param huc12s HUC12 codes, as text; for example, the `huc12` column of
 #'   [huc12s_in()].
 #' @inheritParams build_watershed
+#' @param workers Number of watersheds to build at once, each in its own R
+#'   process. Downloads are mostly waiting on servers, so 2 to 4 workers often
+#'   finish a batch several times faster; more can overload a service (several
+#'   allow only a few requests at once) or run out of memory, since each worker
+#'   holds its own rasters (about 1 GB for a HUC12 at 10 m, more for a HUC10).
+#'   With more than one worker, each watershed's progress messages go to
+#'   `1_input/logs/build_<code>.txt` instead of the console. Needs the package
+#'   installed (not just loaded with `devtools::load_all()`).
 #'
 #' @return The summary table, invisibly: one row per HUC12 with `status`
 #'   (`complete`, `partial`, or `failed`), the layers that failed, the error
@@ -359,7 +372,8 @@ build_watersheds <- function(huc12s, project_dir = ".",
                              landcover_years = NULL, climate_start = NULL,
                              climate_end = NULL, climate_period = NULL,
                              email = Sys.getenv("LANDFIRE_EMAIL"),
-                             eml_settings = NULL, code_version = NA_character_, map = TRUE) {
+                             eml_settings = NULL, code_version = NA_character_, map = TRUE,
+                             workers = 1) {
   huc12s <- unique(as.character(huc12s))
   bad <- huc12s[!grepl("^([0-9]{8}|[0-9]{10}|[0-9]{12})$", huc12s)]
   if (length(bad) > 0) {
@@ -369,32 +383,17 @@ build_watersheds <- function(huc12s, project_dir = ".",
   # Check once, before hours of work, that LANDFIRE requests can be made
   if (any(c("forest", "disturbance") %in% layers)) check_landfire_email(email)
 
-  rows <- vector("list", length(huc12s))
-  for (i in seq_along(huc12s)) {
-    h <- huc12s[i]
-    message(sprintf("[%d/%d] %s %s", i, length(huc12s), huc_label(h), h))
-    start <- Sys.time()
-    res <- tryCatch(
-      build_watershed(h, project_dir = project_dir, layers = layers, crs = crs,
-                      resolution_m = resolution_m, gauge_buffer_m = gauge_buffer_m,
-                      landcover_years = landcover_years, climate_start = climate_start,
-                      climate_end = climate_end, climate_period = climate_period,
-                      email = email,
-                      eml_settings = eml_settings, code_version = code_version, map = map),
-      error = function(e) e)
-    minutes <- round(as.numeric(difftime(Sys.time(), start, units = "mins")), 1)
-    rows[[i]] <- if (inherits(res, "error")) {
-      data.frame(huc12 = h, status = "failed", failed_layers = "all",
-                 message = conditionMessage(res), minutes = minutes, stringsAsFactors = FALSE)
-    } else {
-      data.frame(huc12 = h,
-                 status = if (length(res$failed) == 0) "complete" else "partial",
-                 failed_layers = paste(names(res$failed), collapse = ", "),
-                 message = paste(res$failed, collapse = " | "),
-                 minutes = minutes, stringsAsFactors = FALSE)
-    }
-    message(sprintf("[%d/%d] %s %s: %s (%.1f min)", i, length(huc12s), huc_label(h), h,
-                    rows[[i]]$status, minutes))
+  args <- list(project_dir = project_dir, layers = layers, crs = crs,
+               resolution_m = resolution_m, gauge_buffer_m = gauge_buffer_m,
+               landcover_years = landcover_years, climate_start = climate_start,
+               climate_end = climate_end, climate_period = climate_period, email = email,
+               eml_settings = eml_settings, code_version = code_version, map = map)
+  n <- length(huc12s)
+  workers <- max(1L, min(as.integer(workers), n))
+  if (workers == 1) {
+    rows <- lapply(seq_len(n), function(i) build_one(huc12s[i], i, n, args))
+  } else {
+    rows <- build_parallel(huc12s, args, workers)
   }
   summary <- do.call(rbind, rows)
   out <- file.path(project_paths(project_dir)$product, "build_summary.csv")
@@ -407,6 +406,81 @@ build_watersheds <- function(huc12s, project_dir = ".",
 }
 
 # The standard folders under a project folder.
+# Build one watershed for build_watersheds() and return its summary row.
+build_one <- function(h, i, n, args, log_path = NULL) {
+  message(sprintf("[%d/%d] %s %s", i, n, huc_label(h), h))
+  start <- Sys.time()
+  res <- tryCatch(do.call(build_watershed, c(list(huc12 = h, log_path = log_path), args)),
+                  error = function(e) e)
+  minutes <- round(as.numeric(difftime(Sys.time(), start, units = "mins")), 1)
+  row <- if (inherits(res, "error")) {
+    data.frame(huc12 = h, status = "failed", failed_layers = "all",
+               message = conditionMessage(res), minutes = minutes, stringsAsFactors = FALSE)
+  } else {
+    data.frame(huc12 = h,
+               status = if (length(res$failed) == 0) "complete" else "partial",
+               failed_layers = paste(names(res$failed), collapse = ", "),
+               message = paste(res$failed, collapse = " | "),
+               minutes = minutes, stringsAsFactors = FALSE)
+  }
+  message(sprintf("[%d/%d] %s %s: %s (%.1f min)", i, n, huc_label(h), h, row$status, minutes))
+  row
+}
+
+# Build watersheds in separate R processes. Each watershed records its
+# downloads in its own copy of the retrieval log (so processes never write
+# one file at once) and its messages in 1_input/logs/build_<code>.txt; the
+# new log entries are added to the project log afterwards.
+build_parallel <- function(huc12s, args, workers) {
+  p <- project_paths(args$project_dir)
+  logs <- file.path(p$input, "logs")
+  dir.create(logs, recursive = TRUE, showWarnings = FALSE)
+  had_log <- file.exists(p$log)
+  n_before <- if (had_log) nrow(utils::read.csv(p$log, colClasses = "character")) else 0
+  own_log <- file.path(logs, paste0("retrieval_log_", huc12s, ".csv"))
+  if (had_log) for (f in own_log) file.copy(p$log, f, overwrite = TRUE)
+  msg_file <- file.path(logs, paste0("build_", huc12s, ".txt"))
+  message("Building ", length(huc12s), " watersheds with ", workers,
+          " workers; progress for each is written to ", logs)
+  cl <- parallel::makePSOCKcluster(workers)
+  on.exit(parallel::stopCluster(cl), add = TRUE)
+  parallel::clusterEvalQ(cl, suppressPackageStartupMessages(library(watershedharmonize)))
+  # build_one is passed along; its package namespace is loaded on each worker
+  rows <- parallel::clusterApplyLB(cl, seq_along(huc12s), function(i, huc12s, args, own_log,
+                                                                   msg_file, one) {
+    unlink(msg_file[i])
+    withCallingHandlers(
+      one(huc12s[i], i, length(huc12s), args, log_path = own_log[i]),
+      message = function(m) {
+        cat(conditionMessage(m), file = msg_file[i], append = TRUE)
+        invokeRestart("muffleMessage")
+      })
+  }, huc12s = huc12s, args = args, own_log = own_log, msg_file = msg_file, one = build_one)
+  for (r in rows) {
+    message(sprintf("%s %s: %s (%.1f min)", huc_label(r$huc12), r$huc12, r$status, r$minutes))
+  }
+  merge_logs(p$log, own_log, n_before)
+  rows
+}
+
+# Add the entries each watershed's log gained during the build to the
+# project log, then remove the per-watershed copies.
+merge_logs <- function(log_path, own_log, n_before) {
+  new <- lapply(own_log[file.exists(own_log)], function(f) {
+    d <- utils::read.csv(f, colClasses = "character")
+    if (nrow(d) > n_before) d[(n_before + 1):nrow(d), , drop = FALSE] else NULL
+  })
+  new <- do.call(rbind, new[!vapply(new, is.null, logical(1))])
+  if (!is.null(new) && nrow(new) > 0) {
+    first <- !file.exists(log_path)
+    if (!first) upgrade_log(log_path)
+    utils::write.table(new, log_path, sep = ",", row.names = FALSE, col.names = first,
+                       append = !first)
+  }
+  unlink(own_log)
+  invisible(if (is.null(new)) 0L else nrow(new))
+}
+
 project_paths <- function(project_dir) {
   list(input       = file.path(project_dir, "1_input"),
        log         = file.path(project_dir, "1_input", "retrieval_log.csv"),

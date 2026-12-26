@@ -66,7 +66,7 @@ get_dem <- function(watershed_file, buffer_m = 1000,
   for (i in seq_along(tile_ids)) {
     xml_url <- sub("\\.tif$", ".xml", urls[i])
     tryCatch(
-      utils::download.file(xml_url, xml_files[i], mode = "wb", quiet = TRUE),
+      download_atomic(xml_url, xml_files[i]),
       error = function(e) warning("Could not download metadata: ", xml_url)
     )
   }

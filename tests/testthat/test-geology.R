@@ -9,7 +9,9 @@ geo_ws <- function(dir) {
 }
 
 # Lodgepole in two pieces covering the west 60%, gravel the east 40%
-fake_sgmc <- function(upper = FALSE) function(url, boundary, fields, ...) {
+# Each copy answers with its own field names: ScienceBase in upper case
+fake_sgmc <- function() function(url, boundary, fields, ...) {
+  upper <- grepl("services.arcgis.com", url)
   r <- function(x0, x1) sf::st_polygon(list(rbind(c(x0, -100), c(x1, -100), c(x1, 1100),
                                                   c(x0, 1100), c(x0, -100))))
   g <- sf::st_sfc(r(-200, 300), r(300, 600), r(600, 1200), crs = 5070)
@@ -46,25 +48,24 @@ test_that("units are clipped, merged per unit, and renamed", {
   expect_equal(g$age_youngest[1], "Visean")
   expect_equal(g$age_oldest[1], "Tournaisian")
   expect_true(is.na(g$major_lith_2[1]))                 # blank became NA
-  expect_match(read.csv(file.path(dir, "log.csv"))$source, "energy program")
+  expect_match(read.csv(file.path(dir, "log.csv"))$source, "ScienceBase")
 })
 
-test_that("the ScienceBase copy is used when the USGS service fails", {
+test_that("the USGS energy program copy is used when ScienceBase fails", {
   dir <- withr::local_tempdir()
   local_mocked_bindings(
     arcgis_features = function(url, ...) {
-      if (grepl("energy.usgs.gov", url)) stop("Service not found")
-      fake_sgmc(upper = TRUE)(url, ...)
+      if (grepl("services.arcgis.com", url)) stop("Service not found")
+      fake_sgmc()(url, ...)
     },
     download_metadata = function(...) invisible())
   ws <- geo_ws(dir)
   expect_message(raw <- get_geology(ws, out_dir = file.path(dir, "g"),
                                     meta_dir = file.path(dir, "m"),
                                     log_path = file.path(dir, "log.csv")),
-                 "trying the ScienceBase copy")
+                 "trying the USGS energy program copy")
   out <- harmonize_geology(raw, ws, clip_dir = file.path(dir, "c"), out_dir = file.path(dir, "d"))
   g <- sf::st_read(out, quiet = TRUE)
   expect_equal(g$generalized_lithology, c("Sedimentary, carbonate", "Unconsolidated, undifferentiated"))
-  expect_true(all(is.na(g$ref_id)))
-  expect_match(read.csv(file.path(dir, "log.csv"))$source, "ScienceBase")
+  expect_match(read.csv(file.path(dir, "log.csv"))$source, "energy program")
 })

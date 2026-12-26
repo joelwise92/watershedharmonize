@@ -19,7 +19,8 @@ build_watershed(
   email = Sys.getenv("LANDFIRE_EMAIL"),
   eml_settings = NULL,
   code_version = NA_character_,
-  map = TRUE
+  map = TRUE,
+  log_path = NULL
 )
 }
 \arguments{
@@ -75,6 +76,10 @@ EML is written.}
 git commit.}
 
 \item{map}{Save a map of the watershed with \code{\link[=plot_watershed]{plot_watershed()}}.}
+
+\item{log_path}{Retrieval log to record downloads in; by default
+\verb{1_input/retrieval_log.csv} in the project. \code{\link[=build_watersheds]{build_watersheds()}} with
+\code{workers > 1} gives each watershed its own copy and merges them after.}
 }
 \value{
 A list with \code{huc12}, \code{files} (the final files, named as in the data
